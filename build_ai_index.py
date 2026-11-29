@@ -72,6 +72,42 @@ HEAD = """<!DOCTYPE html>
 
 
 ARTICLES = [
+    dict(tag="新上線", title="76 MB 的 OCR 打敗幾十億參數的模型，代價是每 8 個字錯 1 個",
+         date="2026/10/31", length="長片 2:18＋Shorts 1:25", url="indra-ocr-2026-10/",
+         desc="純 CPU、免 GPU、免 PyTorch 的 Indra OCR 實測：數位 PDF 0.30 秒／頁（比 PP-OCR 快 30 倍以上）、"
+              "掃描頁 5.31 秒／頁（約 PP-OCR 兩倍速），模型僅 76 MB。但表格會壓成一行、中文有零星錯字，不能當免人看的成品。"),
+    dict(tag="新上線", title="earshot 實測：給 AI 裝上耳朵，923 個音效設計自己算",
+         date="2026/11/29", length="長片＋Shorts", url="earshot/",
+         desc="AI 會寫遊戲、會剪影片，卻聽不到自己做出來的聲音。earshot 從 923 個音效設計裡挑一個重算，全部在 CPU 上跑、"
+              "不下載任何生成模型；目錄裡沒有就直說沒有。實測安裝 477 MB、三個音效 2.5 秒、18 個 UI 音效 4.4 秒，"
+              "輸出商用免標註。附六個試聽、五個同名專案釐清與限制分析。"),
+    dict(tag="新上線", title="同一張 3D 網頁，三條路線差在哪：Blender × Three.js 實務比較",
+         date="2026/11/29", length="長片 2:52＋Shorts 41 秒", url="blender-threejs/",
+         desc="網路教學通常只教一種做法，實務上有三條：A 用 Blender 建模＋烘焙＋壓縮（影片案例 900 MB 壓到 28.6 MB）、"
+              "B 用 mcp-for-blender 讓 AI 直接開 Blender（36,220 星）、C 全部用 Three.js 程式碼即時生成（整頁不到 1 MB）。"
+              "三條的時間成本差十倍、畫質上限差一個等級，附各自的坑與「先 C 做原型、需要精緻轉 A、重複資產用 B」的串接法。"),
+    dict(tag="新上線", title="Craft Apps 實測：AI 兩個月重寫 Adobe 全家桶，能用了嗎？",
+         date="2026/11/28", length="長片＋Shorts", url="craftapps/",
+         desc="81.9k 星、17 個純 Rust 寫的創作軟體、免費下載。實際裝起來開一張 1600×1067 的圖、也試了網頁版："
+              "把「看起來能用」與「真的能用」分開寫，附成熟度對照、桌面版與 Web 版的實測差異、風險清單。"),
+    dict(tag="實作", title="沒有 Blender、沒有顯示卡：我用 900 行程式自己做 3D 模型、瀏覽器和比對工具",
+         date="2026/11/04", length="含可互動工具與模型檔", url="3d-models-2026-11/",
+         desc="用 Python 標準函式庫自己刻 GLB 容器，產出齒輪、花瓶、環面紐結、愛心、莫比烏斯帶五顆模型（同時輸出 GLB／STL／OBJ）；再寫一個能上傳與「存回三種格式」的 three.js 檢視器，以及用取樣偏差算差異的比對頁。同一模型比對偏差 0.0000、粗面版 0.0015、不同模型 0.387；比對從暴力法 9.3 秒降到 1.0 秒，且與暴力法逐點誤差為 0。"),
+    dict(tag="實測", title="不看圖也能操作電腦？用「無障礙樹」讓 AI 點按鈕",
+         date="2026/11", length="桌面自動化", url="agent-desktop-2026-11/",
+         desc="同一件事有兩條路：截圖猜座標，或直接問作業系統「這個按鈕叫什麼、在哪裡」。這篇把兩條路的成本攤開，附本機實測：列出 22 個應用 0.69 秒、小對話框讀整棵樹 1,708 ms／436 bytes；瀏覽器改用 CDP 無障礙樹後，取整棵樹 32 ms、精簡成 264 bytes、用角色＋名稱點完 7×8＝只要 259 ms。也老實寫出這台 Ubuntu 22.04 卡在 at-spi2-core 2.44 的地方。"),
+    dict(tag="工具", title="3D 模型瀏覽器：拖放 .glb／.stl／.obj 就能轉、能看面數",
+         date="2026/11", length="可直接使用", url="../3d/",
+         desc="自己寫的單頁 3D 檢視器（three.js）：把模型檔拖進去就能旋轉、縮放、切線框、自動旋轉，左下角即時顯示頂點數、三角面數與尺寸。附四個用程式產生的示範模型（齒輪、花瓶、環面紐結、愛心），同一個模型同時提供 GLB／STL／OBJ 三種格式，可以直接下載去比對格式差異；STEP／STP 的 CAD 檔也能拖進來看（內嵌 OpenCascade 三角化）。檔案全程留在瀏覽器本機，不會上傳。"),
+    dict(tag="工具", title="可以直接列印的 3D 模型：魚骨蛇、齒輪、花瓶、杯墊",
+         date="2026/11", length="可直接列印", url="../3d/print/",
+         desc="六個 STL，全部通過水密檢查（每條邊剛好被 2 個三角形使用）、平底不翹、單位 mm。主打一體成形的魚骨蛇：12 節、每節用 C 形扣環扣住柱銷、徑向間隙 0.25 mm，印完就能擺動，不用組裝。附層高／外牆／填充／首層高度建議，以及自己檢查 STL 能不能印的四個步驟。"),
+    dict(tag="新上線", title="宣稱省 80% token 的 RTK：實測壓縮 57–94%，但帳單只差 5%",
+         date="2026/11/03", length="長片 2:26＋Shorts 1:50", url="rtk-2026-11/",
+         desc="RTK 只壓縮「指令輸出」，不減少你問的問題。實測 ps aux 省 94%、git status 省 80%，strace 追蹤零對外連線、遙測預設關；但第三方基準顯示成本只差 ±5%，因為現代代理大量用 Read／Grep，根本不過 shell。"),
+    dict(tag="新上線", title="沒有原始碼也能拆程式：30 萬星的 REA 實測，cppcheck 抓到 0 個、它抓到 6 個",
+         date="2026/11/02", length="長片 1:53＋Shorts 1:35", url="rea-2026-11/",
+         desc="REA 不是反編譯器，是把 Ghidra／IDA／Hopper 包成 AI 代理可呼叫的調度層。實測：沒有引擎連反編譯都不能跑；接上 Ghidra 12.1.4 後，同一個植入 6 個弱點的執行檔 6/6 全還原，對照 cppcheck 0 命中。"),
     dict(title="K3s 完全研究報告：從「它是什麼」到「你該不該用」",
          date="2026/10/29", length="408 行完整報告",
          url="k3s-2026-10/",
@@ -208,7 +244,7 @@ def build():
     cards, rows = [], []
     for a in ARTICLES:                      # 文章報告排在影片前面（同系列的最新內容）
         cards.append(f"""  <div class="card">
-    <span class="tag">報告</span><span class="meta">{a['date']}・{a['length']}</span>
+    <span class="tag">{a.get('tag', '報告')}</span><span class="meta">{a['date']}・{a['length']}</span>
     <h3>{html.escape(a['title'])}</h3>
     <p>{html.escape(a['desc'])}</p>
     <a class="btn" href="{a['url']}">看報告 →</a>
