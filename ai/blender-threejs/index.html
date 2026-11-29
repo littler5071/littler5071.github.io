@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一張 3D 網頁，三條路線差在哪：Blender × Three.js 實務比較｜小R頻道</title>
+<meta name="description" content="A 經典管線、B AI 開 Blender、C 直接寫 Three.js：時間成本、畫質上限、檔案大小、各自的坑與適用時機，一次比完。">
+<style>
+  :root{--ink:#211d19;--sub:#6b6357;--line:#e5dfd4;--card:#fffdf8;--accent:#c2452d;--bg:#f8f5ef;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.85;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;position:relative}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(120,100,80,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
+  .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:30px clamp(16px,5vw,44px) 70px}
+  a{color:var(--accent)}
+  .backlink{color:var(--sub);text-decoration:none;font-size:14px}
+  .kicker{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:var(--accent);font-weight:800;margin:20px 0 6px}
+  h1{font-size:clamp(24px,5.2vw,40px);line-height:1.35;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+  .lead{font-size:clamp(15px,2.2vw,17.5px);color:#463f37;margin:0 0 8px}
+  .meta{color:var(--sub);font-size:13px;margin:0 0 22px}
+  h2{font-size:clamp(19px,3.3vw,24px);margin:38px 0 10px}
+  h2 .num{color:var(--accent);font-family:var(--mono);font-size:.8em;margin-right:8px}
+  h3{font-size:clamp(16px,2.6vw,18.5px);margin:22px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin:5px 0}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+  .kpi b{display:block;font-size:clamp(22px,3vw,28px);line-height:1.2;color:var(--accent);font-family:var(--mono)}
+  .kpi span{font-size:13.5px;color:var(--sub)}
+  .box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .box.warn{border-left-color:#c98a2a}
+  .box.ok{border-left-color:#4f8a5b}
+  .box p:last-child{margin-bottom:0}
+  .route{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:18px 0}
+  .route h3{margin-top:0}
+  .badge{display:inline-block;font-family:var(--mono);font-weight:800;font-size:14px;color:#fff;background:var(--accent);
+    border-radius:8px;padding:2px 10px;margin-right:8px;vertical-align:middle}
+  code{font-family:var(--mono);font-size:.92em;background:#fff;border:1px solid var(--line);padding:1px 6px;border-radius:5px}
+  pre{background:#14110f;color:#e8ded6;padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:13.5px}
+  pre code{background:none;border:0;color:inherit;padding:0}
+  .video{position:relative;width:100%;aspect-ratio:16/9;margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cmp{display:grid;gap:10px;margin:14px 0}
+  .cmp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .cmp b{color:var(--accent);font-family:var(--mono);font-size:13px}
+  .foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="../../">← 小R頻道</a>
+  <div class="kicker">實務比較 / BLENDER × THREE.JS</div>
+  <h1>同一張 3D 網頁，三條路線差在哪：A 進工廠、B 叫 AI 開 Blender、C 直接寫程式</h1>
+  <p class="lead">最近爆紅的 Blender 加 Three.js，網路上的教學通常只教一種做法。但實務上有三條路線，時間成本差十倍、畫質上限也差一個等級。這篇把三條並排比，連各自的坑一起講。</p>
+  <p class="meta">整理日期 2026-11-29｜資料來源：oceanads_dev〈Blender + Three.js 三大玩法〉與官方文件、GitHub 實查</p>
+
+  <div class="cards">
+    <div class="kpi"><b>5.3</b><span>Blender 最新版</span></div>
+    <div class="kpi"><b>11.9 萬</b><span>Three.js 星數</span></div>
+    <div class="kpi"><b>36,220</b><span>MCP for Blender 星數</span></div>
+    <div class="kpi"><b>&lt; 1 MB</b><span>純程式碼的整頁</span></div>
+  </div>
+
+  <div class="box ok">
+    <p><b>一句話記：A 買品質、B 買速度、C 買輕量。</b>實務上不要三選一，要串起來用。</p>
+  </div>
+
+  <h2><span class="num">01</span>影片版：完整比較</h2>
+  <p class="meta">影片版：<a href="https://youtu.be/j2FvfOUWmrg" target="_blank" rel="noopener">長片（2:52）</a>｜<a href="https://youtube.com/shorts/QVpP1MFbKII" target="_blank" rel="noopener">Shorts（41 秒）</a></p>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/j2FvfOUWmrg" title="Blender × Three.js 三路線比較" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>
+
+  <h2><span class="num">02</span>先分清兩個工具</h2>
+  <ul>
+    <li><b>Blender</b>：免費開源的 3D 軟體，最新 <b>5.3</b>；建模、材質、骨架、動畫、算圖全包</li>
+    <li><b>Three.js</b>：把 3D 搬上網頁的 JavaScript 函式庫，支援 <b>WebGL 與 WebGPU</b>；GitHub <b>11.9 萬星</b></li>
+  </ul>
+  <p>一句話分工：<b>Blender 是 3D 工廠，Three.js 是網頁引擎。</b></p>
+
+  <h2><span class="num">03</span>A 路線：經典管線（Blender → GLB → Three.js）</h2>
+  <div class="route">
+    <h3><span class="badge">A</span>畫質上限最高，前置作業最重</h3>
+    <p><b>做法</b>：Blender 建模 → 把光影<b>烘焙</b>進貼圖 → Draco 或 Meshopt 壓縮成 <code>.glb</code> → Three.js 載入互動。</p>
+    <p><b>數字</b>：影片案例 900 MB 壓到 <b>28.6 MB</b>；這是「轉圈十秒」與「秒開」的差別。</p>
+    <p><b>適合</b>：作品集、產品展示、寫實場景、需要精緻美術的官網。</p>
+    <h3>它的坑</h3>
+    <ol>
+      <li><b>UV 沒展好</b>：烘焙出來全是接縫，這是最常見的退件原因</li>
+      <li><b>檔案還是大</b>：多材質高解析貼圖仍可能 20～50 MB</li>
+      <li><b>改版成本高</b>：美術一改就要重烘焙、重壓縮、重上傳</li>
+      <li><b>版本相容</b>：Blender 匯出器與 three.js loader 版本要對得上</li>
+    </ol>
+  </div>
+
+  <h2><span class="num">04</span>B 路線：AI 開 Blender（MCP）</h2>
+  <div class="route">
+    <h3><span class="badge">B</span>門檻最低，但產出必須人工驗收</h3>
+    <p><b>做法</b>：安裝 <code>mcp-for-blender</code>，AI 用 Python 直接操縱 Blender：建模、打燈、運鏡、算圖。</p>
+<pre><code>claude mcp add blender uvx mcp-for-blender</code></pre>
+    <p><b>數字</b>：外掛 <b>36,220 星</b>（GPL-3.0）；影片案例：沒開過 Blender 的人做出寫實 MacBook；15 秒老車站影片是 Blender 算的，<b>鏡頭與光影 100% 可控</b>。</p>
+    <p><b>適合</b>：3D 影片、產品視覺、獨立遊戲、需要可控鏡頭的短片。</p>
+    <h3>它的坑</h3>
+    <ol>
+      <li><b>破面、UV、軸心點</b>：AI 生的 mesh 一定要進 Blender 修，否則動畫會歪</li>
+      <li><b>材質節點亂接</b>：金屬度、粗糙度常不合理</li>
+      <li><b>不可重現</b>：同提示兩次不同結果，版本控管要自己存 <code>.blend</code></li>
+      <li><b>安全面</b>：MCP 等於讓 AI 在你機器上跑任意 Python，只接固定來源</li>
+      <li><b>算圖時間</b>：CPU 算寫實圖要幾分鐘；影片是「分鐘 × 幀數」</li>
+    </ol>
+  </div>
+
+  <h2><span class="num">05</span>C 路線：直接寫 Three.js（零模型）</h2>
+  <div class="route">
+    <h3><span class="badge">C</span>最輕最快，但寫實有天花板</h3>
+    <p><b>做法</b>：不匯出任何模型，全部用程式碼即時生成幾何、材質、動畫。</p>
+    <p><b>數字</b>：可爆炸拆解的火車、機械章魚，<b>半個外部檔都沒有</b>；40 分鐘做出像素冒險；整頁程式碼 <b>不到 1 MB</b>。</p>
+    <p><b>適合</b>：產品互動、機械拆解、資料視覺化、Landing page、快速原型。</p>
+    <h3>它的坑</h3>
+    <ol>
+      <li><b>寫實度有天花板</b>：程式碼生的人與動物很難說服人，適合機械、抽象、風格化</li>
+      <li><b>Draw Call 與面數</b>：重複物件沒用 <code>InstancedMesh</code>，手機會發燙掉幀</li>
+      <li><b>WebGPU 支援不全</b>：舊手機會白畫面，要準備 WebGL 後備</li>
+      <li><b>可維護性差</b>：幾百行生成邏輯，要參數化與留註解</li>
+    </ol>
+  </div>
+
+  <h2><span class="num">06</span>三條並排比</h2>
+  <div class="cmp">
+    <div><b>時間成本</b>　C：小時級（半天可上線）｜B：小時到一天｜A：天到週</div>
+    <div><b>畫質上限</b>　A：最高（物理正確光影）｜B：高，取決於 AI 生的模型｜C：中，風格化強、寫實弱</div>
+    <div><b>可控性</b>　A：完全可控｜B：鏡頭與光影可控，模型細節要修｜C：程式可控，外觀不好微調</div>
+    <div><b>檔案大小</b>　A／B：10～50 MB 常見｜C：常小於 1 MB</div>
+    <div><b>最大風險</b>　A：美術工時失控｜B：看起來對、實際不能用｜C：效能與可維護性</div>
+  </div>
+
+  <h2><span class="num">07</span>實務：不要三選一，要串起來用</h2>
+  <ol>
+    <li><b>先用 C 做原型</b>：半天內確認互動與動線，給人看得到</li>
+    <li><b>需要精緻資產時轉 A</b>：把 C 裡最關鍵的物件換成 Blender 做的 GLB</li>
+    <li><b>重複性資產生用 B</b>：道具與場景變體交給 AI＋MCP 量產，主角仍人工驗收</li>
+  </ol>
+
+  <h2><span class="num">08</span>三個常見誤判</h2>
+  <ol>
+    <li><b>「AI 生的模型可以直接上線」</b>：不行，破面與 UV 會在動畫時現形</li>
+    <li><b>「Three.js 就是 3D 版 CSS」</b>：它是引擎，效能調參是專業工作</li>
+    <li><b>「壓縮只是為了容量」</b>：不是，是為了首次載入時間</li>
+  </ol>
+
+  <h2><span class="num">09</span>如果你在做網站與影片</h2>
+  <ul>
+    <li>網站互動走 <b>C</b>：輕、快、好改，靜態站就能跑</li>
+    <li>精緻展示圖走 <b>A</b>：光影烘焙最穩</li>
+    <li>3D 影片或產品視覺走 <b>B</b>：但先立規矩，AI 生的模型一律修破面再進下一步</li>
+    <li>不要一次投三條：先用 C 做一個頁面驗證流程</li>
+  </ul>
+
+  <h2><span class="num">10</span>資源</h2>
+  <p><a href="https://www.blender.org" target="_blank" rel="noopener">https://www.blender.org</a></p>
+  <p><a href="https://threejs.org/examples/" target="_blank" rel="noopener">https://threejs.org/examples/</a></p>
+  <p><a href="https://threejs.org/editor/" target="_blank" rel="noopener">https://threejs.org/editor/</a></p>
+  <p><a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener">https://github.com/ahujasid/mcp-for-blender</a></p>
+
+  <p class="foot">本文整理自 oceanads_dev〈最近爆火的 Blender + Three.js 是什麼？〉（2026-11-27）並以官方版本資訊與 GitHub 數據核對；坑與建議為實務補充。</p>
+</div>
+</body>
+</html>
