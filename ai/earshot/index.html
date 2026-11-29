@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>earshot 實測：給 AI 裝上耳朵，923 個音效自己算｜小R頻道</title>
+<meta name="description" content="earshot 是讓 AI 代理自己產生音效的開源工具：923 個設計、CPU 就能跑、不用下載 AI 模型。實測安裝 477 MB、三個音效 2.5 秒、18 個 UI 音效 4.4 秒，附六個試聽與限制分析。">
+<style>
+  :root{--ink:#211d19;--sub:#6b6357;--line:#e5dfd4;--card:#fffdf8;--accent:#c2452d;--bg:#f8f5ef;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.85;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;position:relative}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(120,100,80,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
+  .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:30px clamp(16px,5vw,44px) 70px}
+  a{color:var(--accent)}
+  .backlink{color:var(--sub);text-decoration:none;font-size:14px}
+  .kicker{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:var(--accent);font-weight:800;margin:20px 0 6px}
+  h1{font-size:clamp(24px,5.2vw,40px);line-height:1.35;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+  .lead{font-size:clamp(15px,2.2vw,17.5px);color:#463f37;margin:0 0 8px}
+  .meta{color:var(--sub);font-size:13px;margin:0 0 22px}
+  h2{font-size:clamp(19px,3.3vw,24px);margin:38px 0 10px}
+  h2 .num{color:var(--accent);font-family:var(--mono);font-size:.8em;margin-right:8px}
+  h3{font-size:clamp(16px,2.6vw,18.5px);margin:22px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin:5px 0}
+  figure{margin:20px 0}
+  figure img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(70,50,35,.10)}
+  figcaption{color:var(--sub);font-size:13px;margin-top:8px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+  .kpi b{display:block;font-size:clamp(24px,3vw,30px);line-height:1.2;color:var(--accent);font-family:var(--mono)}
+  .kpi span{font-size:13.5px;color:var(--sub)}
+  .box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .box.ok{border-left-color:#4f8a5b}
+  .box.warn{border-left-color:#c98a2a}
+  .box p:last-child{margin-bottom:0}
+  code{font-family:var(--mono);font-size:.92em;background:#fff;border:1px solid var(--line);padding:1px 6px;border-radius:5px}
+  pre{background:#14110f;color:#e8ded6;padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+  pre code{background:none;border:0;color:inherit;padding:0}
+  .snd{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+  .snd div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .snd b{display:block;font-size:14.5px;margin-bottom:2px}
+  .snd span{display:block;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+  .snd audio{width:100%;height:34px}
+  .video{position:relative;width:100%;aspect-ratio:16/9;margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="../../">← 小R頻道</a>
+  <div class="kicker">實測報告 / EARSHOT</div>
+  <h1>給 AI 裝上耳朵：earshot 讓代理自己算音效，923 個設計、不用 AI 模型</h1>
+  <p class="lead">AI 會寫遊戲、會剪影片，卻聽不到自己做出來的聲音。earshot 是一個開源工具：你講一句話，它從 923 個音效設計裡挑一個，重算出一份新的給你；如果目錄裡沒有，它會直接說沒有。全部在 CPU 上跑，不下載任何生成模型。</p>
+  <p class="meta">實測日期 2026-11-29｜earshot 1.0.0｜Linux x86_64（4 核、無 GPU）</p>
+
+  <div class="cards">
+    <div class="kpi"><b>923</b><span>內建音效設計</span></div>
+    <div class="kpi"><b>2.5 s</b><span>三個音效</span></div>
+    <div class="kpi"><b>477 MB</b><span>安裝大小</span></div>
+    <div class="kpi"><b>0</b><span>生成模型</span></div>
+  </div>
+
+  <h2><span class="num">01</span>先釐清：叫 earshot 的有五個</h2>
+  <ol>
+    <li><b>Leonxlnx/earshot</b>（本文主題）：讓 AI 代理能聽、能做音效的開源工具</li>
+    <li>tryearshot.ai：iPhone 即時字幕 App</li>
+    <li>earshot.to：AI 網紅自動生成廣告</li>
+    <li>pykeio/earshot：Rust 寫的語音活動偵測</li>
+    <li>Earshot：印度 Podcast 平台、同名樂團</li>
+  </ol>
+
+  <h2><span class="num">02</span>長片版：完整實測</h2>
+  <p class="meta">影片版：<a href="https://youtu.be/raMOFKoFglw" target="_blank" rel="noopener">長片（2:19）</a>｜<a href="https://youtube.com/shorts/-lBnUYesghQ" target="_blank" rel="noopener">Shorts（37 秒）</a></p>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/raMOFKoFglw" title="earshot 實測長片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>
+
+  <h2><span class="num">03</span>我實測到的數字</h2>
+  <ul>
+    <li>安裝：<code>pip install "earshot @ git+..."</code> → <b>477 MB</b>、<b>11 秒</b>完成</li>
+    <li>內建目錄：<code>earshot sounds</code> 共 <b>923</b> 筆</li>
+    <li>第一個音效 <b>3.4 秒</b>（numba 初始化），之後三個檔案 <b>2.5 秒</b></li>
+    <li>整套介面音效 <code>--set ui</code>：<b>18 個檔案、4.4 秒</b></li>
+    <li>輸出：<b>48 kHz 立體聲</b>，wav 24-bit、ogg Vorbis 96 kbps</li>
+    <li>響度：<code>success.wav</code> 0.36 秒、回報 −15 LUFS、實測峰值 <b>−1.2 dBFS</b></li>
+    <li>循環音：指定 6 秒雨聲時，它會告訴你「最短的無縫循環是 8 秒，這個是剪的」</li>
+    <li>中文請求：<b>會挑錯</b>，並誠實說「這個選擇是猜的」</li>
+  </ul>
+
+  <h2><span class="num">04</span>六個音效，直接聽（都是它算的）</h2>
+  <div class="snd">
+    <div><b>金幣 coin/bright</b><span>0.69 秒｜頻譜重心 6,531 Hz</span><audio controls preload="none" src="audio/coin.mp3"></audio></div>
+    <div><b>成功 success/shutter</b><span>0.36 秒｜−15 LUFS</span><audio controls preload="none" src="audio/success.mp3"></audio></div>
+    <div><b>快速 whoosh</b><span>0.30 秒｜頻譜重心 1,746 Hz</span><audio controls preload="none" src="audio/whoosh.mp3"></audio></div>
+    <div><b>張力 riser</b><span>3.90 秒｜電影動效用</span><audio controls preload="none" src="audio/riser.mp3"></audio></div>
+    <div><b>碎石腳步</b><span>3.54 秒｜四個事件</span><audio controls preload="none" src="audio/steps.mp3"></audio></div>
+    <div><b>帳篷雨聲</b><span>8.00 秒｜無縫循環</span><audio controls preload="none" src="audio/rain.mp3"></audio></div>
+  </div>
+  <p>六個依序播放的版本：<audio controls preload="none" src="audio/demo.mp3" style="height:34px;vertical-align:middle;width:min(320px,100%)"></audio></p>
+
+  <h2><span class="num">05</span>它怎麼做到的：挑選、重畫、檢查</h2>
+  <div class="box">
+    <p><b>① 挑選</b>：把請求拆成「東西／工作／聲音」＋八個感覺軸（亮、硬、ring、size、space、width、energy、motion）＋表面、次數、材質，從 923 個設計裡挑最接近的。</p>
+    <p><b>② 重畫</b>：309 個「學來的聲音」不是播放錄音，而是把每段錄音存成每 2 ms、56 個頻帶的數字，再用新的雜訊重算一份。</p>
+    <p><b>③ 檢查</b>：用純數值檢查爆音、斷尾、削波、直流偏移，回報 <code>clean</code>。</p>
+  </div>
+  <p>「聽的模型」是選配：要 <code>listen</code> 才會下載 CLAP 與 AudioSet tagger（約 1.1 GB），用來描述、比對、排名、批評。基本安裝完全不下載模型。</p>
+
+  <h2><span class="num">06</span>923 個設計怎麼分</h2>
+  <ul>
+    <li>學自真實錄音 <b>309</b>（腳步、門、開關、鍵盤、玻璃、水、動物、街頭、廚房）</li>
+    <li>物理發明的動作與物件 <b>83</b>（跳、打、金幣落地、鈴）</li>
+    <li>電影與動態 <b>69</b>（thump、whoosh、riser、title hit）</li>
+    <li>介面音 <b>29</b>、介面／遊戲音型 <b>45</b>、環境音 <b>43</b>、鼓 <b>40</b>、8-bit <b>24</b>、樂器音符 <b>51</b>＋合成器 <b>14</b>、音樂床 <b>3</b>、bank <b>209</b></li>
+  </ul>
+
+  <h2><span class="num">07</span>準確率（官方公布，有方法文件）</h2>
+  <ul>
+    <li>開發集：第一次就挑對 <b>91.8～96.8%</b>，前三名 <b>95.9～99.1%</b></li>
+    <li>220 個陌生請求：第一次 <b>69.1%</b>、前三名 <b>76.4%</b></li>
+    <li>描述比對（125 段真實錄音）：「強烈」判定 98% 同類、61% 完全相同變體</li>
+    <li>真假辨別（真人錄音 vs 程式合成）：ROC-AUC <b>0.92</b></li>
+  </ul>
+  <p class="hint">白話：講「東西或工作」很準，講「心情」就會亂猜。</p>
+
+  <h2><span class="num">08</span>限制（官方文件逐條）</h2>
+  <ul>
+    <li>不能做語音、歌唱、旋律；樂器只有單音與短句</li>
+    <li>心情式描述效果差；<b>不支援中文</b>（只有英文＋德文常用詞）</li>
+    <li><code>build</code> 只適合「大量相似事件的質感」與「脈動類」，下雨、車輛經過做不出來</li>
+    <li>聽的模型不能判斷品味、情緒、授權、語音內容</li>
+    <li>沒有聲音模型，不會生成目錄外的全新音色</li>
+  </ul>
+
+  <div class="box warn">
+    <p><b>使用上的實話：</b>它每次都會給你三個變體與三個替代方案，但「哪一個好聽」還是要人耳決定。它的價值是把「找音效」的時間從十幾分鐘壓到幾秒。</p>
+  </div>
+
+  <h2><span class="num">09</span>授權：乾淨到可以直接商用</h2>
+  <ul>
+    <li>程式碼 <b>MIT</b></li>
+    <li>它產生的每一個音效<b>都歸你</b>：可商用、免授權費、免標註</li>
+    <li>學習來源全部 CC0／公共領域（BigSoundBank、Kenney、VCSL、VSCO-2 CE、Karoryfer、Freesound CC0）</li>
+  </ul>
+
+  <h2><span class="num">10</span>怎麼裝、怎麼用</h2>
+<pre><code>pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+
+earshot make "a soft success sound" -o success.wav
+earshot make "three variations of a footstep on gravel" -o step.ogg
+earshot make --set ui -o ui
+earshot make "footsteps on gravel" --events 4 -o walk.wav
+earshot sounds --search coin</code></pre>
+  <p>也可以當 MCP server（<code>earshot mcp</code>）或 Claude Code 外掛，讓代理自己叫音效。</p>
+
+  <h2><span class="num">11</span>結論</h2>
+  <p>這是目前最適合「AI 做影片」的音效工具：沒有模型、CPU 就能跑、幾秒出檔、授權乾淨。定位也很誠實——目錄有就給你，沒有就說沒有。</p>
+  <p>如果你也在做短片、遊戲或教學影片，它省下的是「找音效」那一段最煩的時間。</p>
+
+  <p class="foot">實測環境：Linux x86_64、4 核、無 GPU；earshot 1.0.0；音檔為 earshot 產出後轉 160 kbps MP3 供網頁試聽。<br>
+  資料來源：<a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">github.com/Leonxlnx/earshot</a>、官方 docs/VALIDATION.md 與 docs/LIMITS.md。</p>
+</div>
+</body>
+</html>
