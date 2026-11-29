@@ -325,10 +325,10 @@ def page(title, heading, meta, body_html, archive, canonical):
 def collect(kind, limit):
     cfg = KINDS[kind]
     files = sorted(glob.glob(os.path.join(OUTPUT, cfg["job"], "*.md")))
-    seen, items = set(), []
+    bodies = {}
     for f in reversed(files):
         d = date_of(f)
-        if not d or d in seen:
+        if not d or d in bodies:
             continue
         body = response_of(f)
         if not body:
@@ -337,17 +337,11 @@ def collect(kind, limit):
         # cron 紀錄只有「標題＋連結」的導流版時，全文以 sidecar 為準
         if side and len(side) > len(body):
             body = side
-        seen.add(d)
-        items.append((d, body))
-        if len(items) >= limit:
-            break
-    for d, body in sorted(sidecar_items(kind), reverse=True):
-        if d in seen or len(items) >= limit:
-            continue
-        seen.add(d)
-        items.append((d, body))
-    items.sort(key=lambda x: x[0], reverse=True)
-    return items
+        bodies[d] = body
+    for d, body in sidecar_items(kind):
+        if d not in bodies:
+            bodies[d] = body
+    return sorted(bodies.items(), key=lambda x: x[0], reverse=True)[:limit]
 
 
 def build(kind, limit):
