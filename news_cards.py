@@ -232,13 +232,15 @@ def indices_box():
         cls = "up" if up else "dn"
         arrow = "▲" if up else "▼"
         cards.append(
-            '<div class="idxcard">'
+            '<a class="idxcard" href="https://finance.yahoo.com/quote/%s/" target="_blank" '
+            'rel="noopener" title="Yahoo Finance：%s">'
             '<div class="nm">%s</div>'
             '<div class="px">%s</div>'
             '<div class="chg %s">%s%.2f%%</div>'
             '%s'
-            '</div>' % (html.escape(name), format(last, ",.2f"), cls, arrow, abs(chg),
-                        spark_svg(closes, up)))
+            '</a>' % (sym.replace("^", "%5E"), html.escape(name), html.escape(name),
+                      format(last, ",.2f"), cls, arrow, abs(chg),
+                      spark_svg(closes, up)))
     if not cards:
         return ""
     return ('<section class="blk idxsec"><h3><span class="dt"></span>'

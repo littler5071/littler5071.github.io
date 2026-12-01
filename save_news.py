@@ -27,6 +27,7 @@ import subprocess
 import sys
 
 import broker_news
+from news_fx import polish as _polish
 
 SITE = "/home/littler5071/opencode/圖片生成/小R頻道_網站"
 OUTPUT = os.path.expanduser("~/.hermes/cron/output")
@@ -370,7 +371,7 @@ def build(kind, limit):
         html_doc = page(f"{cfg['title']} {ymd}", f"{cfg['title']} {ymd}", cfg["sub"],
                         extra + mid + inner, dates,
                         f"https://littler5071.github.io/news/{cfg['dir']}/{d}.html")
-        open(os.path.join(outdir, f"{d}.html"), "w", encoding="utf-8").write(html_doc)
+        open(os.path.join(outdir, f"{d}.html"), "w", encoding="utf-8").write(_polish(html_doc))
     latest_date, latest_body = items[0]
     ymd = f"{latest_date[:4]}/{latest_date[4:6]}/{latest_date[6:]}"
     mid = ""
@@ -387,7 +388,7 @@ def build(kind, limit):
     html_doc = page(f"{cfg['title']}｜最新", f"{cfg['title']} {ymd}", cfg["sub"],
                     extra + mid + inner, dates,
                     f"https://littler5071.github.io/news/{cfg['dir']}/")
-    open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(html_doc)
+    open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(_polish(html_doc))
     print(f"[{kind}] 產出 {len(items)} 期，最新 {latest_date}")
     return True
 
