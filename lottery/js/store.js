@@ -27,6 +27,9 @@
         bgOpacity: 60,
         drawStyle: 'orchestra',
         applause: true,
+        idleCn: '聖誕快樂',
+        idleEn: 'MERRY CHRISTMAS',
+        brandText: 'Merry Christmas',
         showEmpNo: false,
         allowRepeat: false
       }

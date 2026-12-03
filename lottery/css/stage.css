@@ -311,6 +311,9 @@ body[data-phase="reveal"] .rays {
 /* 待機 */
 body[data-phase="idle"] .beam { opacity: .28; }
 body[data-phase="idle"] .name { opacity: .9; font-size: clamp(44px, 6.6vw, 140px); letter-spacing: .1em; font-weight: 800; }
+body[data-phase="idle"] .name.len-5 { font-size: clamp(38px, 5.4vw, 118px); }
+body[data-phase="idle"] .name.len-6 { font-size: clamp(32px, 4.6vw, 100px); }
+body[data-phase="idle"] .name.len-long { font-size: clamp(24px, 3.4vw, 78px); letter-spacing: .04em; }
 body[data-phase="idle"] .eyebrow { opacity: .85; }
 body[data-phase="idle"] .dept { opacity: 0; }
 

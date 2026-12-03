@@ -884,6 +884,11 @@
     }
     const nameInput = $('#setEventName');
     if (nameInput && document.activeElement !== nameInput) nameInput.value = S().eventName;
+    [['#setIdleCn', 'idleCn', '聖誕快樂'], ['#setIdleEn', 'idleEn', 'MERRY CHRISTMAS'], ['#setBrandText', 'brandText', 'Merry Christmas']]
+      .forEach(([sel, key, dft]) => {
+        const el = $(sel);
+        if (el && document.activeElement !== el) el.value = (s[key] != null ? s[key] : dft);
+      });
     $('#setSpin').value = s.spinMs;
     $('#setSpinVal').textContent = (s.spinMs / 1000).toFixed(1) + 's';
     $('#setTease').checked = !!s.tease;
@@ -1075,6 +1080,27 @@
     sendState();
     toast('背景音樂已切換');
   };
+  function bindStageText(sel, key, fallback) {
+    const el = $(sel);
+    if (!el) return;
+    let timer = null;
+    const commit = () => {
+      clearTimeout(timer);
+      timer = null;
+      const value = el.value.trim() || fallback;
+      if (value !== S().settings[key]) Store.updateSettings({ [key]: value });
+    };
+    el.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(commit, 450);
+    });
+    el.addEventListener('blur', commit);
+    el.addEventListener('change', commit);
+  }
+  bindStageText('#setIdleCn', 'idleCn', '聖誕快樂');
+  bindStageText('#setIdleEn', 'idleEn', 'MERRY CHRISTMAS');
+  bindStageText('#setBrandText', 'brandText', 'Merry Christmas');
+
   $('#setEventName').addEventListener('input', e => {
     const v = e.target.value;
     clearTimeout(nameTimer);

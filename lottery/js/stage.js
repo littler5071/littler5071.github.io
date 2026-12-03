@@ -17,7 +17,8 @@
     hint: $('#hint'),
     flash: $('#flash'),
     unlock: $('#unlock'),
-    photo: $('#bgPhoto')
+    photo: $('#bgPhoto'),
+    brand: document.querySelector('.brand-tag')
   };
 
   const THEMES = ['snow', 'crimson', 'mint', 'ice', 'minimal'];
@@ -308,9 +309,10 @@
     el.slot.style.opacity = '';
     el.slot.style.transform = '';
     setAccent(1);
-    setName('聖誕快樂');
+    const st = (snapshot && snapshot.settings) || {};
+    setName(st.idleCn || '聖誕快樂');
     showDept('');
-    el.eyebrow.textContent = 'MERRY CHRISTMAS';
+    el.eyebrow.textContent = st.idleEn || 'MERRY CHRISTMAS';
     el.hint.textContent = '等待控制台操作';
     el.prizeTag.textContent = snapshot
       ? `已抽出 ${snapshot.winnersCount} 位 · 候選 ${snapshot.stats.pool} 人`
@@ -325,6 +327,11 @@
     snapshot = snap;
     applyTheme(snap.settings && snap.settings.theme);
     applyBackground(snap.settings);
+    if (el.brand) el.brand.textContent = (snap.settings && snap.settings.brandText) || 'Merry Christmas';
+    if (el.body.dataset.phase === 'idle' && snap.settings) {
+      setName(snap.settings.idleCn || '聖誕快樂');
+      el.eyebrow.textContent = snap.settings.idleEn || 'MERRY CHRISTMAS';
+    }
     el.eventName.textContent = snap.eventName || 'LUCKY DRAW';
     soundOn = !(snap.settings && snap.settings.sound === false);
     musicUserOn = !(snap.settings && snap.settings.music === false);
