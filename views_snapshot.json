@@ -1,5 +1,5 @@
 {
- "snapshot_at": "2026-12-03 12:33:40",
+ "snapshot_at": "2026-12-03 18:43:18",
  "service": "abacus.jasoncameron.dev",
  "pages": {
   "3d/compare": 3,
@@ -113,7 +113,7 @@
   "stock/20261029-intraday": 2,
   "stock/20261029": 3,
   "stock/20261030-intraday": 2,
-  "stock/20261030": 6,
+  "stock/20261030": 7,
   "stock/20261102-intraday": 6,
   "stock/20261102": null,
   "stock/20261103-intraday": 2,
@@ -180,6 +180,7 @@
   "stock/20261202-jia": null,
   "stock/20261202": null,
   "stock/20261203-intraday": null,
+  "stock/20261203": null,
   "stock/backtest": 15,
   "stock/backtest16": 6,
   "stock": 252,
