@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：紅綠漸層＋飄雪紋（SVG 向量，無版權問題） -->
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#e0283f"/>
+      <stop offset="55%" stop-color="#9c1027"/>
+      <stop offset="100%" stop-color="#0f5c36"/>
+    </radialGradient>
+    <g id="flake" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+      <line x1="0" y1="-20" x2="0" y2="20"/>
+      <line x1="-17.3" y1="-10" x2="17.3" y2="10"/>
+      <line x1="-17.3" y1="10" x2="17.3" y2="-10"/>
+      <path d="M0 -13 l-5 -5 M0 -13 l5 -5 M0 13 l-5 5 M0 13 l5 5"/>
+      <path d="M-11.5 -6.6 l-1 -6 M-11.5 -6.6 l-6 -2 M11.5 6.6 l1 6 M11.5 6.6 l6 2"/>
+      <path d="M11.5 -6.6 l1 -6 M11.5 -6.6 l6 -2 M-11.5 6.6 l-1 6 M-11.5 6.6 l-6 2"/>
+    </g>
+    <pattern id="flakes" width="260" height="260" patternUnits="userSpaceOnUse">
+      <use xlink:href="#flake" x="50" y="50" transform="rotate(12 50 50) scale(.9)" opacity=".85"/>
+      <use xlink:href="#flake" x="180" y="150" transform="rotate(-8 180 150) scale(.6)" opacity=".6"/>
+      <use xlink:href="#flake" x="200" y="30" transform="rotate(25 200 30) scale(.45)" opacity=".5"/>
+      <use xlink:href="#flake" x="70" y="200" transform="rotate(-20 70 200) scale(.5)" opacity=".5"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g)"/>
+  <rect width="1920" height="1080" fill="url(#flakes)"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：紅白糖果斜條紋 -->
+  <defs>
+    <pattern id="stripes" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="60" height="120" fill="#c8102e"/>
+      <rect x="60" width="60" height="120" fill="#fffaf2"/>
+    </pattern>
+    <radialGradient id="wash" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#fffaf2" stop-opacity=".0"/>
+      <stop offset="100%" stop-color="#fffaf2" stop-opacity=".55"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#stripes)"/>
+  <rect width="1920" height="1080" fill="url(#wash)"/>
+</svg>

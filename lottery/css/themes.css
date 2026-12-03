@@ -1,0 +1,228 @@
+/* ===== 畫面風格（投影舞台＋控制台共用）=====
+   切換方式：設定 → 畫面風格，會同步到投影舞台。
+   html[data-theme="名稱"] 決定目前風格；未設定時使用 snow。
+   --s-*   投影舞台
+   --t1~4  獎項等級顏色
+   --fx-*  粒子（飄雪、彩帶、漩渦）
+   其餘    控制台
+*/
+
+/* ---------- 雪白金（預設） ---------- */
+:root,
+html[data-theme="snow"] {
+  --s-bg1: #fffdf8; --s-bg2: #fff3e3; --s-bg3: #fff8f0;
+  --s-wash: rgba(255, 248, 238, .35);
+  --s-photo-shadow: 0 0 5px #fff, 0 0 18px rgba(255, 255, 255, .92), 0 4px 14px rgba(120, 20, 40, .3);
+  --s-photo-shadow-2: 0 0 5px #fff, 0 0 12px rgba(255, 255, 255, .85);
+  --s-center: rgba(255, 255, 255, .95);
+  --s-spot1: rgba(255, 206, 130, .42); --s-spot2: rgba(255, 130, 130, .3);
+  --s-deco1: rgba(255, 178, 96, .55); --s-deco2: rgba(255, 132, 120, .42); --s-deco3: rgba(255, 218, 166, .42);
+  --s-deco-opacity: .85;
+  --s-grid: rgba(163, 18, 43, .045);
+  --s-beam: rgba(206, 140, 40, .14);
+  --s-core: rgba(255, 190, 96, .42); --s-core2: rgba(255, 205, 130, .2);
+  --s-rays: rgba(206, 138, 40, .36);
+  --s-vig: rgba(196, 96, 76, .12); --s-vig2: rgba(160, 62, 56, .22);
+  --s-flash: #ffffff; --s-flash2: rgba(255, 226, 170, .8);
+  --s-title: #7a281a; --s-title-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+  --s-ink: #a3122b; --s-ink2: #7a281a; --s-ink3: #965c46;
+  --s-name-shadow: 0 3px 0 rgba(255, 255, 255, .9), 0 0 30px rgba(255, 255, 255, .55), 0 14px 36px rgba(150, 20, 40, .18);
+  --s-eyebrow: #a3122b; --s-eyebrow-shadow: 0 2px 0 rgba(255, 255, 255, .75);
+  --s-dept: #8d2b1f; --s-dept-shadow: 0 2px 0 rgba(255, 255, 255, .85), 0 6px 18px rgba(150, 20, 40, .16);
+  --s-prize: #a3122b; --s-hint: #7a3428; --s-brand: #b3760f;
+  --s-charge: #c0392b; --s-lock: #7d1020;
+  --s-roll-shadow: 0 3px 0 rgba(255, 255, 255, .9), 0 0 26px rgba(255, 255, 255, .6), 0 14px 34px rgba(150, 20, 40, .2);
+  --s-reveal-shadow: 0 3px 0 #fff, 0 0 10px rgba(255, 255, 255, .9), 0 0 46px rgba(255, 190, 96, .85), 0 16px 44px rgba(150, 20, 40, .22);
+  --s-card-bg: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 246, 232, .88));
+  --s-card-line: rgba(180, 50, 40, .3);
+  --s-card-shadow: 0 14px 34px rgba(150, 40, 30, .16), inset 0 0 24px rgba(255, 200, 130, .25);
+  --s-wc-name: #a3122b; --s-wc-dept: #9a6a12;
+  --s-unlock-bg: rgba(255, 248, 238, .9); --s-unlock-icon: #b3760f;
+  --t1: #b3760f; --t2: #c8102e; --t3: #128a4a; --t4: #1a6d8c;
+  --fx-dust: #e8b45a; --fx-star: #b3122a; --fx-name: #a3122b; --fx-vortex: #cf9236;
+  --fx-confetti: #c8102e,#128a4a,#e0a63c,#7a1a2a,#2f8fb5,#fff3dc;
+  --fx-alpha: 1;
+  --c-body: radial-gradient(ellipse 58% 42% at 50% -6%, rgba(255, 110, 110, .22), transparent 70%),
+    radial-gradient(ellipse 52% 40% at 102% 104%, rgba(255, 186, 96, .3), transparent 72%), #fff5e7;
+  --bg: #fff5e7; --panel: #ffffff; --panel-2: #fff8ee; --panel-3: #ffe8d2;
+  --line: #ecd2b6; --line-soft: #f5e3ce; --txt: #43201c; --dim: #8d6455; --dim-2: #b48a78;
+  --gold: #b3760f; --gold-2: #8a5a08; --gold-deep: #7a4c06;
+  --accent: #c8102e; --accent-deep: #a3122b; --ok: #128a4a; --danger: #c8102e;
+  --btn-p1: #ffd976; --btn-p2: #eba32b; --btn-pline: #c58b1c; --btn-ptxt: #3a1e05;
+  --shadow: 0 12px 30px rgba(140, 70, 40, .12);
+}
+
+/* ---------- 紅金宴會（較飽和、舞台對比最強） ---------- */
+html[data-theme="crimson"] {
+  --s-bg1: #c81d36; --s-bg2: #e2374f; --s-bg3: #a3132a;
+  --s-wash: rgba(140, 10, 30, .38);
+  --s-photo-shadow: 0 0 6px rgba(60, 0, 10, .95), 0 0 26px rgba(40, 0, 8, .7);
+  --s-photo-shadow-2: 0 0 6px rgba(60, 0, 10, .9), 0 0 16px rgba(40, 0, 8, .6);
+  --s-center: rgba(255, 120, 130, .35);
+  --s-spot1: rgba(255, 214, 120, .5); --s-spot2: rgba(255, 255, 255, .18);
+  --s-deco1: rgba(255, 214, 120, .45); --s-deco2: rgba(255, 255, 255, .22); --s-deco3: rgba(255, 190, 190, .25);
+  --s-deco-opacity: .9;
+  --s-grid: rgba(255, 255, 255, .06);
+  --s-beam: rgba(255, 214, 120, .18);
+  --s-core: rgba(255, 226, 150, .45); --s-core2: rgba(255, 200, 120, .18);
+  --s-rays: rgba(255, 214, 120, .38);
+  --s-vig: rgba(90, 0, 14, .12); --s-vig2: rgba(60, 0, 10, .32);
+  --s-flash: #ffffff; --s-flash2: rgba(255, 226, 150, .85);
+  --s-title: #fff4d6; --s-title-shadow: 0 2px 8px rgba(80, 0, 12, .6);
+  --s-ink: #ffffff; --s-ink2: #ffe9b8; --s-ink3: #ffd9a0;
+  --s-name-shadow: 0 0 6px rgba(70, 0, 14, .9), 0 0 26px rgba(50, 0, 10, .6), 0 10px 28px rgba(50, 0, 10, .5);
+  --s-eyebrow: #ffe7a3; --s-eyebrow-shadow: 0 2px 8px rgba(80, 0, 12, .5);
+  --s-dept: #ffe9c7; --s-dept-shadow: 0 2px 10px rgba(80, 0, 12, .55);
+  --s-prize: #ffe7a3; --s-hint: #ffe7c2; --s-brand: #ffd166;
+  --s-charge: #ffd7d7; --s-lock: #fff1c4;
+  --s-roll-shadow: 0 0 6px rgba(70, 0, 14, .9), 0 0 22px rgba(50, 0, 10, .55);
+  --s-reveal-shadow: 0 0 6px rgba(255, 255, 255, .95), 0 0 18px rgba(70, 0, 14, .85), 0 0 46px rgba(255, 210, 120, .75);
+  --s-card-bg: linear-gradient(180deg, rgba(255, 250, 240, .96), rgba(255, 236, 200, .92));
+  --s-card-line: rgba(255, 214, 120, .8);
+  --s-card-shadow: 0 14px 34px rgba(60, 0, 10, .35);
+  --s-wc-name: #a3122b; --s-wc-dept: #9a6a12;
+  --s-unlock-bg: rgba(160, 20, 40, .92); --s-unlock-icon: #ffd166;
+  --t1: #ffd166; --t2: #ffffff; --t3: #bff0cf; --t4: #cfe9ff;
+  --fx-dust: #ffe6a8; --fx-star: #ffd166; --fx-name: #ffffff; --fx-vortex: #ffd166;
+  --fx-confetti: #ffd166,#ffffff,#ffb3bf,#fff3dc,#7fd08f,#8fd0ff;
+  --fx-alpha: 1;
+  --c-body: radial-gradient(ellipse 58% 42% at 50% -6%, rgba(200, 16, 46, .14), transparent 70%),
+    radial-gradient(ellipse 52% 40% at 102% 104%, rgba(255, 186, 96, .24), transparent 72%), #fff0f0;
+  --bg: #fff0f0; --panel: #ffffff; --panel-2: #fff5f5; --panel-3: #ffe3e6;
+  --line: #f0c4c9; --line-soft: #f7dde0; --txt: #4a1620; --dim: #9a5560; --dim-2: #c08a92;
+  --gold: #b8860b; --gold-2: #8a6208; --gold-deep: #7a5508;
+  --accent: #c8102e; --accent-deep: #8e0c22; --ok: #128a4a; --danger: #c8102e;
+  --btn-p1: #ffd166; --btn-p2: #e0a63c; --btn-pline: #b8860b; --btn-ptxt: #3a1e05;
+  --shadow: 0 12px 30px rgba(140, 20, 40, .14);
+}
+
+/* ---------- 薄荷松綠（綠金配色，清爽） ---------- */
+html[data-theme="mint"] {
+  --s-bg1: #f5fdf8; --s-bg2: #e4f6ea; --s-bg3: #fbfffc;
+  --s-wash: rgba(240, 252, 245, .32);
+  --s-photo-shadow: 0 0 5px #fff, 0 0 18px rgba(255, 255, 255, .92), 0 4px 14px rgba(10, 70, 40, .28);
+  --s-photo-shadow-2: 0 0 5px #fff, 0 0 12px rgba(255, 255, 255, .85);
+  --s-center: rgba(255, 255, 255, .95);
+  --s-spot1: rgba(120, 210, 160, .34); --s-spot2: rgba(255, 214, 130, .28);
+  --s-deco1: rgba(120, 210, 160, .42); --s-deco2: rgba(255, 214, 130, .36); --s-deco3: rgba(180, 235, 200, .36);
+  --s-deco-opacity: .8;
+  --s-grid: rgba(20, 110, 70, .05);
+  --s-beam: rgba(40, 160, 100, .12);
+  --s-core: rgba(90, 200, 140, .32); --s-core2: rgba(150, 230, 180, .16);
+  --s-rays: rgba(40, 160, 100, .26);
+  --s-vig: rgba(20, 110, 70, .08); --s-vig2: rgba(10, 80, 50, .2);
+  --s-flash: #ffffff; --s-flash2: rgba(200, 255, 220, .8);
+  --s-title: #14603e; --s-title-shadow: 0 1px 0 #ffffff;
+  --s-ink: #17724a; --s-ink2: #14603e; --s-ink3: #4d8a6a;
+  --s-name-shadow: 0 3px 0 #ffffff, 0 0 26px rgba(120, 220, 160, .55), 0 14px 30px rgba(10, 80, 50, .16);
+  --s-eyebrow: #17724a; --s-eyebrow-shadow: 0 2px 0 #ffffff;
+  --s-dept: #14603e; --s-dept-shadow: 0 2px 0 #ffffff;
+  --s-prize: #17724a; --s-hint: #14603e; --s-brand: #c48a12;
+  --s-charge: #2a9d6a; --s-lock: #0e5c3a;
+  --s-roll-shadow: 0 3px 0 #ffffff, 0 0 22px rgba(120, 220, 160, .5);
+  --s-reveal-shadow: 0 3px 0 #ffffff, 0 0 12px rgba(255, 255, 255, .9), 0 0 46px rgba(120, 220, 160, .8);
+  --s-card-bg: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(236, 252, 242, .9));
+  --s-card-line: rgba(40, 160, 100, .3);
+  --s-card-shadow: 0 14px 34px rgba(20, 100, 60, .14);
+  --s-wc-name: #17724a; --s-wc-dept: #9a6a12;
+  --s-unlock-bg: rgba(240, 252, 245, .92); --s-unlock-icon: #c48a12;
+  --t1: #c48a12; --t2: #17724a; --t3: #0e8f7a; --t4: #2b7bb9;
+  --fx-dust: #7fc9a0; --fx-star: #17724a; --fx-name: #17724a; --fx-vortex: #3aa873;
+  --fx-confetti: #17724a,#c48a12,#2b9d6a,#7fd08f,#e8c35a,#ffffff;
+  --fx-alpha: 1;
+  --c-body: radial-gradient(ellipse 58% 42% at 50% -6%, rgba(40, 160, 100, .14), transparent 70%),
+    radial-gradient(ellipse 52% 40% at 102% 104%, rgba(255, 214, 130, .3), transparent 72%), #f0faf4;
+  --bg: #f0faf4; --panel: #ffffff; --panel-2: #f5fcf8; --panel-3: #e2f5ea;
+  --line: #bfe3cc; --line-soft: #d9efe2; --txt: #173d2a; --dim: #4f7a63; --dim-2: #7aa58d;
+  --gold: #17724a; --gold-2: #0e5c3a; --gold-deep: #0e5c3a;
+  --accent: #17724a; --accent-deep: #0e5c3a; --ok: #128a4a; --danger: #c8102e;
+  --btn-p1: #8fe0b4; --btn-p2: #4fbf85; --btn-pline: #2f9d66; --btn-ptxt: #06301d;
+  --shadow: 0 12px 30px rgba(20, 100, 60, .12);
+}
+
+/* ---------- 冰雪藍（冷色、清亮） ---------- */
+html[data-theme="ice"] {
+  --s-bg1: #f7fcff; --s-bg2: #e2f1fb; --s-bg3: #ffffff;
+  --s-wash: rgba(240, 249, 255, .32);
+  --s-photo-shadow: 0 0 5px #fff, 0 0 18px rgba(255, 255, 255, .92), 0 4px 14px rgba(20, 60, 120, .28);
+  --s-photo-shadow-2: 0 0 5px #fff, 0 0 12px rgba(255, 255, 255, .85);
+  --s-center: rgba(255, 255, 255, .95);
+  --s-spot1: rgba(150, 210, 255, .4); --s-spot2: rgba(200, 225, 255, .5);
+  --s-deco1: rgba(150, 205, 255, .4); --s-deco2: rgba(190, 220, 255, .5); --s-deco3: rgba(255, 255, 255, .7);
+  --s-deco-opacity: .8;
+  --s-grid: rgba(30, 90, 160, .05);
+  --s-beam: rgba(60, 140, 220, .12);
+  --s-core: rgba(120, 180, 255, .32); --s-core2: rgba(180, 220, 255, .16);
+  --s-rays: rgba(60, 140, 220, .24);
+  --s-vig: rgba(40, 90, 150, .08); --s-vig2: rgba(20, 60, 110, .2);
+  --s-flash: #ffffff; --s-flash2: rgba(200, 230, 255, .85);
+  --s-title: #1d4f91; --s-title-shadow: 0 1px 0 #ffffff;
+  --s-ink: #1d4f91; --s-ink2: #1d4f91; --s-ink3: #5b7fa8;
+  --s-name-shadow: 0 3px 0 #ffffff, 0 0 26px rgba(150, 205, 255, .6), 0 14px 30px rgba(20, 60, 120, .16);
+  --s-eyebrow: #2f7fc1; --s-eyebrow-shadow: 0 2px 0 #ffffff;
+  --s-dept: #2f5f94; --s-dept-shadow: 0 2px 0 #ffffff;
+  --s-prize: #2f7fc1; --s-hint: #2f5f94; --s-brand: #b08a2a;
+  --s-charge: #3c8fd8; --s-lock: #173f7a;
+  --s-roll-shadow: 0 3px 0 #ffffff, 0 0 22px rgba(150, 205, 255, .6);
+  --s-reveal-shadow: 0 3px 0 #ffffff, 0 0 12px #ffffff, 0 0 46px rgba(120, 180, 255, .8);
+  --s-card-bg: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(230, 244, 255, .9));
+  --s-card-line: rgba(47, 127, 193, .3);
+  --s-card-shadow: 0 14px 34px rgba(30, 80, 140, .14);
+  --s-wc-name: #1d4f91; --s-wc-dept: #5b7fa8;
+  --s-unlock-bg: rgba(243, 250, 255, .92); --s-unlock-icon: #2f7fc1;
+  --t1: #d19a1a; --t2: #2f7fc1; --t3: #17a38a; --t4: #7a5cd6;
+  --fx-dust: #9ccfff; --fx-star: #2f7fc1; --fx-name: #2f7fc1; --fx-vortex: #5aa6e8;
+  --fx-confetti: #2f7fc1,#9ccfff,#ffffff,#d19a1a,#7a5cd6,#17a38a;
+  --fx-alpha: 1;
+  --c-body: radial-gradient(ellipse 58% 42% at 50% -6%, rgba(47, 127, 193, .14), transparent 70%),
+    radial-gradient(ellipse 52% 40% at 102% 104%, rgba(150, 210, 255, .3), transparent 72%), #eef7fd;
+  --bg: #eef7fd; --panel: #ffffff; --panel-2: #f5fbff; --panel-3: #e1f0fa;
+  --line: #bcd9ee; --line-soft: #d8eaf6; --txt: #17355c; --dim: #56779a; --dim-2: #8aa6c2;
+  --gold: #2f7fc1; --gold-2: #1d4f91; --gold-deep: #1d4f91;
+  --accent: #2f7fc1; --accent-deep: #1d4f91; --ok: #17a38a; --danger: #d6455a;
+  --btn-p1: #bfe3ff; --btn-p2: #63a9e0; --btn-pline: #3d8ccc; --btn-ptxt: #0d2d52;
+  --shadow: 0 12px 30px rgba(30, 80, 140, .12);
+}
+
+/* ---------- 極簡白（無裝飾、只留字與一點紅） ---------- */
+html[data-theme="minimal"] {
+  --s-bg1: #ffffff; --s-bg2: #ffffff; --s-bg3: #fbfbfb;
+  --s-wash: rgba(255, 255, 255, .42);
+  --s-photo-shadow: 0 0 6px #fff, 0 0 18px rgba(255, 255, 255, .9), 0 3px 12px rgba(0, 0, 0, .22);
+  --s-photo-shadow-2: 0 0 5px #fff, 0 0 12px rgba(255, 255, 255, .85);
+  --s-center: rgba(255, 255, 255, 1);
+  --s-spot1: rgba(0, 0, 0, 0); --s-spot2: rgba(0, 0, 0, 0);
+  --s-deco1: rgba(0, 0, 0, 0); --s-deco2: rgba(0, 0, 0, 0); --s-deco3: rgba(0, 0, 0, 0);
+  --s-deco-opacity: 0;
+  --s-grid: rgba(0, 0, 0, .035);
+  --s-beam: rgba(0, 0, 0, 0);
+  --s-core: rgba(0, 0, 0, 0); --s-core2: rgba(0, 0, 0, 0);
+  --s-rays: rgba(0, 0, 0, 0);
+  --s-vig: rgba(0, 0, 0, 0); --s-vig2: rgba(0, 0, 0, 0);
+  --s-flash: #ffffff; --s-flash2: rgba(255, 255, 255, 0);
+  --s-title: #111111; --s-title-shadow: none;
+  --s-ink: #c8102e; --s-ink2: #333333; --s-ink3: #888888;
+  --s-name-shadow: none;
+  --s-eyebrow: #c8102e; --s-eyebrow-shadow: none;
+  --s-dept: #444444; --s-dept-shadow: none;
+  --s-prize: #c8102e; --s-hint: #555555; --s-brand: #111111;
+  --s-charge: #c8102e; --s-lock: #111111;
+  --s-roll-shadow: none;
+  --s-reveal-shadow: none;
+  --s-card-bg: #ffffff;
+  --s-card-line: #e5e5e5;
+  --s-card-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+  --s-wc-name: #111111; --s-wc-dept: #c8102e;
+  --s-unlock-bg: rgba(255, 255, 255, .96); --s-unlock-icon: #c8102e;
+  --t1: #c8102e; --t2: #111111; --t3: #2f6f4f; --t4: #3a6ea5;
+  --fx-dust: #cccccc; --fx-star: #c8102e; --fx-name: #111111; --fx-vortex: #c8102e;
+  --fx-confetti: #c8102e,#111111,#888888,#cccccc;
+  --fx-alpha: .35;
+  --c-body: #f7f7f7;
+  --bg: #f7f7f7; --panel: #ffffff; --panel-2: #fafafa; --panel-3: #f0f0f0;
+  --line: #dddddd; --line-soft: #eeeeee; --txt: #111111; --dim: #666666; --dim-2: #999999;
+  --gold: #111111; --gold-2: #333333; --gold-deep: #111111;
+  --accent: #111111; --accent-deep: #000000; --ok: #2f6f4f; --danger: #c8102e;
+  --btn-p1: #111111; --btn-p2: #333333; --btn-pline: #111111; --btn-ptxt: #ffffff;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .06);
+}

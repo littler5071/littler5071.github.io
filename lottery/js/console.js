@@ -313,13 +313,6 @@
     setBusy(false);
     clearTimeout(busyTimer);
     if (silent) toast('投影畫面無回應，已解除鎖定', 'warn');
-
-    // 這一輪抽完：自動把背景音樂接回來（並維持循環播放）
-    if (S().settings.music) {
-      musicPaused = false;
-      updateMusicBtn();
-      Bus.send({ type: 'music', on: true }, stageWin);
-    }
   }
 
   async function startDraw(override) {
@@ -598,8 +591,13 @@
     });
   }
 
+  function applyConsoleTheme() {
+    const id = (S().settings && S().settings.theme) || 'snow';
+    if (document.documentElement.dataset.theme !== id) document.documentElement.dataset.theme = id;
+  }
+
   function renderAll() {
-    if (!Store.prizeOf(currentPrizeId)) pickDefaultPrize();
+    applyConsoleTheme();
     renderHeader();
     renderChips();
     renderPanel();
@@ -852,8 +850,38 @@
     });
   }
 
+  const THEME_HINTS = {
+    snow: '雪白金：白底金紅字，光斑較柔和（預設）。',
+    crimson: '紅金宴會：紅底白金字，對比最強，適合投影距離遠的場地。',
+    mint: '薄荷松綠：淺綠底綠字金點綴，清爽不刺眼。',
+    ice: '冰雪藍：冷色調藍白，乾淨俐落。',
+    minimal: '極簡白：白底黑字、無光斑與光線，最單純。'
+  };
+
+  function initBgSelect() {
+    const sel = $('#setBgImage');
+    if (!sel || sel.options.length || !window.BG_IMAGES) return;
+    sel.innerHTML = BG_IMAGES.map(b => `<option value="${b.id}">${b.label}</option>`).join('');
+  }
+
   function renderSettings() {
     const s = S().settings;
+    const themeSel = $('#setTheme');
+    if (themeSel) {
+      themeSel.value = s.theme || 'snow';
+      $('#setThemeHint').textContent = THEME_HINTS[themeSel.value] || '';
+    }
+    const bgSel = $('#setBgImage');
+    if (bgSel) {
+      bgSel.value = s.bgImage || 'none';
+      const item = window.bgItem ? bgItem(bgSel.value) : null;
+      $('#setBgHint').textContent = (item && item.credit) || '只有投影畫面會套用背景圖片。';
+    }
+    const bgOp = $('#setBgOpacity');
+    if (bgOp) {
+      bgOp.value = s.bgOpacity == null ? 60 : s.bgOpacity;
+      $('#setBgOpacityVal').textContent = bgOp.value + '%';
+    }
     const nameInput = $('#setEventName');
     if (nameInput && document.activeElement !== nameInput) nameInput.value = S().eventName;
     $('#setSpin').value = s.spinMs;
@@ -868,10 +896,6 @@
     if (bt) bt.value = s.bgm || 'jingle';
     $('#setEmpNo').checked = !!s.showEmpNo;
     $('#setRepeat').checked = !!s.allowRepeat;
-    const idleIn = $('#setIdleText');
-    if (idleIn && document.activeElement !== idleIn) idleIn.value = s.idleText || '聖誕快樂';
-    const kickIn = $('#setKicker');
-    if (kickIn && document.activeElement !== kickIn) kickIn.value = s.kickerText || 'MERRY CHRISTMAS';
   }
 
   /* ---------------- 事件綁定 ---------------- */
@@ -1008,18 +1032,6 @@
     Store.updateSettings({ spinMs: v });
   });
   $('#setTease').onchange = e => Store.updateSettings({ tease: e.target.checked });
-  if ($('#setIdleText')) {
-    $('#setIdleText').oninput = e => {
-      Store.updateSettings({ idleText: e.target.value });
-      sendState();
-    };
-  }
-  if ($('#setKicker')) {
-    $('#setKicker').oninput = e => {
-      Store.updateSettings({ kickerText: e.target.value });
-      sendState();
-    };
-  }
   $('#setSound').onchange = e => {
     Store.updateSettings({ sound: e.target.checked });
     Bus.send({ type: 'setting', sound: e.target.checked }, stageWin);
@@ -1034,6 +1046,25 @@
     Store.updateSettings({ applause: e.target.checked });
     sendState();
   };
+  $('#setTheme').onchange = e => {
+    Store.updateSettings({ theme: e.target.value });
+    applyConsoleTheme();
+    $('#setThemeHint').textContent = THEME_HINTS[e.target.value] || '';
+    sendState();
+    toast('畫面風格已切換（投影畫面同步更新）');
+  };
+  $('#setBgImage').onchange = e => {
+    Store.updateSettings({ bgImage: e.target.value });
+    const item = window.bgItem ? bgItem(e.target.value) : null;
+    $('#setBgHint').textContent = (item && item.credit) || '';
+    toast('背景圖片已切換（投影畫面）');
+  };
+  $('#setBgOpacity').addEventListener('input', e => {
+    $('#setBgOpacityVal').textContent = e.target.value + '%';
+  });
+  $('#setBgOpacity').addEventListener('change', e => {
+    Store.updateSettings({ bgOpacity: Number(e.target.value) });
+  });
   $('#setDrawStyle').onchange = e => {
     Store.updateSettings({ drawStyle: e.target.value });
     sendState();
@@ -1143,6 +1174,7 @@
   });
 
   pickDefaultPrize();
+  initBgSelect();
   renderAll();
   updateStagePill();
   startHeartbeat();

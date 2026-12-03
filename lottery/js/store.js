@@ -22,12 +22,13 @@
         sound: true,
         music: true,
         bgm: 'jingle',
+        theme: 'snow',
+        bgImage: 'none',
+        bgOpacity: 60,
         drawStyle: 'orchestra',
         applause: true,
         showEmpNo: false,
-        allowRepeat: false,
-        idleText: '聖誕快樂',
-        kickerText: 'MERRY CHRISTMAS'
+        allowRepeat: false
       }
     };
   }

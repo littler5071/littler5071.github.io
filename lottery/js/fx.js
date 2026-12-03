@@ -7,6 +7,8 @@
     ctx: null,
     W: 0, H: 0, dpr: 1,
     accent: '#f5c461',
+    palette: { dust: '#e8b45a', star: '#b3122a', name: '#a3122b', vortex: '#cf9236', confetti: ['#c8102e'] },
+    alpha: 1,
     embers: [],
     vortexParts: [],
     names: [],
@@ -21,8 +23,23 @@
   function rand(a, b) { return a + Math.random() * (b - a); }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
+  /* 依目前畫面風格讀取粒子顏色（css/themes.css 的 --fx-*） */
+  FX.refreshPalette = function () {
+    const cs = getComputedStyle(document.documentElement);
+    const read = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
+    FX.palette = {
+      dust: read('--fx-dust', '#e8b45a'),
+      star: read('--fx-star', '#b3122a'),
+      name: read('--fx-name', '#a3122b'),
+      vortex: read('--fx-vortex', '#cf9236'),
+      confetti: read('--fx-confetti', '#c8102e').split(',').map(s => s.trim()).filter(Boolean)
+    };
+    FX.alpha = parseFloat(read('--fx-alpha', '1')) || 0;
+  };
+
   FX.init = function (canvas) {
     FX.canvas = canvas;
+    FX.refreshPalette();
     FX.ctx = canvas.getContext('2d');
     resize();
     global.addEventListener('resize', resize);
@@ -137,7 +154,7 @@
     const p = power || 1;
     const cx = FX.W / 2;
     const cy = FX.H * .46;
-    const colors = ['#c8102e', '#128a4a', '#e0a63c', '#7a1a2a', '#2f8fb5', '#fff3dc'];
+    const colors = FX.palette.confetti;
 
     const n = Math.round(150 * p * FX.intensity);
     for (let i = 0; i < n; i++) {
@@ -196,7 +213,7 @@
         vx: Math.cos(a) * rand(40, 260),
         vy: Math.sin(a) * rand(40, 260),
         g: rand(200, 400), w: 2.5, h: 2.5, rot: 0, vr: 0,
-        color: '#e0a63c', life: rand(.7, 1.6), age: 0, shape: 'circle'
+        color: FX.palette.confetti[2] || FX.palette.star, life: rand(.7, 1.6), age: 0, shape: 'circle'
       });
     }
   };
@@ -231,7 +248,7 @@
       if (e.gold) {
         // 深紅星芒
         const s = e.r * 2.4;
-        c.fillStyle = hexA('#b3122a', a * .9);
+        c.fillStyle = hexA(FX.palette.star, a * .9 * FX.alpha);
         c.fillRect(e.x - s, e.y - 0.7, s * 2, 1.4);
         c.fillRect(e.x - 0.7, e.y - s, 1.4, s * 2);
         c.beginPath();
@@ -239,7 +256,7 @@
         c.fill();
       } else {
         c.beginPath();
-        c.fillStyle = hexA('#e8b45a', a * .7);
+        c.fillStyle = hexA(FX.palette.dust, a * .7 * FX.alpha);
         c.arc(e.x, e.y, e.r, 0, Math.PI * 2);
         c.fill();
       }
@@ -268,7 +285,7 @@
         c.font = n.font;
         c.textAlign = 'center';
         c.textBaseline = 'middle';
-        c.fillStyle = hexA('#a3122b', n.alpha * .85);
+        c.fillStyle = hexA(FX.palette.name, n.alpha * .85);
         c.fillText(n.text, 0, 0);
         c.restore();
       }
@@ -289,7 +306,7 @@
         const px = cx + Math.cos(v.ang - v.spin * 15) * (v.rad + 34);
         const py = cy + Math.sin(v.ang - v.spin * 15) * (v.rad + 34) * .62;
         c.beginPath();
-        c.strokeStyle = hexA('#cf9236', v.alpha * .45);
+        c.strokeStyle = hexA(FX.palette.vortex, v.alpha * .45);
         c.lineWidth = v.w * 1.25;
         c.moveTo(px, py);
         c.lineTo(x, y);

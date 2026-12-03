@@ -16,15 +16,29 @@
     prizeTag: $('#prizeTag'),
     hint: $('#hint'),
     flash: $('#flash'),
-    unlock: $('#unlock')
+    unlock: $('#unlock'),
+    photo: $('#bgPhoto')
   };
 
-  const TIER = {
-    1: { c: '#ffd166', c2: '#fff0c2', deep: '#b3760f' },   // 金星
-    2: { c: '#ff4d5a', c2: '#ffc2c8', deep: '#8e1b26' },   // 聖誕紅
-    3: { c: '#3ddc84', c2: '#c8ffe0', deep: '#12703f' },   // 聖誕綠
-    4: { c: '#7fd8ff', c2: '#d8f6ff', deep: '#1a6d8c' }    // 冰藍
-  };
+  const THEMES = ['snow', 'crimson', 'mint', 'ice', 'minimal'];
+
+  // 套用畫面風格（css/themes.css）：切換 html[data-theme] 後，粒子顏色重新讀取
+  function applyTheme(id) {
+    const name = THEMES.indexOf(id) >= 0 ? id : 'snow';
+    if (document.documentElement.dataset.theme !== name) document.documentElement.dataset.theme = name;
+    FX.refreshPalette();
+  }
+
+  // 背景照片：依設定的背景圖與透明度（預設 60%）
+  function applyBackground(settings) {
+    const item = bgItem(settings && settings.bgImage);
+    const raw = settings && settings.bgOpacity;
+    const pct = raw == null ? 60 : Math.min(100, Math.max(0, Number(raw) || 0));
+    el.photo.style.backgroundImage = item.file ? `url('${item.file}')` : 'none';
+    el.photo.style.opacity = item.file ? String(pct / 100) : '0';
+    // 有照片時關閉 CSS 光斑，避免兩種圓點疊在一起變髒
+    el.body.classList.toggle('has-photo', !!item.file);
+  }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
@@ -57,13 +71,10 @@
   }
 
   function setAccent(tier) {
-    const t = TIER[tier] || TIER[4];
-    const s = document.documentElement.style;
-    s.setProperty('--accent', t.deep);
-    s.setProperty('--accent-2', t.c2);
-    s.setProperty('--accent-deep', t.deep);
-    s.setProperty('--accent-bright', t.c);
-    FX.setAccent(t.deep, tier === 1 ? 1.45 : tier === 2 ? 1.15 : tier === 3 ? 1 : 0.85);
+    const key = tier >= 1 && tier <= 4 ? tier : 4;
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--t' + key).trim() || '#b3760f';
+    document.documentElement.style.setProperty('--accent', color);
+    FX.setAccent(color, tier === 1 ? 1.45 : tier === 2 ? 1.15 : tier === 3 ? 1 : 0.85);
   }
 
   function setName(text) {
@@ -285,26 +296,10 @@
     }
 
     running = false;
-    // 一輪結束：背景音樂自動接回並持續循環
-    musicDrawPaused = false;
-    syncBGM();
     send({ type: 'draw-done', roundId: payload.roundId });
   }
 
   /* ---------------- 待機 / 狀態 ---------------- */
-  // 直接開投影頁時，先讀一次本機設定（沒有控制台連線也有正確文字）
-  let localCfg = {};
-  function refreshLocalCfg() {
-    try {
-      const raw = localStorage.getItem('luckyDraw.v1');
-      localCfg = raw ? ((JSON.parse(raw) || {}).settings || {}) : {};
-    } catch (e) { localCfg = {}; }
-    return localCfg;
-  }
-  function localSettings() { return localCfg.idleText !== undefined ? localCfg : refreshLocalCfg(); }
-  refreshLocalCfg();
-  window.addEventListener('storage', e => { if (e.key === 'luckyDraw.v1') refreshLocalCfg(); });
-
   function renderIdle() {
     setPhase('idle');
     clearWinners();
@@ -313,11 +308,9 @@
     el.slot.style.opacity = '';
     el.slot.style.transform = '';
     setAccent(1);
-    const ls = localSettings();
-    const st = (snapshot && snapshot.settings) || {};
-    setName(st.idleText || ls.idleText || '聖誕快樂');
+    setName('聖誕快樂');
     showDept('');
-    el.eyebrow.textContent = st.kickerText || ls.kickerText || 'MERRY CHRISTMAS';
+    el.eyebrow.textContent = 'MERRY CHRISTMAS';
     el.hint.textContent = '等待控制台操作';
     el.prizeTag.textContent = snapshot
       ? `已抽出 ${snapshot.winnersCount} 位 · 候選 ${snapshot.stats.pool} 人`
@@ -330,6 +323,8 @@
   function applySnapshot(snap) {
     if (!snap) return;
     snapshot = snap;
+    applyTheme(snap.settings && snap.settings.theme);
+    applyBackground(snap.settings);
     el.eventName.textContent = snap.eventName || 'LUCKY DRAW';
     soundOn = !(snap.settings && snap.settings.sound === false);
     musicUserOn = !(snap.settings && snap.settings.music === false);
@@ -340,12 +335,6 @@
     }
     SFX.enabled = soundOn;
     syncBGM();
-    // 待機中改字：立刻反映（不用重新整理投影）
-    if (el.body.dataset.phase === 'idle') {
-      const _ls = refreshLocalCfg();
-      setName((snap.settings && snap.settings.idleText) || _ls.idleText || '聖誕快樂');
-      el.eyebrow.textContent = (snap.settings && snap.settings.kickerText) || _ls.kickerText || 'MERRY CHRISTMAS';
-    }
     if (snap.stats) {
       el.poolInfo.innerHTML = `候選 <b>${snap.stats.pool}</b> 人<br>已抽出 ${snap.winnersCount || 0} 位`;
       if (el.body.dataset.phase === 'idle') {

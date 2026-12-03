@@ -57,7 +57,7 @@
 .prize-title {
   font-size: 40px; font-weight: 900; letter-spacing: .02em; line-height: 1.15;
   margin-top: 6px;
-  background: linear-gradient(180deg, #d4142f 0%, #a3122b 55%, #7d1020 100%);
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 4px 14px rgba(200, 40, 60, .18));
 }

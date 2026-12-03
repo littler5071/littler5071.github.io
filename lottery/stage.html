@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUCKY DRAW｜舞台畫面</title>
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/themes.css">
 <link rel="stylesheet" href="css/stage.css">
-<link rel="stylesheet" href="css/festive.css">
 </head>
 <body class="stage" data-phase="idle">
 
 <div class="bg"></div>
+<div class="photo" id="bgPhoto"></div>
 <canvas id="fx"></canvas>
 <div class="beam"></div>
 <div class="core"></div>
@@ -48,15 +49,15 @@
 <div class="unlock" id="unlock">
   <div class="unlock-box">
     <div class="unlock-icon">❄</div>
-    <div class="unlock-title">點擊進入</div>
+    <div class="unlock-title">點擊啟動聖誕舞台</div>
     <div class="unlock-sub">啟用音效並進入全螢幕</div>
   </div>
 </div>
 
+<script src="js/backgrounds.js"></script>
 <script src="js/bus.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/stage.js"></script>
-<script defer src="js/festive.js"></script>
 </body>
 </html>

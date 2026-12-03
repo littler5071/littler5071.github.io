@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：奶油底＋彩色聖誕球紋 -->
+  <defs>
+    <radialGradient id="ball-r" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ff8a8a"/><stop offset="45%" stop-color="#d1152f"/><stop offset="100%" stop-color="#6d0816"/></radialGradient>
+    <radialGradient id="ball-g" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#9ff0bd"/><stop offset="45%" stop-color="#1b8a4f"/><stop offset="100%" stop-color="#0a3d22"/></radialGradient>
+    <radialGradient id="ball-y" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff3c4"/><stop offset="45%" stop-color="#e7b13c"/><stop offset="100%" stop-color="#8a5a10"/></radialGradient>
+    <pattern id="balls" width="300" height="300" patternUnits="userSpaceOnUse">
+      <g>
+        <rect x="58" y="22" width="24" height="16" rx="4" fill="#c99a3a"/>
+        <circle cx="70" cy="90" r="46" fill="url(#ball-r)"/>
+        <ellipse cx="54" cy="72" rx="9" ry="14" fill="#fff" opacity=".5" transform="rotate(-25 54 72)"/>
+      </g>
+      <g>
+        <rect x="208" y="122" width="24" height="16" rx="4" fill="#c99a3a"/>
+        <circle cx="220" cy="190" r="40" fill="url(#ball-g)"/>
+        <ellipse cx="206" cy="174" rx="8" ry="12" fill="#fff" opacity=".45" transform="rotate(-25 206 174)"/>
+      </g>
+      <g>
+        <rect x="128" y="182" width="20" height="14" rx="4" fill="#c99a3a"/>
+        <circle cx="138" cy="246" r="34" fill="url(#ball-y)"/>
+        <ellipse cx="126" cy="232" rx="7" ry="10" fill="#fff" opacity=".6" transform="rotate(-25 126 232)"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#fff4e2"/>
+  <rect width="1920" height="1080" fill="url(#balls)" opacity=".55"/>
+</svg>

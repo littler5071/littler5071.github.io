@@ -36,10 +36,7 @@ body {
   color: var(--txt);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
-  background:
-    radial-gradient(ellipse 58% 42% at 50% -6%, rgba(255, 110, 110, .22), transparent 70%),
-    radial-gradient(ellipse 52% 40% at 102% 104%, rgba(255, 186, 96, .3), transparent 72%),
-    var(--bg);
+  background: var(--c-body);
   background-attachment: fixed;
 }
 
@@ -56,7 +53,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   padding: 10px 16px;
   border-radius: 11px;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, #ffffff, #fff4e6);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
   color: var(--txt);
   font-size: 14px;
   font-weight: 700;
@@ -67,17 +64,17 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   white-space: nowrap;
   box-shadow: 0 1px 0 #fff inset, 0 2px 6px rgba(140, 70, 40, .06);
 }
-.btn:hover { border-color: #d9b08c; background: linear-gradient(180deg, #ffffff, #ffead6); }
+.btn:hover { border-color: var(--line); background: linear-gradient(180deg, var(--panel), var(--panel-3)); }
 .btn:active { transform: translateY(1px) scale(.995); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 
 .btn.primary {
-  border: 1px solid #c58b1c;
-  background: linear-gradient(180deg, #ffd976, #eba32b);
-  color: #3a1e05;
+  border: 1px solid var(--btn-pline);
+  background: linear-gradient(180deg, var(--btn-p1), var(--btn-p2));
+  color: var(--btn-ptxt);
   box-shadow: 0 8px 20px rgba(200, 140, 30, .28), inset 0 1px 0 rgba(255, 255, 255, .7);
 }
-.btn.primary:hover { background: linear-gradient(180deg, #ffe28f, #f2ad35); border-color: #b3760f; }
+.btn.primary:hover { background: linear-gradient(180deg, var(--btn-p1), var(--btn-p2)); border-color: var(--btn-pline); filter: brightness(1.05); }
 
 .btn.ghost { background: transparent; border-color: var(--line); box-shadow: none; }
 .btn.ghost:hover { background: rgba(200, 120, 60, .08); }
@@ -121,7 +118,7 @@ textarea { resize: vertical; line-height: 1.6; }
 
 /* ---- 卡片 ---- */
 .card {
-  background: #ffffff;
+  background: var(--panel);
   border: 1px solid var(--line-soft);
   border-radius: 18px;
   box-shadow: var(--shadow);

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：星夜、聖誕樹與燈串 -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="60%" stop-color="#1d3f66"/>
+      <stop offset="100%" stop-color="#3b6391"/>
+    </linearGradient>
+    <linearGradient id="tree" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f7a4a"/>
+      <stop offset="100%" stop-color="#0c3d25"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <g fill="#ffffff">
+    <circle cx="180" cy="120" r="2.4"/><circle cx="330" cy="260" r="1.8"/><circle cx="520" cy="90" r="2.6"/>
+    <circle cx="660" cy="330" r="1.6"/><circle cx="820" cy="150" r="2.2"/><circle cx="960" cy="60" r="1.8"/>
+    <circle cx="1100" cy="210" r="2.4"/><circle cx="1220" cy="90" r="1.6"/><circle cx="1620" cy="120" r="2.6"/>
+    <circle cx="1760" cy="280" r="1.8"/><circle cx="1860" cy="90" r="2.2"/><circle cx="260" cy="460" r="1.6"/>
+    <circle cx="420" cy="600" r="2"/><circle cx="700" cy="520" r="1.6"/><circle cx="1050" cy="420" r="2.2"/>
+    <circle cx="1720" cy="520" r="1.8"/><circle cx="1880" cy="420" r="2.4"/><circle cx="90" cy="640" r="2"/>
+  </g>
+  <!-- 聖誕樹 -->
+  <g>
+    <polygon points="1440,240 1330,430 1395,430 1280,610 1380,610 1220,800 1660,800 1500,610 1600,610 1485,430 1550,430" fill="url(#tree)"/>
+    <rect x="1420" y="800" width="40" height="110" fill="#6b3f1d"/>
+  </g>
+  <!-- 燈串 -->
+  <g>
+    <circle cx="1400" cy="470" r="6" fill="#ffd166"/><circle cx="1480" cy="520" r="6" fill="#ff5a6a"/>
+    <circle cx="1330" cy="580" r="6" fill="#7fd8ff"/><circle cx="1440" cy="600" r="6" fill="#ffd166"/>
+    <circle cx="1550" cy="580" r="6" fill="#ff5a6a"/><circle cx="1280" cy="700" r="6" fill="#ffd166"/>
+    <circle cx="1380" cy="720" r="6" fill="#7fd8ff"/><circle cx="1500" cy="720" r="6" fill="#ffd166"/>
+    <circle cx="1600" cy="700" r="6" fill="#ff5a6a"/><circle cx="1440" cy="300" r="5" fill="#ff5a6a"/>
+    <circle cx="1360" cy="380" r="5" fill="#ffd166"/><circle cx="1530" cy="380" r="5" fill="#7fd8ff"/>
+  </g>
+  <!-- 雪地 -->
+  <ellipse cx="960" cy="1120" rx="1200" ry="200" fill="#eef6ff"/>
+  <!-- 紅色星星頂 -->
+  <polygon points="1440,206 1450,232 1478,232 1456,248 1464,276 1440,260 1416,276 1424,248 1402,232 1430,232" fill="#ffd166"/>
+</svg>
