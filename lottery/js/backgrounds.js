@@ -12,9 +12,10 @@
     { id: 'street', label: '街道燈飾（照片）', file: 'img/bg/street-lights.jpg', credit: 'Wikimedia Commons，CC0，攝影 Pierre Blache。' },
     { id: 'village', label: '雪景聖誕村（照片）', file: 'img/bg/village-snow.jpg', credit: 'Wikimedia Commons，CC0，攝影 Bim24。' },
     { id: 'winter', label: '冬季燈光（照片）', file: 'img/bg/winter-lights.jpg', credit: 'Wikimedia Commons，CC BY 2.0，攝影 Tony Webster（Portland, US）。使用時請標示出處。' },
-    { id: 'cny-lanterns', label: '過年燈籠列（照片・CC0）', file: 'img/bg/cny-lanterns.jpg', credit: 'Wikimedia Commons，CC0；長崎燈會燈籠，攝影 Balon Greyjoy。中央已留白。' },
-    { id: 'cny-close', label: '過年燈籠特寫（照片・CC0）', file: 'img/bg/cny-close.jpg', credit: 'Wikimedia Commons，CC0；長崎燈會燈籠，攝影 Balon Greyjoy。中央已留白。' },
-    { id: 'cny-festival', label: '過年囍字旗（照片・CC0）', file: 'img/bg/cny-festival.jpg', credit: 'Wikimedia Commons，CC0；春節祭紅旗與燈籠，攝影 Balon Greyjoy。中央已留白。' }
+    { id: 'cny-plum', label: '春日梅花枝（照片・CC0）', file: 'img/bg/cny-plum.jpg', credit: 'Wikimedia Commons，CC0；梅花盛開，攝影 Gerda Arendt。中央已留白。' },
+    { id: 'cny-orchard', label: '春日花園（照片・CC0）', file: 'img/bg/cny-orchard.jpg', credit: 'Wikimedia Commons，CC0；荷蘭花園，攝影 Cultureel Gelderland。中央已留白。' },
+    { id: 'cny-satin', label: '暖金緞紋（照片・CC0）', file: 'img/bg/cny-satin.jpg', credit: 'Poly Haven／Wikimedia Commons，CC0；緞面織物，攝影 colormass。中央已留白。' },
+    { id: 'cny-redbrush', label: '紅彩筆觸（CC0 藝術）', file: 'img/bg/cny-redbrush.jpg', credit: 'Wikimedia Commons，CC0；抽象畫《Glowing Colors》，作者 Fons Heijnsbroek。中央已留白。' }
   ];
 
   global.BG_IMAGES = BG_IMAGES;

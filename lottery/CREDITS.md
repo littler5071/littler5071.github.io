@@ -15,9 +15,10 @@
 | `img/bg/street-lights.jpg` | 街道燈飾照片 | **CC0**（不需署名） | Wikimedia Commons，攝影 Pierre Blache |
 | `img/bg/village-snow.jpg` | 雪景聖誕村照片 | **CC0**（不需署名） | Wikimedia Commons，攝影 Bim24 |
 | `img/bg/winter-lights.jpg` | 冬季燈光照片 | **CC BY 2.0**（需署名） | Wikimedia Commons，攝影 Tony Webster（Portland, Oregon, US） |
-| `img/bg/cny-lanterns.jpg` | 過年燈籠列（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，長崎燈會，攝影 Balon Greyjoy |
-| `img/bg/cny-close.jpg` | 過年燈籠特寫（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，長崎燈會，攝影 Balon Greyjoy |
-| `img/bg/cny-festival.jpg` | 春節祭囍字旗與燈籠（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，長崎燈會，攝影 Balon Greyjoy |
+| `img/bg/cny-plum.jpg` | 春日梅花枝（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Gerda Arendt |
+| `img/bg/cny-orchard.jpg` | 春日花園（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Cultureel Gelderland |
+| `img/bg/cny-satin.jpg` | 暖金緞紋（中央已留白） | **CC0**（不需署名） | Poly Haven／Wikimedia Commons，攝影 colormass |
+| `img/bg/cny-redbrush.jpg` | 紅彩筆觸（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，抽象畫《Glowing Colors》，作者 Fons Heijnsbroek |
 
 > 若要在活動公告、照片或錄影中使用 `winter-lights.jpg`，請標示：
 > “Winter Lights” by Tony Webster (Flickr), CC BY 2.0。
