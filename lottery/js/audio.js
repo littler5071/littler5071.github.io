@@ -16,7 +16,8 @@
     _bgm: null,
     _bgmMedia: null,
     _bgmFailed: false,
-    _applauseMedia: null
+    _applauseMedia: null,
+    _drawMedia: null
   };
 
   function t0() { return SFX.ctx.currentTime; }
@@ -383,6 +384,20 @@
     } catch (e) { /* ignore */ }
   };
 
+  /* 過年開獎短曲：原創 6.2 秒，鑼鼓＋笛子＋齊奏（不是單音音效） */
+  SFX.playCnyDraw = function () {
+    if (!ok()) return;
+    try {
+      if (!SFX._drawMedia) {
+        SFX._drawMedia = mediaNode('audio/cny-draw.mp3', false, 0.95);
+      }
+      const el = SFX._drawMedia.el;
+      el.currentTime = 0;
+      const p = el.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* ignore */ }
+  };
+
   /* ================= 抽獎音效 ================= */
 
   SFX.tick = function (gain) {
@@ -434,7 +449,9 @@
     wish: { file: 'audio/wewishyou.mp3', name: 'We Wish You（大樂團）' },
     tree: { file: 'audio/oh-christmas-tree.mp3', name: 'Oh Christmas Tree（熱鬧）' },
     carol: { file: 'audio/carol-of-the-bells.mp3', name: 'Carol of the Bells（戲劇張力）' },
-    wish2: { file: 'audio/wewishyouamerryxmas.mp3', name: 'We Wish You（輕音樂）' }
+    wish2: { file: 'audio/wewishyouamerryxmas.mp3', name: 'We Wish You（輕音樂）' },
+    gongxi: { file: 'audio/cny-gongxi.mp3', name: '恭喜恭喜（1940 年代原音・公共領域）' },
+    cny: { file: 'audio/cny-drums.mp3', name: '新春鼓樂（原創短曲・18 秒循環）' }
   };
 
   SFX.bgmTrack = 'jingle';
@@ -455,7 +472,7 @@
   };
 
   SFX.setDrawStyle = function (style) {
-    if (style === 'orchestra' || style === 'bells' || style === 'party') {
+    if (style === 'orchestra' || style === 'bells' || style === 'party' || style === 'cny') {
       SFX.drawStyle = style;
     }
   };
@@ -631,6 +648,7 @@
 
   SFX.fanfare = function (tier) {
     if (!ok()) return;
+    if (SFX.drawStyle === 'cny') return SFX.playCnyDraw();
     if (SFX.drawStyle === 'bells') return fanfareBells(tier);
     if (SFX.drawStyle === 'party') return fanfareParty(tier);
     return fanfareOrchestra(tier);

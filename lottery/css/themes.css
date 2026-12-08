@@ -226,3 +226,57 @@ html[data-theme="minimal"] {
   --btn-p1: #111111; --btn-p2: #333333; --btn-pline: #111111; --btn-ptxt: #ffffff;
   --shadow: 0 8px 24px rgba(0, 0, 0, .06);
 }
+
+/* ---------- 過年紅金（只改舞台；控制台沿用雪白金） ---------- */
+html[data-theme="cny"] {
+  --s-bg1: #fff6e6; --s-bg2: #ffe6c9; --s-bg3: #fff1dd;
+  --s-center: rgba(255, 249, 238, .94);
+  --s-spot1: rgba(200, 32, 55, .26); --s-spot2: rgba(214, 150, 32, .34);
+  --s-deco1: rgba(190, 30, 48, .42); --s-deco2: rgba(226, 160, 42, .48); --s-deco3: rgba(232, 90, 80, .34);
+  --s-grid: rgba(150, 28, 40, .055);
+  --s-beam: rgba(194, 44, 44, .16);
+  --s-core: rgba(232, 80, 54, .40); --s-core2: rgba(255, 190, 80, .26);
+  --s-rays: rgba(210, 120, 32, .34);
+  --s-vig: rgba(150, 26, 36, .14); --s-vig2: rgba(120, 20, 28, .24);
+  --s-flash: #fff7e8; --s-flash2: rgba(255, 206, 130, .85);
+  --s-title: #8f1424; --s-title-shadow: 0 2px 0 rgba(255, 255, 255, .85);
+  --s-ink: #a3122b; --s-ink2: #7d1020; --s-ink3: #9a5a3c;
+  --s-name-shadow: 0 3px 0 rgba(255, 255, 255, .94), 0 0 30px rgba(255, 214, 150, .7), 0 14px 36px rgba(150, 20, 40, .24);
+  --s-eyebrow: #7d1020; --s-dept: #8d2b1f; --s-prize: #a3122b; --s-hint: #7a3428; --s-brand: #a8760f;
+  --s-charge: #c0392b; --s-lock: #7d1020;
+  --s-roll-shadow: 0 3px 0 rgba(255, 255, 255, .9), 0 0 26px rgba(255, 214, 150, .6), 0 14px 34px rgba(150, 20, 40, .2);
+  --s-reveal-shadow: 0 3px 0 #fff, 0 0 10px rgba(255, 255, 255, .9), 0 0 46px rgba(255, 190, 96, .85), 0 16px 44px rgba(150, 20, 40, .22);
+  --s-card-bg: linear-gradient(180deg, rgba(255, 250, 240, .96), rgba(255, 233, 205, .92));
+  --s-card-line: rgba(180, 50, 40, .34);
+  --s-wc-name: #a3122b; --s-wc-dept: #9a6a12;
+  --s-unlock-bg: rgba(255, 240, 220, .92); --s-unlock-icon: #b3760f;
+  --t1: #c8901f; --t2: #c8102e; --t3: #128a4a; --t4: #1a6d8c;
+  --fx-dust: #e8b45a; --fx-star: #b3122a; --fx-name: #a3122b; --fx-vortex: #cf9236;
+  --fx-confetti: #c8102e,#e0a63c,#ff6b6b,#a3122b,#f3d06a,#fff0dc;
+  --fx-alpha: .82;
+}
+
+/* 過年專屬舞台光暈：只用抽象光斑，不手繪具象物件；中央保持乾淨 */
+html[data-theme="cny"] body.stage .bg::after {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 4% 8%, rgba(200, 30, 48, .30) 0 90px, transparent 150px),
+    radial-gradient(circle at 96% 12%, rgba(232, 170, 52, .34) 0 80px, transparent 140px),
+    radial-gradient(circle at 8% 92%, rgba(232, 170, 52, .26) 0 100px, transparent 160px),
+    radial-gradient(circle at 94% 88%, rgba(200, 30, 48, .28) 0 95px, transparent 155px);
+  filter: blur(14px);
+  animation: cnyGlow 5.5s ease-in-out infinite alternate;
+}
+@keyframes cnyGlow {
+  from { opacity: .72; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.05); }
+}
+/* 小字在投影距離也要讀得到：過年主題把「恭喜得獎」提到全不透明 */
+html[data-theme="cny"] body.stage .eyebrow {
+  text-shadow: 0 2px 0 #fff, 0 3px 12px rgba(255, 255, 255, .95);
+}
+html[data-theme="cny"] body.stage[data-phase="result"] .eyebrow { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="cny"] body.stage .bg::after { animation: none; }
+}

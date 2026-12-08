@@ -313,6 +313,12 @@
     setBusy(false);
     clearTimeout(busyTimer);
     if (silent) toast('投影畫面無回應，已解除鎖定', 'warn');
+    else if (S().settings.music) {
+      // 抽獎結束：背景音樂自動接回，按鈕同步顯示「音樂：開」
+      musicPaused = false;
+      updateMusicBtn();
+      Bus.send({ type: 'music', on: true }, stageWin);
+    }
   }
 
   async function startDraw(override) {
@@ -855,7 +861,8 @@
     crimson: '紅金宴會：紅底白金字，對比最強，適合投影距離遠的場地。',
     mint: '薄荷松綠：淺綠底綠字金點綴，清爽不刺眼。',
     ice: '冰雪藍：冷色調藍白，乾淨俐落。',
-    minimal: '極簡白：白底黑字、無光斑與光線，最單純。'
+    minimal: '極簡白：白底黑字、無光斑與光線，最單純。',
+    cny: '過年紅金：暖米底＋紅金光暈，舞台限定；控制台維持原色。'
   };
 
   function initBgSelect() {

@@ -15,6 +15,9 @@
 | `img/bg/street-lights.jpg` | 街道燈飾照片 | **CC0**（不需署名） | Wikimedia Commons，攝影 Pierre Blache |
 | `img/bg/village-snow.jpg` | 雪景聖誕村照片 | **CC0**（不需署名） | Wikimedia Commons，攝影 Bim24 |
 | `img/bg/winter-lights.jpg` | 冬季燈光照片 | **CC BY 2.0**（需署名） | Wikimedia Commons，攝影 Tony Webster（Portland, Oregon, US） |
+| `img/bg/cny-lanterns.jpg` | 過年燈籠列（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，長崎燈會，攝影 Balon Greyjoy |
+| `img/bg/cny-close.jpg` | 過年燈籠特寫（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，長崎燈會，攝影 Balon Greyjoy |
+| `img/bg/cny-festival.jpg` | 春節祭囍字旗與燈籠（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，長崎燈會，攝影 Balon Greyjoy |
 
 > 若要在活動公告、照片或錄影中使用 `winter-lights.jpg`，請標示：
 > “Winter Lights” by Tony Webster (Flickr), CC BY 2.0。
@@ -30,6 +33,9 @@
 | `audio/oh-christmas-tree.mp3` | Oh Christmas Tree | **Public Domain** | United States Air Force Heartland of America Band |
 | `audio/carol-of-the-bells.mp3` | Carol of the Bells | **Public Domain** | United States Air Force Band of the Rockies |
 | `audio/wewishyouamerryxmas.mp3` | We Wish You（輕音樂版） | **CC BY 4.0**（需署名） | Audionautix（Jason Shaw） |
+| `audio/cny-gongxi.mp3` | 恭喜恭喜（1940 年代姚莉原音，取 120 秒） | **Public domain**（Wikimedia Commons 標示） | 陳歌辛作曲、姚莉演唱；Wikimedia Commons |
+| `audio/cny-drums.mp3` | 新春鼓樂（約 18 秒循環） | 本專案原創合成 | Hermes 以五聲音階即時合成，無外部素材 |
+| `audio/cny-draw.mp3` | 開獎新春短曲（約 6 秒） | 本專案原創合成 | Hermes 以鑼鼓＋笛子音色合成，無外部素材 |
 
 > 使用 `wewishyouamerryxmas.mp3` 時請標示：
 > “We Wish You a Merry Christmas” by Audionautix, CC BY 4.0（https://audionautix.com）。

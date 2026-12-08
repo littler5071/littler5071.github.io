@@ -21,7 +21,7 @@
     brand: document.querySelector('.brand-tag')
   };
 
-  const THEMES = ['snow', 'crimson', 'mint', 'ice', 'minimal'];
+  const THEMES = ['snow', 'crimson', 'mint', 'ice', 'minimal', 'cny'];
 
   // 套用畫面風格（css/themes.css）：切換 html[data-theme] 後，粒子顏色重新讀取
   function applyTheme(id) {
@@ -297,6 +297,9 @@
     }
 
     running = false;
+    // 一輪結束就把背景音樂接回去（與控制台按鈕狀態同步）
+    musicDrawPaused = false;
+    syncBGM();
     send({ type: 'draw-done', roundId: payload.roundId });
   }
 
