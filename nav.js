@@ -101,27 +101,45 @@
         panel.style.left = Math.max(8, Math.min(r.left, window.innerWidth - panel.offsetWidth - 8)) + 'px';
         panel.style.top = (r.bottom + 6) + 'px';
       }
+      var leaveTimer = null;
       function open() {
+        clearTimeout(leaveTimer);
         panel.classList.add('open');
         btn.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
         place();
       }
       function close() {
+        clearTimeout(leaveTimer);
         panel.classList.remove('open');
         btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
       }
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        panel.classList.contains('open') ? close() : open();
+        // 桌面滑過就開，再點一次不關，避免游標要移去面板時消失；
+        // 手機沒有 hover，點第二次才收合。
+        if (panel.classList.contains('open') && window.innerWidth <= 760) close();
+        else open();
       });
       btn.addEventListener('mouseenter', function () { if (window.innerWidth > 760) open(); });
-      btn.addEventListener('mouseleave', function () { if (window.innerWidth > 760) close(); });
+      // 關鍵修正：按鈕與面板之間有 6px 間隙，直接 close() 會讓游標還沒進面板就消失。
+      // 改成短延遲；游標一進面板就取消關閉。
+      btn.addEventListener('mouseleave', function () {
+        if (window.innerWidth <= 760) return;
+        clearTimeout(leaveTimer);
+        leaveTimer = setTimeout(close, 280);
+      });
+      panel.addEventListener('mouseenter', function () { clearTimeout(leaveTimer); });
+      panel.addEventListener('mouseleave', function () { if (window.innerWidth > 760) close(); });
       document.addEventListener('click', function (e) {
         if (!panel.contains(e.target) && e.target !== btn) close();
       });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
       window.addEventListener('resize', function () { if (panel.classList.contains('open')) place(); });
-      window.addEventListener('scroll', close, { passive: true });
+      window.addEventListener('scroll', function () {
+        if (panel.classList.contains('open') && !panel.matches(':hover')) close();
+      }, { passive: true });
       return { panel: panel, close: close };
     }
 
