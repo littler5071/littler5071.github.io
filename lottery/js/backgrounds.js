@@ -14,11 +14,7 @@
     { id: 'winter', label: '冬季燈光（照片）', file: 'img/bg/winter-lights.jpg', credit: 'Wikimedia Commons，CC BY 2.0，攝影 Tony Webster（Portland, US）。使用時請標示出處。' },
     { id: 'cny-plum', label: '春日梅花枝（照片・CC0）', file: 'img/bg/cny-plum.jpg', credit: 'Wikimedia Commons，CC0；梅花盛開，攝影 Gerda Arendt。中央已留白。' },
     { id: 'cny-orchard', label: '春日花園（照片・CC0）', file: 'img/bg/cny-orchard.jpg', credit: 'Wikimedia Commons，CC0；荷蘭花園，攝影 Cultureel Gelderland。中央已留白。' },
-    { id: 'cny-satin', label: '暖金緞紋（照片・CC0）', file: 'img/bg/cny-satin.jpg', credit: 'Poly Haven／Wikimedia Commons，CC0；緞面織物，攝影 colormass。中央已留白。' },
-    { id: 'xmas-ornaments', label: '暖金聖誕球散景（Pixabay）', file: 'img/bg/xmas-ornaments.jpg', credit: 'Pixabay Content License（免標註）；金色散景＋雪上節慶球，中央留白。' },
-    { id: 'xmas-gingerbread', label: '薑餅人雪景（Pixabay）', file: 'img/bg/xmas-gingerbread.jpg', credit: 'Pixabay Content License（免標註）；薑餅人與拐杖糖，中央留白。' },
-    { id: 'xmas-evergreen', label: '松枝暖光框景（Pixabay）', file: 'img/bg/xmas-evergreen.jpg', credit: 'Pixabay Content License（免標註）；柔焦松枝與暖光，中央留白。' },
-    { id: 'xmas-red-baubles', label: '紅球白雪（Pixabay）', file: 'img/bg/xmas-red-baubles.jpg', credit: 'Pixabay Content License（免標註）；紅球、白雪與紅果枝，中央留白。' }
+    { id: 'cny-satin', label: '暖金緞紋（照片・CC0）', file: 'img/bg/cny-satin.jpg', credit: 'Poly Haven／Wikimedia Commons，CC0；緞面織物，攝影 colormass。中央已留白。' }
   ];
 
   global.BG_IMAGES = BG_IMAGES;
