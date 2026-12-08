@@ -15,7 +15,10 @@
     { id: 'cny-plum', label: '春日梅花枝（照片・CC0）', file: 'img/bg/cny-plum.jpg', credit: 'Wikimedia Commons，CC0；梅花盛開，攝影 Gerda Arendt。中央已留白。' },
     { id: 'cny-orchard', label: '春日花園（照片・CC0）', file: 'img/bg/cny-orchard.jpg', credit: 'Wikimedia Commons，CC0；荷蘭花園，攝影 Cultureel Gelderland。中央已留白。' },
     { id: 'cny-satin', label: '暖金緞紋（照片・CC0）', file: 'img/bg/cny-satin.jpg', credit: 'Poly Haven／Wikimedia Commons，CC0；緞面織物，攝影 colormass。中央已留白。' },
-    { id: 'cny-gold', label: '黃金金幣（照片・CC0）', file: 'img/bg/cny-gold-coins.jpg', credit: 'Wikimedia Commons，CC0；Branch Mint Sovereigns，攝影 Snd3054。中央已留白。' }
+    { id: 'cny-fu', label: '書法福字（Pixabay）', file: 'img/bg/cny-fu.jpg', credit: 'Pixabay Content License（免標註）；白底黑字「福」，中央留白。' },
+    { id: 'cny-redpacket', label: '紅包囍卡（Pixabay）', file: 'img/bg/cny-redpacket.jpg', credit: 'Pixabay Content License（免標註）；紅包與金色喜氣紋，中央留白。' },
+    { id: 'cny-papercut', label: '剪紙福魚（Pixabay）', file: 'img/bg/cny-papercut.jpg', credit: 'Pixabay Content License（免標註）；紅色剪紙福字與鯉魚，中央留白。' },
+    { id: 'cny-peach', label: '桃花盛開（Pixabay）', file: 'img/bg/cny-peach.jpg', credit: 'Pixabay Content License（免標註）；粉桃桃花柔焦花景，中央留白。' }
   ];
 
   global.BG_IMAGES = BG_IMAGES;

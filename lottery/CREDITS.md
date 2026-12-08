@@ -18,7 +18,10 @@
 | `img/bg/cny-plum.jpg` | 春日梅花枝（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Gerda Arendt |
 | `img/bg/cny-orchard.jpg` | 春日花園（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Cultureel Gelderland |
 | `img/bg/cny-satin.jpg` | 暖金緞紋（中央已留白） | **CC0**（不需署名） | Poly Haven／Wikimedia Commons，攝影 colormass |
-| `img/bg/cny-gold-coins.jpg` | 黃金金幣（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，Branch Mint Sovereigns，攝影 Snd3054 |
+| `img/bg/cny-fu.jpg` | 書法福字（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
+| `img/bg/cny-redpacket.jpg` | 紅包囍卡（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
+| `img/bg/cny-papercut.jpg` | 剪紙福魚（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
+| `img/bg/cny-peach.jpg` | 桃花盛開（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
 
 > 若要在活動公告、照片或錄影中使用 `winter-lights.jpg`，請標示：
 > “Winter Lights” by Tony Webster (Flickr), CC BY 2.0。
