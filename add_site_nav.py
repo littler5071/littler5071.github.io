@@ -38,7 +38,10 @@ ONLY = ""
 if "--only" in sys.argv:
     ONLY = sys.argv[sys.argv.index("--only") + 1].strip("/") + "/"
 SITE = _args[0] if _args else "/home/littler5071/opencode/圖片生成/小R頻道_網站"
-SKIP = {"ai/hdd-ai/index.html", "private/demo/index.html", "tarot/index.html"}
+SKIP = {
+    "ai/hdd-ai/index.html", "private/demo/index.html", "tarot/index.html",
+    "lottery/index.html",   # 抽獎控制台：使用者交付版沒有站台選單，每日全站注入要排除
+}
 MAX_REMOVED_LINES = 60
 
 
@@ -93,7 +96,7 @@ def strip_old(html):
 def inject(path):
     rel_file = os.path.relpath(path, SITE).replace("\\", "/")
     if rel_file in SKIP:
-        return "skip（StatiCrypt 加密頁，不動）"
+        return "skip（排除站台層注入，不動）"
     if rel_file.endswith("-jia/index.html"):
         return "skip（-jia 必須與 latest 位元相同，18:40 排程驗 md5）"
 
