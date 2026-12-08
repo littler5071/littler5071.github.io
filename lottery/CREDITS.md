@@ -18,7 +18,7 @@
 | `img/bg/cny-plum.jpg` | 春日梅花枝（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Gerda Arendt |
 | `img/bg/cny-orchard.jpg` | 春日花園（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Cultureel Gelderland |
 | `img/bg/cny-satin.jpg` | 暖金緞紋（中央已留白） | **CC0**（不需署名） | Poly Haven／Wikimedia Commons，攝影 colormass |
-| `img/bg/cny-redbrush.jpg` | 紅彩筆觸（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，抽象畫《Glowing Colors》，作者 Fons Heijnsbroek |
+| `img/bg/cny-sequin.jpg` | 香檳金亮片（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，亮片織物特寫，攝影 joncutrer |
 
 > 若要在活動公告、照片或錄影中使用 `winter-lights.jpg`，請標示：
 > “Winter Lights” by Tony Webster (Flickr), CC BY 2.0。
@@ -34,8 +34,10 @@
 | `audio/oh-christmas-tree.mp3` | Oh Christmas Tree | **Public Domain** | United States Air Force Heartland of America Band |
 | `audio/carol-of-the-bells.mp3` | Carol of the Bells | **Public Domain** | United States Air Force Band of the Rockies |
 | `audio/wewishyouamerryxmas.mp3` | We Wish You（輕音樂版） | **CC BY 4.0**（需署名） | Audionautix（Jason Shaw） |
-| `audio/cny-gongxi.mp3` | 恭喜恭喜（1940 年代姚莉原音，取 120 秒） | **Public domain**（Wikimedia Commons 標示） | 陳歌辛作曲、姚莉演唱；Wikimedia Commons |
-| `audio/cny-drums.mp3` | 新春鼓樂（約 18 秒循環） | 本專案原創合成 | Hermes 以五聲音階即時合成，無外部素材 |
+| `audio/cny-bgm-starostin.mp3` | Chinese New Year（STAROSTIN，1:53） | **Pixabay Content License**（免標註） | Pixabay / STAROSTIN |
+| `audio/cny-bgm-flute.mp3` | Chinese New Year Flute（2:37） | **Pixabay Content License**（免標註） | Pixabay / NourishedByMusic |
+| `audio/cny-bgm-mfcc.mp3` | Chinese New Year（MFCC，1:18） | **Pixabay Content License**（免標註） | Pixabay / MFCC |
+| `audio/cny-bgm-kolomna.mp3` | Chinese New Year（StudioKolomna，1:44） | **Pixabay Content License**（免標註） | Pixabay / StudioKolomna |
 | `audio/cny-draw.mp3` | 開獎新春短曲（約 6 秒） | 本專案原創合成 | Hermes 以鑼鼓＋笛子音色合成，無外部素材 |
 
 > 使用 `wewishyouamerryxmas.mp3` 時請標示：

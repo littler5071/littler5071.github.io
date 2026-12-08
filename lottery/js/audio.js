@@ -450,8 +450,10 @@
     tree: { file: 'audio/oh-christmas-tree.mp3', name: 'Oh Christmas Tree（熱鬧）' },
     carol: { file: 'audio/carol-of-the-bells.mp3', name: 'Carol of the Bells（戲劇張力）' },
     wish2: { file: 'audio/wewishyouamerryxmas.mp3', name: 'We Wish You（輕音樂）' },
-    gongxi: { file: 'audio/cny-gongxi.mp3', name: '恭喜恭喜（1940 年代原音・公共領域）' },
-    cny: { file: 'audio/cny-drums.mp3', name: '新春鼓樂（原創短曲・18 秒循環）' }
+    cny1: { file: 'audio/cny-bgm-starostin.mp3', name: '春節喜氣（STAROSTIN・1:53）' },
+    cny2: { file: 'audio/cny-bgm-flute.mp3', name: '過年笛韻（NourishedByMusic・2:37）' },
+    cny3: { file: 'audio/cny-bgm-mfcc.mp3', name: '傳統節慶（MFCC・1:18）' },
+    cny4: { file: 'audio/cny-bgm-kolomna.mp3', name: '新春熱鬧（StudioKolomna・1:44）' }
   };
 
   SFX.bgmTrack = 'jingle';
