@@ -18,6 +18,9 @@
 | `img/bg/cny-plum.jpg` | 春日梅花枝（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Gerda Arendt |
 | `img/bg/cny-orchard.jpg` | 春日花園（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Cultureel Gelderland |
 | `img/bg/cny-satin.jpg` | 暖金緞紋（中央已留白） | **CC0**（不需署名） | Poly Haven／Wikimedia Commons，攝影 colormass |
+| `img/bg/pattern-dots.jpg` | 極淡點陣紙紋（中央已留白） | 底圖 **Pixabay Content License**（免標註）＋點陣自製 | Pixabay 社群 |
+| `img/bg/pattern-washi.jpg` | 和紙纖維（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
+| `img/bg/pattern-watercolor.jpg` | 水彩暈染（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
 
 > 若要在活動公告、照片或錄影中使用 `winter-lights.jpg`，請標示：
 > “Winter Lights” by Tony Webster (Flickr), CC BY 2.0。
