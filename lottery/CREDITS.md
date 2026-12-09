@@ -54,6 +54,9 @@
 | `audio/party-positive.mp3` | Positive Energy（1:31） | **Mixkit Stock Music Free License**（免標註、可商用） | Mixkit / Michael Ramir C. |
 | `audio/party-migente.mp3` | Mi Gente（1:45） | **Mixkit Stock Music Free License**（免標註、可商用） | Mixkit / Arulo |
 | `audio/cny-draw.mp3` | 開獎新春短曲（約 6 秒） | 本專案原創合成 | Hermes 以鑼鼓＋笛子音色合成，無外部素材 |
+| `audio/draw-trumpet.mp3` | Trumpet fanfare（8 秒） | **Mixkit Sound Effects Free License**（免標註、可商用） | Mixkit / SFX 2293 |
+| `audio/draw-grand.mp3` | Grand brass fanfare（5 秒） | **Mixkit Sound Effects Free License**（免標註、可商用） | Mixkit / SFX 631 |
+| `audio/draw-horns.mp3` | Successful horns fanfare（3 秒） | **Mixkit Sound Effects Free License**（免標註、可商用） | Mixkit / SFX 722 |
 
 > 使用 `wewishyouamerryxmas.mp3` 時請標示：
 > “We Wish You a Merry Christmas” by Audionautix, CC BY 4.0（https://audionautix.com）。

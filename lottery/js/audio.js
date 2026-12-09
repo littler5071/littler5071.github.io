@@ -17,8 +17,18 @@
     _bgmMedia: null,
     _bgmFailed: false,
     _applauseMedia: null,
-    _drawMedia: null
+    _drawMedia: null,
+    _drawNodes: {}
   };
+
+  // 抽獎短曲：cny 為原創，其餘為 Mixkit 免费音效（皆可商用免標註）
+  const DRAW_TRACKS = {
+    cny: 'audio/cny-draw.mp3',
+    trumpet: 'audio/draw-trumpet.mp3',
+    grand: 'audio/draw-grand.mp3',
+    horns: 'audio/draw-horns.mp3'
+  };
+  SFX.DRAW_TRACKS = DRAW_TRACKS;
 
   function t0() { return SFX.ctx.currentTime; }
   function ok() { return !!(SFX.enabled && SFX.ctx && SFX.unlocked); }
@@ -384,19 +394,22 @@
     } catch (e) { /* ignore */ }
   };
 
-  /* 過年開獎短曲：原創 6.2 秒，鑼鼓＋笛子＋齊奏（不是單音音效） */
-  SFX.playCnyDraw = function () {
+  /* 開獎短曲：依抽獎音樂風格播放對應音檔（都不是單音音效） */
+  SFX.playDrawTrack = function (key) {
     if (!ok()) return;
+    const file = DRAW_TRACKS[key];
+    if (!file) return;
     try {
-      if (!SFX._drawMedia) {
-        SFX._drawMedia = mediaNode('audio/cny-draw.mp3', false, 0.95);
-      }
+      if (!SFX._drawNodes[key]) SFX._drawNodes[key] = mediaNode(file, false, 0.95);
+      SFX._drawMedia = SFX._drawNodes[key];
       const el = SFX._drawMedia.el;
+      el.pause();
       el.currentTime = 0;
       const p = el.play();
       if (p && p.catch) p.catch(() => {});
     } catch (e) { /* ignore */ }
   };
+  SFX.playCnyDraw = function () { SFX.playDrawTrack('cny'); };
 
   /* ================= 抽獎音效 ================= */
 
@@ -478,7 +491,7 @@
   };
 
   SFX.setDrawStyle = function (style) {
-    if (style === 'orchestra' || style === 'bells' || style === 'party' || style === 'cny') {
+    if (['orchestra', 'bells', 'party', 'cny', 'trumpet', 'grand', 'horns'].indexOf(style) >= 0) {
       SFX.drawStyle = style;
     }
   };
@@ -654,7 +667,7 @@
 
   SFX.fanfare = function (tier) {
     if (!ok()) return;
-    if (SFX.drawStyle === 'cny') return SFX.playCnyDraw();
+    if (DRAW_TRACKS[SFX.drawStyle]) return SFX.playDrawTrack(SFX.drawStyle);
     if (SFX.drawStyle === 'bells') return fanfareBells(tier);
     if (SFX.drawStyle === 'party') return fanfareParty(tier);
     return fanfareOrchestra(tier);
