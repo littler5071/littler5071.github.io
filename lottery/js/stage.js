@@ -60,6 +60,8 @@
   let applauseOn = true;
   let snapshot = null;
   let slotHideTimer = null;
+  let stateController = null;
+  let stateSince = 0;
 
   // 背景音樂：使用者開關（設定）＋ 抽獎暫停（由控制台恢復）
   function syncBGM() {
@@ -370,6 +372,14 @@
   Bus.on(msg => {
     switch (msg.type) {
       case 'state':
+        if (msg.payload && msg.payload.__controller) {
+          // 用「分頁開啟時間」判控制權：舊控制台即使晚點廣播，since 仍比較小
+          const since = Number(msg.payload.__since) || 0;
+          if (since < stateSince ||
+              (since === stateSince && msg.payload.__controller !== stateController)) break;
+          stateController = msg.payload.__controller;
+          stateSince = since;
+        }
         applySnapshot(msg.payload);
         break;
       case 'draw':

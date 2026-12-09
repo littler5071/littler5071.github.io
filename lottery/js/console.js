@@ -6,6 +6,10 @@
   const $$ = sel => Array.from(document.querySelectorAll(sel));
   const Store = window.LuckyStore;
   const S = () => Store.state;
+  // 控制權標記：同一 origin 若開著舊控制台分頁，舊頁每 4 秒會廣播舊設定，
+  // 舞台要認「最後開啟、時間戳最新」的那一頁，不能被舊頁洗回去。
+  const CONTROLLER_ID = 'ctl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+  const CONTROLLER_TS = Date.now() + Math.random();
 
   /* ---------------- 小工具 ---------------- */
   let toastTimer = null;
@@ -190,7 +194,12 @@
   }
 
   function sendState() {
-    Bus.send({ type: 'state', payload: Store.stageSnapshot() }, stageWin);
+    const payload = Object.assign({
+      __controller: CONTROLLER_ID,
+      __since: CONTROLLER_TS,
+      __ts: Date.now()
+    }, Store.stageSnapshot());
+    Bus.send({ type: 'state', payload }, stageWin);
   }
 
   function updateStagePill() {
