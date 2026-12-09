@@ -278,6 +278,8 @@
   let busyTimer = null;
   let currentPrizeId = null;
   let musicPaused = false;
+  const BGM_RESUME_DELAY_MS = 8000;
+  let musicResumeTimer = null;
 
   function updateMusicBtn() {
     const btn = $('#btnMusic');
@@ -314,10 +316,15 @@
     clearTimeout(busyTimer);
     if (silent) toast('投影畫面無回應，已解除鎖定', 'warn');
     else if (S().settings.music) {
-      // 抽獎結束：背景音樂自動接回，按鈕同步顯示「音樂：開」
-      musicPaused = false;
-      updateMusicBtn();
-      Bus.send({ type: 'music', on: true }, stageWin);
+      // 開獎曲播完需要時間；晚 8 秒接回背景音樂，避免與抽獎音樂重疊
+      clearTimeout(musicResumeTimer);
+      musicResumeTimer = setTimeout(() => {
+        musicResumeTimer = null;
+        if (!S().settings.music) return;
+        musicPaused = false;
+        updateMusicBtn();
+        Bus.send({ type: 'music', on: true }, stageWin);
+      }, BGM_RESUME_DELAY_MS);
     }
   }
 
@@ -375,6 +382,8 @@
     if (stageReady) {
       Bus.send({ type: 'draw', payload }, stageWin);
       if (S().settings.music) {
+        clearTimeout(musicResumeTimer);
+        musicResumeTimer = null;
         musicPaused = true;
         updateMusicBtn();
       }
@@ -866,7 +875,9 @@
     mint: '薄荷松綠：淺綠底綠字金點綴，清爽不刺眼。',
     ice: '冰雪藍：冷色調藍白，乾淨俐落。',
     minimal: '極簡白：白底黑字、無光斑與光線，最單純。',
-    cny: '過年紅金：暖米底＋紅金光暈，舞台限定；控制台維持原色。'
+    cny: '過年紅金：暖米底＋紅金光暈，舞台限定；控制台維持原色。',
+    party: '派對彩紙：奶油底＋粉金藍彩紙感，適合一般聚餐抽獎；控制台維持原色。',
+    spotlight: '舞台聚光：淺藍金聚光感，文字清楚；控制台維持原色。'
   };
 
   function shortBgLabel(label) {
@@ -978,6 +989,8 @@
 
   $('#btnMusic').onclick = () => {
     if (!stageReady) { toast('投影畫面未連線', 'warn'); return; }
+    clearTimeout(musicResumeTimer);
+    musicResumeTimer = null;
     if (musicPaused) {
       musicPaused = false;
       if (!S().settings.music) Store.updateSettings({ music: true });

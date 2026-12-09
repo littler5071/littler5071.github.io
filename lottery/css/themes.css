@@ -288,3 +288,63 @@ html[data-theme="cny"] body.stage[data-phase="result"] .eyebrow { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="cny"] body.stage .bg::after { animation: none; }
 }
+
+/* ---------- 派對彩紙（奶油底＋粉金藍，適合一般聚餐抽獎） ---------- */
+html[data-theme="party"] {
+  --s-bg1: #fffaf3; --s-bg2: #fff0e6; --s-bg3: #fff7ef;
+  --s-center: rgba(255, 253, 248, .96);
+  --s-spot1: rgba(255, 150, 170, .28); --s-spot2: rgba(255, 200, 90, .34);
+  --s-deco1: rgba(214, 48, 86, .42); --s-deco2: rgba(240, 170, 50, .5); --s-deco3: rgba(80, 150, 220, .38);
+  --s-grid: rgba(170, 40, 70, .05);
+  --s-beam: rgba(220, 120, 50, .14);
+  --s-core: rgba(255, 140, 120, .38); --s-core2: rgba(255, 205, 110, .26);
+  --s-rays: rgba(210, 110, 60, .3);
+  --s-vig: rgba(150, 40, 70, .12); --s-vig2: rgba(120, 30, 60, .2);
+  --s-flash: #fffaf2; --s-flash2: rgba(255, 220, 160, .85);
+  --s-title: #8f1f3d; --s-title-shadow: 0 2px 0 rgba(255, 255, 255, .85);
+  --s-ink: #b3124a; --s-ink2: #7d1840; --s-ink3: #9a5a70;
+  --s-name-shadow: 0 3px 0 rgba(255, 255, 255, .94), 0 0 30px rgba(255, 220, 160, .7), 0 14px 36px rgba(150, 30, 60, .2);
+  --s-eyebrow: #8f1f3d; --s-dept: #8d2b45; --s-prize: #b3124a; --s-hint: #7a3448; --s-brand: #a8761f;
+  --s-charge: #c0395b; --s-lock: #7d1038;
+  --s-roll-shadow: 0 3px 0 rgba(255, 255, 255, .9), 0 0 26px rgba(255, 214, 150, .6), 0 14px 34px rgba(150, 30, 60, .2);
+  --s-reveal-shadow: 0 3px 0 #fff, 0 0 10px rgba(255, 255, 255, .9), 0 0 46px rgba(255, 190, 96, .85), 0 16px 44px rgba(150, 30, 60, .22);
+  --s-card-bg: linear-gradient(180deg, rgba(255, 252, 246, .96), rgba(255, 231, 220, .92));
+  --s-card-line: rgba(180, 50, 90, .3);
+  --s-card-shadow: 0 14px 34px rgba(150, 40, 70, .16), inset 0 0 24px rgba(255, 200, 130, .25);
+  --s-wc-name: #b3124a; --s-wc-dept: #9a6a2a;
+  --s-unlock-bg: rgba(255, 245, 238, .92); --s-unlock-icon: #b3760f;
+  --t1: #c8901f; --t2: #c8104e; --t3: #128a5a; --t4: #1a6d9c;
+  --fx-dust: #f0a05a; --fx-star: #b3124a; --fx-name: #b3124a; --fx-vortex: #cf9236;
+  --fx-confetti: #c8104e,#128a5a,#e0a63c,#ff8fa3,#2f8fb5,#fff3dc;
+  --fx-alpha: .85;
+}
+
+/* ---------- 舞台聚光（淺藍金，文字清楚） ---------- */
+html[data-theme="spotlight"] {
+  --s-bg1: #f4f7ff; --s-bg2: #e6ecff; --s-bg3: #f7f9ff;
+  --s-center: rgba(255, 255, 255, .96);
+  --s-spot1: rgba(90, 120, 220, .26); --s-spot2: rgba(230, 180, 80, .34);
+  --s-deco1: rgba(70, 90, 180, .42); --s-deco2: rgba(210, 160, 50, .48); --s-deco3: rgba(120, 180, 220, .36);
+  --s-grid: rgba(50, 70, 140, .05);
+  --s-beam: rgba(90, 110, 200, .14);
+  --s-core: rgba(120, 150, 230, .36); --s-core2: rgba(240, 200, 110, .26);
+  --s-rays: rgba(90, 110, 200, .3);
+  --s-vig: rgba(40, 60, 130, .12); --s-vig2: rgba(30, 45, 100, .2);
+  --s-flash: #f8fbff; --s-flash2: rgba(220, 235, 255, .9);
+  --s-title: #17306b; --s-title-shadow: 0 2px 0 rgba(255, 255, 255, .85);
+  --s-ink: #2a4b9c; --s-ink2: #17306b; --s-ink3: #5a6a8c;
+  --s-name-shadow: 0 3px 0 rgba(255, 255, 255, .94), 0 0 30px rgba(220, 235, 255, .8), 0 14px 36px rgba(40, 70, 140, .2);
+  --s-eyebrow: #17306b; --s-dept: #2a4b9c; --s-prize: #2a4b9c; --s-hint: #34456a; --s-brand: #a8761f;
+  --s-charge: #3a5fbf; --s-lock: #17306b;
+  --s-roll-shadow: 0 3px 0 rgba(255, 255, 255, .9), 0 0 26px rgba(220, 235, 255, .7), 0 14px 34px rgba(40, 70, 140, .2);
+  --s-reveal-shadow: 0 3px 0 #fff, 0 0 10px rgba(255, 255, 255, .9), 0 0 46px rgba(200, 220, 255, .9), 0 16px 44px rgba(40, 70, 140, .22);
+  --s-card-bg: linear-gradient(180deg, rgba(252, 253, 255, .96), rgba(230, 238, 255, .92));
+  --s-card-line: rgba(50, 80, 160, .3);
+  --s-card-shadow: 0 14px 34px rgba(40, 70, 140, .16), inset 0 0 24px rgba(255, 220, 150, .22);
+  --s-wc-name: #2a4b9c; --s-wc-dept: #9a6a2a;
+  --s-unlock-bg: rgba(244, 248, 255, .92); --s-unlock-icon: #b3760f;
+  --t1: #c8901f; --t2: #2a4b9c; --t3: #128a5a; --t4: #1a6d9c;
+  --fx-dust: #d8b45a; --fx-star: #2a4b9c; --fx-name: #2a4b9c; --fx-vortex: #cf9236;
+  --fx-confetti: #2a4b9c,#e0a63c,#7fb0ff,#b3124a,#fff3dc;
+  --fx-alpha: .85;
+}

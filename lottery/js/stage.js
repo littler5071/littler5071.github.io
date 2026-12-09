@@ -21,7 +21,7 @@
     brand: document.querySelector('.brand-tag')
   };
 
-  const THEMES = ['snow', 'crimson', 'mint', 'ice', 'minimal', 'cny'];
+  const THEMES = ['snow', 'crimson', 'mint', 'ice', 'minimal', 'cny', 'party', 'spotlight'];
 
   // 套用畫面風格（css/themes.css）：切換 html[data-theme] 後，粒子顏色重新讀取
   function applyTheme(id) {
@@ -55,6 +55,8 @@
   let soundOn = true;
   let musicUserOn = true;
   let musicDrawPaused = false;
+  const BGM_RESUME_DELAY_MS = 8000;
+  let bgmResumeTimer = null;
   let applauseOn = true;
   let snapshot = null;
   let slotHideTimer = null;
@@ -263,7 +265,9 @@
     el.prizeTag.textContent = `${payload.prize.name} · ${payload.count} 名`;
     document.body.style.setProperty('--glow', 1);
     if (SFX.enabled) SFX.unlock && SFX.unlock();
-    // 一抽獎就關閉背景音樂，之後由控制台「播放音樂」恢復
+    // 一抽獎就關閉背景音樂，並取消上一輪殘留的延遲恢復
+    clearTimeout(bgmResumeTimer);
+    bgmResumeTimer = null;
     musicDrawPaused = true;
     syncBGM();
 
@@ -302,9 +306,13 @@
     }
 
     running = false;
-    // 一輪結束就把背景音樂接回去（與控制台按鈕狀態同步）
-    musicDrawPaused = false;
-    syncBGM();
+    // 開獎曲可能需要幾秒才播完；晚 8 秒再把背景音樂接回去，避免重疊
+    clearTimeout(bgmResumeTimer);
+    bgmResumeTimer = setTimeout(() => {
+      bgmResumeTimer = null;
+      musicDrawPaused = false;
+      syncBGM();
+    }, BGM_RESUME_DELAY_MS);
     send({ type: 'draw-done', roundId: payload.roundId });
   }
 
@@ -397,7 +405,8 @@
         break;
       case 'music':
         musicUserOn = !!msg.on;
-        if (msg.on) musicDrawPaused = false;
+        // 抽獎或延遲恢復期間不要被舊訊息提前接回背景音樂
+        if (msg.on && !running && !bgmResumeTimer) musicDrawPaused = false;
         syncBGM();
         break;
     }

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：派對星點；中央留白 -->
+  <defs>
+  <radialGradient id="wash" cx="50%" cy="50%" r="60%">
+    <stop offset="0%" stop-color="#fffdf9" stop-opacity=".94"/>
+    <stop offset="38%" stop-color="#fffdf9" stop-opacity=".72"/>
+    <stop offset="70%" stop-color="#fffdf9" stop-opacity=".24"/>
+    <stop offset="100%" stop-color="#fffdf9" stop-opacity="0"/>
+  </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#fffaf4"/>
+  <g opacity=".62">
+    <path d="M120 118l7 20 20 7-20 7-7 20-7-20-20-7 20-7z" fill="#ffd166"/>
+    <path d="M410 176l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#ff9aa8"/>
+    <path d="M740 92l6 17 17 6-17 6-6 17-6-17-17-6 17-6z" fill="#8fc0ff"/>
+    <path d="M1080 150l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#a8e6ff"/>
+    <path d="M1460 110l7 20 20 7-20 7-7 20-7-20-20-7 20-7z" fill="#c9b8ff"/>
+    <path d="M1780 190l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#7fd0a2"/>
+    <path d="M240 880l6 17 17 6-17 6-6 17-6-17-17-6 17-6z" fill="#8fc0ff"/>
+    <path d="M620 930l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#ffd166"/>
+    <path d="M1020 890l7 20 20 7-20 7-7 20-7-20-20-7 20-7z" fill="#ff9aa8"/>
+    <path d="M1400 940l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#a8e6ff"/>
+    <path d="M1740 870l6 17 17 6-17 6-6 17-6-17-17-6 17-6z" fill="#ffd166"/>
+  </g>
+  <rect width="1920" height="1080" fill="url(#wash)"/>
+</svg>

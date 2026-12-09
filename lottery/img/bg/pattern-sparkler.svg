@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：仙女棒火花；中央留白 -->
+  <defs>
+  <radialGradient id="wash" cx="50%" cy="50%" r="60%">
+    <stop offset="0%" stop-color="#fffdf9" stop-opacity=".94"/>
+    <stop offset="38%" stop-color="#fffdf9" stop-opacity=".72"/>
+    <stop offset="70%" stop-color="#fffdf9" stop-opacity=".24"/>
+    <stop offset="100%" stop-color="#fffdf9" stop-opacity="0"/>
+  </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#fffaf4"/>
+  <g stroke-linecap="round" opacity=".62">
+    <path d="M160 250l60 -90" stroke="#e0a63c" stroke-width="10"/>
+    <path d="M170 240l70 -40" stroke="#ffd166" stroke-width="6"/>
+    <path d="M165 245l40 -100" stroke="#ff9aa8" stroke-width="6"/>
+    <circle cx="245" cy="140" r="8" fill="#ffd166"/>
+    <circle cx="268" cy="165" r="5" fill="#ff9aa8"/>
+    <circle cx="222" cy="118" r="5" fill="#8fc0ff"/>
+    <path d="M1700 820l70 -90" stroke="#e0a63c" stroke-width="10"/>
+    <path d="M1710 810l80 -40" stroke="#ffd166" stroke-width="6"/>
+    <path d="M1705 815l50 -100" stroke="#a8e6ff" stroke-width="6"/>
+    <circle cx="1795" cy="710" r="8" fill="#ffd166"/>
+    <circle cx="1818" cy="735" r="5" fill="#a8e6ff"/>
+    <circle cx="1772" cy="688" r="5" fill="#ff9aa8"/>
+  </g>
+  <rect width="1920" height="1080" fill="url(#wash)"/>
+</svg>

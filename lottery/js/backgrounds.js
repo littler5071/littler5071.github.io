@@ -26,7 +26,11 @@
     { id: 'triangles', label: '三角幾何（自製）', file: 'img/bg/pattern-triangles.svg', credit: '本專案自製向量圖，無版權問題。' },
     { id: 'argyle', label: '菱形格紋（自製）', file: 'img/bg/pattern-argyle.svg', credit: '本專案自製向量圖，無版權問題。' },
     { id: 'confetti', label: '幾何彩屑（自製）', file: 'img/bg/pattern-confetti.svg', credit: '本專案自製向量圖，無版權問題；慶祝感但不過亂。' },
-    { id: 'sunburst', label: '放射光芒（自製）', file: 'img/bg/pattern-sunburst.svg', credit: '本專案自製向量圖，無版權問題；舞臺燈感，中央大面積留白。' }
+    { id: 'sunburst', label: '放射光芒（自製）', file: 'img/bg/pattern-sunburst.svg', credit: '本專案自製向量圖，無版權問題；舞臺燈感，中央大面積留白。' },
+    { id: 'stars', label: '派對星點（自製）', file: 'img/bg/pattern-stars.svg', credit: '本專案自製向量圖，無版權問題；低對比星芒，中央留白。' },
+    { id: 'streamers', label: '彩帶流線（自製）', file: 'img/bg/pattern-streamers.svg', credit: '本專案自製向量圖，無版權問題；低對比彩帶，中央留白。' },
+    { id: 'sparkler', label: '仙女棒火花（自製）', file: 'img/bg/pattern-sparkler.svg', credit: '本專案自製向量圖，無版權問題；低對比火花，中央留白。' },
+    { id: 'disco', label: '舞池光點（自製）', file: 'img/bg/pattern-disco.svg', credit: '本專案自製向量圖，無版權問題；低對比光點，中央留白。' }
   ];
 
   global.BG_IMAGES = BG_IMAGES;

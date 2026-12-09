@@ -453,7 +453,11 @@
     cny1: { file: 'audio/cny-bgm-starostin.mp3', name: '春節喜氣（STAROSTIN・1:53）' },
     cny2: { file: 'audio/cny-bgm-flute.mp3', name: '過年笛韻（NourishedByMusic・2:37）' },
     cny3: { file: 'audio/cny-bgm-mfcc.mp3', name: '傳統節慶（MFCC・1:18）' },
-    cny4: { file: 'audio/cny-bgm-kolomna.mp3', name: '新春熱鬧（StudioKolomna・1:44）' }
+    cny4: { file: 'audio/cny-bgm-kolomna.mp3', name: '新春熱鬧（StudioKolomna・1:44）' },
+    party1: { file: 'audio/party-dance.mp3', name: '舞池律動（One More Dance・1:40）' },
+    party2: { file: 'audio/party-housefest.mp3', name: '派對熱場（House Fest・2:16）' },
+    party3: { file: 'audio/party-positive.mp3', name: '正能量荷爾蒙（Positive Energy・1:31）' },
+    party4: { file: 'audio/party-migente.mp3', name: '熱情舞曲（Mi Gente・1:45）' }
   };
 
   SFX.bgmTrack = 'jingle';

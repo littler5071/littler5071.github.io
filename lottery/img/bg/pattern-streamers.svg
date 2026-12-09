@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：彩帶曲線；中央留白 -->
+  <defs>
+  <radialGradient id="wash" cx="50%" cy="50%" r="60%">
+    <stop offset="0%" stop-color="#fffdf9" stop-opacity=".94"/>
+    <stop offset="38%" stop-color="#fffdf9" stop-opacity=".72"/>
+    <stop offset="70%" stop-color="#fffdf9" stop-opacity=".24"/>
+    <stop offset="100%" stop-color="#fffdf9" stop-opacity="0"/>
+  </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#fffaf4"/>
+  <g fill="none" stroke-linecap="round" opacity=".5">
+    <path d="M-40 190 C 240 90, 460 300, 760 190 S 1240 90, 1560 210 S 1900 300, 1980 190" stroke="#ff9aa8" stroke-width="18"/>
+    <path d="M-40 250 C 260 150, 500 360, 820 250 S 1300 150, 1620 270 S 1920 360, 1990 250" stroke="#ffd166" stroke-width="14"/>
+    <path d="M-40 860 C 260 960, 520 760, 840 870 S 1320 970, 1640 850 S 1920 760, 1990 870" stroke="#8fc0ff" stroke-width="18"/>
+    <path d="M-40 920 C 280 1010, 540 820, 860 930 S 1360 1020, 1680 900 S 1940 820, 2000 930" stroke="#7fd0a2" stroke-width="12"/>
+  </g>
+  <rect width="1920" height="1080" fill="url(#wash)"/>
+</svg>

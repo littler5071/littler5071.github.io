@@ -49,6 +49,10 @@
 | `audio/cny-bgm-flute.mp3` | Chinese New Year Flute（2:37） | **Pixabay Content License**（免標註） | Pixabay / NourishedByMusic |
 | `audio/cny-bgm-mfcc.mp3` | Chinese New Year（MFCC，1:18） | **Pixabay Content License**（免標註） | Pixabay / MFCC |
 | `audio/cny-bgm-kolomna.mp3` | Chinese New Year（StudioKolomna，1:44） | **Pixabay Content License**（免標註） | Pixabay / StudioKolomna |
+| `audio/party-dance.mp3` | One More Dance（1:40） | **Mixkit Stock Music Free License**（免標註、可商用） | Mixkit / Arulo |
+| `audio/party-housefest.mp3` | House Fest（2:16） | **Mixkit Stock Music Free License**（免標註、可商用） | Mixkit / Alejandro Magaña（A. M.） |
+| `audio/party-positive.mp3` | Positive Energy（1:31） | **Mixkit Stock Music Free License**（免標註、可商用） | Mixkit / Michael Ramir C. |
+| `audio/party-migente.mp3` | Mi Gente（1:45） | **Mixkit Stock Music Free License**（免標註、可商用） | Mixkit / Arulo |
 | `audio/cny-draw.mp3` | 開獎新春短曲（約 6 秒） | 本專案原創合成 | Hermes 以鑼鼓＋笛子音色合成，無外部素材 |
 
 > 使用 `wewishyouamerryxmas.mp3` 時請標示：
