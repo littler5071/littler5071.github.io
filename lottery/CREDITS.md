@@ -10,6 +10,15 @@
 | `img/bg/ornaments.svg` | 彩球紋（程式繪製） | 本專案自製 | — |
 | `img/bg/candy-stripes.svg` | 糖果條紋（程式繪製） | 本專案自製 | — |
 | `img/bg/night-tree.svg` | 星夜聖誕樹（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-pinstripe.svg` | 商務細直條（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-bars.svg` | 暖沙斜細紋（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-grid.svg` | 淡藍格線（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-dotgrid.svg` | 米色圓點陣（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-chevron.svg` | 山形紋（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-triangles.svg` | 三角幾何（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-argyle.svg` | 菱形格紋（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-confetti.svg` | 幾何彩屑（程式繪製） | 本專案自製 | — |
+| `img/bg/pattern-sunburst.svg` | 放射光芒（程式繪製） | 本專案自製 | — |
 | `img/favicon.svg` | 網站圖示（聖誕球） | 本專案自製 | — |
 | `img/xmas-bokeh.jpg` | 聖誕燈光斑照片 | **CC0**（不需署名） | Wikimedia Commons，Unsplash 捐贈 |
 | `img/bg/street-lights.jpg` | 街道燈飾照片 | **CC0**（不需署名） | Wikimedia Commons，攝影 Pierre Blache |
@@ -18,10 +27,9 @@
 | `img/bg/cny-plum.jpg` | 春日梅花枝（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Gerda Arendt |
 | `img/bg/cny-orchard.jpg` | 春日花園（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Cultureel Gelderland |
 | `img/bg/cny-satin.jpg` | 暖金緞紋（中央已留白） | **CC0**（不需署名） | Poly Haven／Wikimedia Commons，攝影 colormass |
-| `img/bg/xmas-gingerbread.jpg` | 薑餅人雪景框景（中央已留白） | 使用者提供照片（已柔焦處理） | 本機處理 |
-| `img/bg/xmas-stars.jpg` | 節慶星光散景框景（中央已留白） | 使用者提供照片（已提亮柔焦） | 本機處理 |
-| `img/bg/xmas-green.jpg` | 松枝雪花框景（原祝福文字已去除、中央留白） | 使用者提供照片（已柔焦處理） | 本機處理 |
-| `img/bg/xmas-red.jpg` | 紅色節慶框景（浮水印已淡化、中央留白） | 使用者提供照片；原圖來自付費圖庫，授權請自行確認 | 本機處理 |
+| `img/bg/pattern-dots.jpg` | 極淡點陣紙紋（中央已留白） | 底圖 **Pixabay Content License**（免標註）＋點陣自製 | Pixabay 社群 |
+| `img/bg/pattern-washi.jpg` | 和紙纖維（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
+| `img/bg/pattern-watercolor.jpg` | 水彩暈染（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
 
 > 若要在活動公告、照片或錄影中使用 `winter-lights.jpg`，請標示：
 > “Winter Lights” by Tony Webster (Flickr), CC BY 2.0。

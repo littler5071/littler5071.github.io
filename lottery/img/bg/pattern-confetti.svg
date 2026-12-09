@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：幾何彩屑（慶祝但不吵）＋中央留白 -->
+  <defs>
+    <pattern id="conf" width="260" height="260" patternUnits="userSpaceOnUse">
+      <rect width="260" height="260" fill="#fffdf9"/>
+      <polygon points="26,34 42,20 48,44" fill="#ff9aa8" opacity=".72"/>
+      <circle cx="98" cy="62" r="7" fill="#7fd0a2" opacity=".7"/>
+      <rect x="162" y="26" width="15" height="15" fill="#ffd166" opacity=".78" transform="rotate(22 169.5 33.5)"/>
+      <polygon points="222,124 238,110 244,134" fill="#8fc0ff" opacity=".66"/>
+      <circle cx="62" cy="158" r="6" fill="#e0a63c" opacity=".66"/>
+      <rect x="118" y="196" width="13" height="13" fill="#ff8fa3" opacity=".6" transform="rotate(-18 124.5 202.5)"/>
+      <circle cx="196" cy="216" r="8" fill="#a8e6ff" opacity=".7"/>
+      <polygon points="34,232 48,220 54,242" fill="#78d59b" opacity=".62"/>
+      <rect x="216" y="72" width="10" height="10" fill="#c9b8ff" opacity=".62" transform="rotate(35 221 77)"/>
+      <circle cx="140" cy="112" r="4.5" fill="#ffb3bf" opacity=".7"/>
+    </pattern>
+    <radialGradient id="washConf" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#fffdf9" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#fffdf9" stop-opacity=".42"/>
+      <stop offset="100%" stop-color="#fffdf9" stop-opacity=".78"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#conf)"/>
+  <rect width="1920" height="1080" fill="url(#washConf)"/>
+</svg>

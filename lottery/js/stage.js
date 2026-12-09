@@ -41,6 +41,11 @@
     el.body.classList.toggle('has-photo', !!item.file);
   }
 
+  // 文字設定：只有「完全沒設定」才用預設值；空字串代表刻意不顯示
+  function txt(value, fallback) {
+    return typeof value === 'string' ? value : fallback;
+  }
+
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -313,13 +318,12 @@
     el.slot.style.transform = '';
     setAccent(1);
     const st = (snapshot && snapshot.settings) || {};
-    setName(st.idleCn || '聖誕快樂');
+    setName(txt(st.idleCn, '聖誕快樂'));
     showDept('');
-    el.eyebrow.textContent = st.idleEn || 'MERRY CHRISTMAS';
+    el.eyebrow.textContent = txt(st.idleEn, 'MERRY CHRISTMAS');
     el.hint.textContent = '等待控制台操作';
-    el.prizeTag.textContent = snapshot
-      ? `已抽出 ${snapshot.winnersCount} 位 · 候選 ${snapshot.stats.pool} 人`
-      : '';
+    // 左下角不再重複右上角的「已抽出／候選」資訊
+    el.prizeTag.textContent = '';
     FX.vortex(false);
     FX.nameCloud(null, false);
     el.body.classList.remove('shake');
@@ -330,12 +334,12 @@
     snapshot = snap;
     applyTheme(snap.settings && snap.settings.theme);
     applyBackground(snap.settings);
-    if (el.brand) el.brand.textContent = (snap.settings && snap.settings.brandText) || 'Merry Christmas';
+    if (el.brand) el.brand.textContent = txt(snap.settings && snap.settings.brandText, 'Merry Christmas');
     if (el.body.dataset.phase === 'idle' && snap.settings) {
-      setName(snap.settings.idleCn || '聖誕快樂');
-      el.eyebrow.textContent = snap.settings.idleEn || 'MERRY CHRISTMAS';
+      setName(txt(snap.settings.idleCn, '聖誕快樂'));
+      el.eyebrow.textContent = txt(snap.settings.idleEn, 'MERRY CHRISTMAS');
     }
-    el.eventName.textContent = snap.eventName || 'LUCKY DRAW';
+    el.eventName.textContent = txt(snap.eventName, 'LUCKY DRAW');
     soundOn = !(snap.settings && snap.settings.sound === false);
     musicUserOn = !(snap.settings && snap.settings.music === false);
     applauseOn = !(snap.settings && snap.settings.applause === false);
@@ -347,9 +351,6 @@
     syncBGM();
     if (snap.stats) {
       el.poolInfo.innerHTML = `候選 <b>${snap.stats.pool}</b> 人<br>已抽出 ${snap.winnersCount || 0} 位`;
-      if (el.body.dataset.phase === 'idle') {
-        el.prizeTag.textContent = `已抽出 ${snap.winnersCount || 0} 位 · 候選 ${snap.stats.pool} 人`;
-      }
     }
   }
 
@@ -437,12 +438,12 @@
   // 從 localStorage 取回上一次狀態（重開投影視窗時仍有基本資訊）
   try {
     const raw = localStorage.getItem('luckyDraw.v1');
-    if (raw) {
-      const st = JSON.parse(raw);
+    const st = raw ? JSON.parse(raw) : (window.LUCKY_DEFAULT_STATE || null);
+    if (st) {
       const total = (st.roster || []).length;
       const won = new Set((st.winners || []).map(w => w.key)).size;
       applySnapshot({
-        eventName: st.eventName || 'LUCKY DRAW',
+        eventName: typeof st.eventName === 'string' ? st.eventName : 'LUCKY DRAW',
         settings: st.settings || {},
         winnersCount: (st.winners || []).length,
         stats: { total, pool: Math.max(0, total - won), won }

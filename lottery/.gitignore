@@ -1,0 +1,7 @@
+﻿# 執行時產生的暫存檔
+*.log
+Thumbs.db
+desktop.ini
+
+# 手動備份封存檔（不納入版本庫）
+*.zip

@@ -233,6 +233,10 @@ body[data-phase="reveal"] .rays {
 }
 .dept.show { opacity: 1; transform: none; }
 
+/* 設定留白＝真的不顯示（避免殘留行高造成空白區塊） */
+.name:empty, .eyebrow:empty, .dept:empty { display: none; }
+.brand-tag:empty, .event-name:empty { visibility: hidden; }
+
 /* 中獎卡片（多人） */
 .winners {
   display: none;
@@ -426,6 +430,16 @@ body.has-photo .dept,
 body.has-photo .eyebrow {
   text-shadow: var(--s-photo-shadow-2);
 }
+/* 字後的柔和背板：白字風格（紅金宴會／極簡）貼到淺色圖樣也不會糊 */
+body.has-photo .slot::before {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 118%; height: 168%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse 46% 42% at 50% 50%, var(--s-plate) 0%, transparent 72%);
+  z-index: -1;
+  pointer-events: none;
+}
 
 /* ---------- 閃光 ---------- */
 .flash {
@@ -472,4 +486,5 @@ body.has-photo .eyebrow {
   .clock, .brand-tag { display: none; }
   .stage-foot { grid-template-columns: 1fr; }
   .stage-foot .hint { text-align: left; }
+  .prize-tag:empty { display: none; }   /* 待機時左下角空白，不佔一列 */
 }

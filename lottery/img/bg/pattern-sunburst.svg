@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：放射光芒（慶典舞臺感），中央用白色漸層留白 -->
+  <defs>
+    <radialGradient id="washSun" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#fffdf8" stop-opacity=".92"/>
+      <stop offset="34%" stop-color="#fffdf8" stop-opacity=".7"/>
+      <stop offset="68%" stop-color="#fffdf8" stop-opacity=".25"/>
+      <stop offset="100%" stop-color="#fffdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#fdf4e6"/>
+  <g>
+      <polygon points="960,540 2660,540 2627.3,871.7" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 2530.6,1190.6 2373.5,1484.5" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 2162.1,1742.1 1904.5,1953.5" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 1610.6,2110.6 1291.7,2207.3" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 960,2240 628.3,2207.3" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 309.4,2110.6 15.5,1953.5" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 -242.1,1742.1 -453.5,1484.5" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 -610.6,1190.6 -707.3,871.7" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 -740,540 -707.3,208.3" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 -610.6,-110.6 -453.5,-404.5" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 -242.1,-662.1 15.5,-873.5" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 309.4,-1030.6 628.3,-1127.3" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 960,-1160 1291.7,-1127.3" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 1610.6,-1030.6 1904.5,-873.5" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 2162.1,-662.1 2373.5,-404.5" fill="#f7e3bd" opacity=".55"/>
+      <polygon points="960,540 2530.6,-110.6 2627.3,208.3" fill="#f7e3bd" opacity=".55"/>
+  </g>
+  <rect width="1920" height="1080" fill="url(#washSun)"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：菱形格紋（argyle，溫潤商務感）＋中央留白 -->
+  <defs>
+    <pattern id="arg" width="140" height="140" patternUnits="userSpaceOnUse">
+      <rect width="140" height="140" fill="#fdf9f2"/>
+      <path d="M70 0 L140 70 L70 140 L0 70 Z" fill="#f3e7d3" opacity=".6"/>
+      <path d="M70 0 L140 70 L70 140 L0 70 Z" fill="none" stroke="#ddc9a6" stroke-width="2" stroke-dasharray="9 7"/>
+      <path d="M0 0 L140 140 M140 0 L0 140" stroke="#e9dcc2" stroke-width="1" opacity=".55"/>
+    </pattern>
+    <radialGradient id="washArg" cx="50%" cy="50%" r="62%">
+      <stop offset="0%" stop-color="#fffdf9" stop-opacity="0"/>
+      <stop offset="56%" stop-color="#fffdf9" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#fffdf9" stop-opacity=".66"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#arg)"/>
+  <rect width="1920" height="1080" fill="url(#washArg)"/>
+</svg>

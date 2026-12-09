@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：暖沙色斜細紋（中性版糖果紋）＋中央留白 -->
+  <defs>
+    <pattern id="bars" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+      <rect width="96" height="96" fill="#fffaf0"/>
+      <rect width="16" height="96" fill="#f2e4c9"/>
+      <rect x="48" width="7" height="96" fill="#f8efd9"/>
+    </pattern>
+    <radialGradient id="washBars" cx="50%" cy="50%" r="62%">
+      <stop offset="0%" stop-color="#fffaf0" stop-opacity="0"/>
+      <stop offset="58%" stop-color="#fffaf0" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#fffaf0" stop-opacity=".6"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bars)"/>
+  <rect width="1920" height="1080" fill="url(#washBars)"/>
+</svg>

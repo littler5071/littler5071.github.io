@@ -72,14 +72,22 @@
 
 ```js
 {
-  eventName: "聖誕晚會抽獎",
+  eventName: "CS 聚餐",
   roster:    [{ key, name, dept, empNo }],        // key = 員工編號 或 姓名|部門
-  prizes:    [{ id, name, count, tier }],          // tier 1=金(頭獎) 2=紅 3=紫 4=青
+  prizes:    [{ id, name, count, tier }],          // tier 1=金 2=紅 3=綠 4=冰藍
   winners:   [{ roundId, prizeId, prizeName, key, name, dept, empNo, ts, poolSize }],
   excluded:  [key],                                // 不參與者
-  settings:  { spinMs, tease, sound, showEmpNo, allowRepeat }
+  settings:  { spinMs, tease, sound, music, bgm, theme, bgImage, bgOpacity,
+               drawStyle, applause, idleCn, idleEn, brandText, showEmpNo, allowRepeat }
 }
 ```
+
+> 文字欄位（eventName／idleCn／idleEn／brandText）一律會 trim；**空字串代表刻意不顯示**，
+> 不會被預設值蓋回。
+>
+> **初始預設**：`js/default-state.js`（由 `產生預設檔.py` 從備份 JSON 產生）。
+> 瀏覽器沒有資料時第一次啟動、以及「設定 → 全部重置」都會套用這組名單、獎項與設定；
+> 中獎紀錄預設不帶入（可用 `--keep-winners` 保留）。
 
 ## 5. 抽獎公平性設計
 
@@ -176,7 +184,7 @@
 | 紀錄 | 依輪次分組、時間、部門、員工編號；匯出 CSV |
 | 備份 | 匯出／匯入完整 JSON；全部重置（雙重確認） |
 | 投影控制 | 開啟視窗、連線狀態、黑屏、待機、測試訊號、音效開關、背景音樂開關（抽獎自動停止、由控制台恢復） |
-| 設定 | 活動名稱、舞台中央文字（中文／英文）、右下角署名、畫面風格（雪白金／紅金宴會／薄荷松綠／冰雪藍／極簡白）、背景圖片（4 張自製 SVG＋4 張照片＋無）與強度 0–100%、抽獎節奏 1.5–9 秒、假動作開關、音效、抽獎音樂風格、中獎歡呼聲、背景音樂與曲目、顯示員工編號、允許重複中獎 |
+| 設定 | 活動名稱、舞台中央文字（中文／英文）、右下角署名（**四欄留空白＝該段文字不顯示**）、畫面風格（雪白金／紅金宴會／薄荷松綠／冰雪藍／極簡白／過年紅金）、背景圖片（**縮圖選單**，13 張自製 SVG＋10 張照片＋無）與強度 0–100%（有圖片時自動加文字背板並關閉風格光斑）、抽獎節奏 1.5–9 秒、假動作開關、音效、抽獎音樂風格（交響／鐘聲／派對／過年）、中獎歡呼聲、背景音樂與曲目（9 首）、顯示員工編號、允許重複中獎 |
 
 ### 8.2 舞台畫面
 

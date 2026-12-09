@@ -12,8 +12,9 @@
 html[data-theme="snow"] {
   --s-bg1: #fffdf8; --s-bg2: #fff3e3; --s-bg3: #fff8f0;
   --s-wash: rgba(255, 248, 238, .35);
-  --s-photo-shadow: 0 0 5px #fff, 0 0 18px rgba(255, 255, 255, .92), 0 4px 14px rgba(120, 20, 40, .3);
+  --s-photo-shadow: 0 0 2px rgba(255, 255, 255, .95), 0 0 9px rgba(255, 250, 240, .6), 0 5px 18px rgba(120, 20, 40, .34);
   --s-photo-shadow-2: 0 0 5px #fff, 0 0 12px rgba(255, 255, 255, .85);
+  --s-plate: rgba(255, 252, 246, .80);
   --s-center: rgba(255, 255, 255, .95);
   --s-spot1: rgba(255, 206, 130, .42); --s-spot2: rgba(255, 130, 130, .3);
   --s-deco1: rgba(255, 178, 96, .55); --s-deco2: rgba(255, 132, 120, .42); --s-deco3: rgba(255, 218, 166, .42);
@@ -56,8 +57,9 @@ html[data-theme="snow"] {
 html[data-theme="crimson"] {
   --s-bg1: #c81d36; --s-bg2: #e2374f; --s-bg3: #a3132a;
   --s-wash: rgba(140, 10, 30, .38);
-  --s-photo-shadow: 0 0 6px rgba(60, 0, 10, .95), 0 0 26px rgba(40, 0, 8, .7);
+  --s-photo-shadow: 0 0 5px rgba(52, 0, 10, .95), 0 0 15px rgba(40, 0, 8, .7), 0 6px 18px rgba(0, 0, 0, .45);
   --s-photo-shadow-2: 0 0 6px rgba(60, 0, 10, .9), 0 0 16px rgba(40, 0, 8, .6);
+  --s-plate: rgba(58, 0, 12, .52);
   --s-center: rgba(255, 120, 130, .35);
   --s-spot1: rgba(255, 214, 120, .5); --s-spot2: rgba(255, 255, 255, .18);
   --s-deco1: rgba(255, 214, 120, .45); --s-deco2: rgba(255, 255, 255, .22); --s-deco3: rgba(255, 190, 190, .25);
@@ -100,8 +102,9 @@ html[data-theme="crimson"] {
 html[data-theme="mint"] {
   --s-bg1: #f5fdf8; --s-bg2: #e4f6ea; --s-bg3: #fbfffc;
   --s-wash: rgba(240, 252, 245, .32);
-  --s-photo-shadow: 0 0 5px #fff, 0 0 18px rgba(255, 255, 255, .92), 0 4px 14px rgba(10, 70, 40, .28);
+  --s-photo-shadow: 0 0 2px rgba(255, 255, 255, .95), 0 0 9px rgba(245, 255, 250, .6), 0 5px 18px rgba(10, 70, 40, .32);
   --s-photo-shadow-2: 0 0 5px #fff, 0 0 12px rgba(255, 255, 255, .85);
+  --s-plate: rgba(250, 255, 252, .80);
   --s-center: rgba(255, 255, 255, .95);
   --s-spot1: rgba(120, 210, 160, .34); --s-spot2: rgba(255, 214, 130, .28);
   --s-deco1: rgba(120, 210, 160, .42); --s-deco2: rgba(255, 214, 130, .36); --s-deco3: rgba(180, 235, 200, .36);
@@ -144,8 +147,9 @@ html[data-theme="mint"] {
 html[data-theme="ice"] {
   --s-bg1: #f7fcff; --s-bg2: #e2f1fb; --s-bg3: #ffffff;
   --s-wash: rgba(240, 249, 255, .32);
-  --s-photo-shadow: 0 0 5px #fff, 0 0 18px rgba(255, 255, 255, .92), 0 4px 14px rgba(20, 60, 120, .28);
+  --s-photo-shadow: 0 0 2px rgba(255, 255, 255, .95), 0 0 9px rgba(245, 250, 255, .6), 0 5px 18px rgba(20, 60, 120, .32);
   --s-photo-shadow-2: 0 0 5px #fff, 0 0 12px rgba(255, 255, 255, .85);
+  --s-plate: rgba(250, 253, 255, .80);
   --s-center: rgba(255, 255, 255, .95);
   --s-spot1: rgba(150, 210, 255, .4); --s-spot2: rgba(200, 225, 255, .5);
   --s-deco1: rgba(150, 205, 255, .4); --s-deco2: rgba(190, 220, 255, .5); --s-deco3: rgba(255, 255, 255, .7);
@@ -188,8 +192,9 @@ html[data-theme="ice"] {
 html[data-theme="minimal"] {
   --s-bg1: #ffffff; --s-bg2: #ffffff; --s-bg3: #fbfbfb;
   --s-wash: rgba(255, 255, 255, .42);
-  --s-photo-shadow: 0 0 6px #fff, 0 0 18px rgba(255, 255, 255, .9), 0 3px 12px rgba(0, 0, 0, .22);
+  --s-photo-shadow: 0 0 2px rgba(255, 255, 255, .95), 0 0 8px rgba(255, 255, 255, .55), 0 5px 16px rgba(0, 0, 0, .35);
   --s-photo-shadow-2: 0 0 5px #fff, 0 0 12px rgba(255, 255, 255, .85);
+  --s-plate: rgba(255, 255, 255, .84);
   --s-center: rgba(255, 255, 255, 1);
   --s-spot1: rgba(0, 0, 0, 0); --s-spot2: rgba(0, 0, 0, 0);
   --s-deco1: rgba(0, 0, 0, 0); --s-deco2: rgba(0, 0, 0, 0); --s-deco3: rgba(0, 0, 0, 0);
@@ -250,6 +255,9 @@ html[data-theme="cny"] {
   --s-card-line: rgba(180, 50, 40, .34);
   --s-wc-name: #a3122b; --s-wc-dept: #9a6a12;
   --s-unlock-bg: rgba(255, 240, 220, .92); --s-unlock-icon: #b3760f;
+  --s-photo-shadow: 0 0 3px rgba(255, 255, 255, .95), 0 0 9px rgba(255, 244, 224, .75), 0 5px 16px rgba(120, 20, 30, .34);
+  --s-photo-shadow-2: 0 0 4px rgba(255, 255, 255, .92), 0 0 10px rgba(255, 244, 224, .7);
+  --s-plate: rgba(255, 248, 236, .80);
   --t1: #c8901f; --t2: #c8102e; --t3: #128a4a; --t4: #1a6d8c;
   --fx-dust: #e8b45a; --fx-star: #b3122a; --fx-name: #a3122b; --fx-vortex: #cf9236;
   --fx-confetti: #c8102e,#e0a63c,#ff6b6b,#a3122b,#f3d06a,#fff0dc;

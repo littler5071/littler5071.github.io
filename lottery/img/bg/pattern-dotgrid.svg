@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 自製：米色圓點陣（極簡）＋中央留白 -->
+  <defs>
+    <pattern id="dotg" width="56" height="56" patternUnits="userSpaceOnUse">
+      <rect width="56" height="56" fill="#fffdf8"/>
+      <circle cx="28" cy="28" r="3.4" fill="#d8cbb4"/>
+      <circle cx="0" cy="0" r="1.6" fill="#e6dcc8"/>
+      <circle cx="56" cy="56" r="1.6" fill="#e6dcc8"/>
+    </pattern>
+    <radialGradient id="washDot" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#fffdf8" stop-opacity="0"/>
+      <stop offset="52%" stop-color="#fffdf8" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#fffdf8" stop-opacity=".7"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#dotg)"/>
+  <rect width="1920" height="1080" fill="url(#washDot)"/>
+</svg>

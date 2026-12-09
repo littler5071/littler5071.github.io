@@ -45,10 +45,38 @@
     ];
   }
 
+  // 初始預設：若 js/default-state.js 存在（由「產生預設檔.py」產生），以它為準
+  function applyDefaultFile(base) {
+    const D = global.LUCKY_DEFAULT_STATE;
+    if (!D || typeof D !== 'object') return base;
+    if (typeof D.eventName === 'string') base.eventName = D.eventName;
+    if (Array.isArray(D.roster) && D.roster.length) base.roster = normalizeRoster(D.roster);
+    if (Array.isArray(D.prizes) && D.prizes.length) {
+      base.prizes = D.prizes.map(p => ({
+        id: p && p.id ? String(p.id) : uid('p'),
+        name: (p && p.name) ? String(p.name) : '獎項',
+        count: Math.max(0, Number(p && p.count) || 0),
+        tier: Number(p && p.tier) >= 1 && Number(p && p.tier) <= 4 ? Number(p.tier) : 4
+      }));
+    }
+    if (D.settings) {
+      // 空字串是「刻意留白」，要保留，不能被內建預設蓋掉
+      const merged = Object.assign({}, base.settings, D.settings);
+      Object.keys(base.settings).forEach(k => {
+        if (typeof base.settings[k] === 'string' && !(k in D.settings)) merged[k] = base.settings[k];
+      });
+      base.settings = merged;
+    }
+    if (Array.isArray(D.winners)) base.winners = D.winners.slice();
+    if (Array.isArray(D.excluded)) base.excluded = D.excluded.slice();
+    base.lastRoundId = D.lastRoundId || null;
+    return base;
+  }
+
   function seedState() {
     const s = defaults();
     s.prizes = defaultPrizes();
-    return s;
+    return applyDefaultFile(s);
   }
 
   function clampState(raw) {
@@ -59,9 +87,17 @@
     s.excluded = Array.isArray(s.excluded) ? s.excluded : [];
     s.prizes = Array.isArray(s.prizes) && s.prizes.length ? s.prizes : defaultPrizes();
     s.settings = Object.assign({}, base.settings, s.settings || {});
-    // 舊版預設活動名稱自動遷移（避免重新整理後還看到舊標題）
+    // 舊版預設活動名稱自動遷移（只有「沒設定」或「舊預設」才換掉；使用者刻意留白要保留）
     const LEGACY_NAMES = ['員工大會 · 年度抽獎', '員工大會 年度抽獎', '員工大會抽獎'];
-    if (!s.eventName || LEGACY_NAMES.indexOf(s.eventName) >= 0) s.eventName = DEFAULT_EVENT_NAME;
+    if (typeof s.eventName !== 'string' || LEGACY_NAMES.indexOf(s.eventName.trim()) >= 0) {
+      s.eventName = DEFAULT_EVENT_NAME;
+    } else {
+      s.eventName = s.eventName.trim();   // 只打空白字元＝視為留白（不顯示）
+    }
+    // 舞台文字同理：空白字元一律正規化成空字串
+    ['idleCn', 'idleEn', 'brandText'].forEach(k => {
+      if (typeof s.settings[k] === 'string') s.settings[k] = s.settings[k].trim();
+    });
     s.prizes.forEach(p => {
       p.id = p.id || uid('p');
       p.count = Math.max(0, Number(p.count) || 0);
@@ -293,7 +329,7 @@
 
     pool, stats, prizeOf, prizeProgress, parseRoster, normalizeRoster,
 
-    setEventName(name) { state.eventName = String(name || '').slice(0, 60); commit(); },
+    setEventName(name) { state.eventName = String(name || '').trim().slice(0, 60); commit(); },
 
     setRoster(list) {
       state.roster = normalizeRoster(list);

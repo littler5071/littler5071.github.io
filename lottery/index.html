@@ -149,7 +149,7 @@
         <div class="set-row">
           <div>
             <b>活動名稱</b>
-            <p class="hint">顯示在投影左上角與視窗標題。</p>
+            <p class="hint">顯示在投影左上角與視窗標題。留空＝不顯示。</p>
           </div>
           <input type="text" id="setEventName" class="set-input" maxlength="48" placeholder="聖誕晚會抽獎">
         </div>
@@ -157,7 +157,7 @@
         <div class="set-row">
           <div>
             <b>舞台中央文字（中文）</b>
-            <p class="hint">待機與抽獎前的大字，例如：聖誕快樂、抽獎時間到。</p>
+            <p class="hint">待機與抽獎前的大字，例如：聖誕快樂、抽獎時間到。留空＝不顯示。</p>
           </div>
           <input type="text" id="setIdleCn" class="set-input" maxlength="12" placeholder="聖誕快樂">
         </div>
@@ -196,10 +196,17 @@
         <div class="set-row">
           <div>
             <b>背景圖片</b>
+            <p class="hint" id="setBgName"></p>
             <p class="hint" id="setBgHint"></p>
           </div>
-          <select id="setBgImage" class="set-select"></select>
+          <div class="bg-preview" id="bgPreview">
+            <img id="bgPreviewImg" alt="">
+            <span id="bgPreviewNone">不使用圖片</span>
+          </div>
         </div>
+
+        <div class="bg-picker" id="bgPicker" aria-label="背景圖片縮圖"></div>
+        <p class="hint bg-picker-tip">縮圖就是實際圖檔；右上方大圖已套上目前風格的遮色，接近投影實際效果。點一下立刻套用並同步到投影畫面。</p>
 
         <div class="set-row">
           <div>
@@ -342,6 +349,7 @@
 
 <script src="js/bus.js"></script>
 <script src="js/backgrounds.js"></script>
+<script src="js/default-state.js"></script>
 <script src="js/store.js"></script>
 <script src="js/console.js"></script>
 <script defer src="../counter.js?v=e837f732"></script>

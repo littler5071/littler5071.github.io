@@ -615,10 +615,14 @@
     updateMusicBtn();
   }
 
+  function pageTitle(name) {
+    return (name && name.trim()) ? (name + '｜抽獎控制台') : 'LUCKY DRAW｜抽獎控制台';
+  }
+
   function renderHeader() {
     const inp = $('#eventName');
     if (document.activeElement !== inp) inp.value = S().eventName;
-    document.title = S().eventName + '｜抽獎控制台';
+    document.title = pageTitle(S().eventName);
   }
 
   function tierColor(t) { return Store.TIER_COLORS[t] || '#7c5cff'; }
@@ -865,10 +869,52 @@
     cny: '過年紅金：暖米底＋紅金光暈，舞台限定；控制台維持原色。'
   };
 
-  function initBgSelect() {
-    const sel = $('#setBgImage');
-    if (!sel || sel.options.length || !window.BG_IMAGES) return;
-    sel.innerHTML = BG_IMAGES.map(b => `<option value="${b.id}">${b.label}</option>`).join('');
+  function shortBgLabel(label) {
+    return String(label || '').replace(/（[^）]*）/g, '').trim();
+  }
+
+  function initBgPicker() {
+    const box = $('#bgPicker');
+    if (!box || box.children.length || !window.BG_IMAGES) return;
+    box.innerHTML = BG_IMAGES.map(b => `
+      <button type="button" class="bg-thumb" data-bg="${b.id}" title="${b.label}" aria-pressed="false">
+        ${b.file ? `<img src="${b.file}" alt="" loading="lazy">` : '<span class="bg-none"></span>'}
+        <span class="bg-name">${shortBgLabel(b.label)}</span>
+      </button>`).join('');
+    box.querySelectorAll('.bg-thumb').forEach(btn => {
+      btn.onclick = () => selectBg(btn.dataset.bg);
+    });
+  }
+
+  function selectBg(id) {
+    const item = window.bgItem ? bgItem(id) : null;
+    Store.updateSettings({ bgImage: id });   // commit → 自動 sendState 給投影
+    toast(`背景圖片：${item ? item.label : id}`);
+  }
+
+  function updateBgPicker(bgId) {
+    const item = window.bgItem ? bgItem(bgId) : null;
+    const nameEl = $('#setBgName');
+    const hintEl = $('#setBgHint');
+    if (nameEl) nameEl.textContent = item ? `目前：${item.label}` : '目前：不使用圖片';
+    if (hintEl) hintEl.textContent = (item && item.credit) || '只有投影畫面會套用背景圖片。';
+
+    const pv = $('#bgPreview');
+    const img = $('#bgPreviewImg');
+    const none = $('#bgPreviewNone');
+    const has = !!(item && item.file);
+    if (img) {
+      if (has && img.getAttribute('src') !== item.file) img.src = item.file;
+      img.style.display = has ? 'block' : 'none';
+    }
+    if (none) none.style.display = has ? 'none' : 'flex';
+    if (pv) pv.classList.toggle('has-img', has);
+
+    $$('#bgPicker .bg-thumb').forEach(b => {
+      const on = b.dataset.bg === bgId;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
 
   function renderSettings() {
@@ -878,12 +924,7 @@
       themeSel.value = s.theme || 'snow';
       $('#setThemeHint').textContent = THEME_HINTS[themeSel.value] || '';
     }
-    const bgSel = $('#setBgImage');
-    if (bgSel) {
-      bgSel.value = s.bgImage || 'none';
-      const item = window.bgItem ? bgItem(bgSel.value) : null;
-      $('#setBgHint').textContent = (item && item.credit) || '只有投影畫面會套用背景圖片。';
-    }
+    updateBgPicker(s.bgImage || 'none');
     const bgOp = $('#setBgOpacity');
     if (bgOp) {
       bgOp.value = s.bgOpacity == null ? 60 : s.bgOpacity;
@@ -919,7 +960,7 @@
   }
   $('#eventName').addEventListener('input', e => {
     const v = e.target.value;
-    document.title = v + '｜抽獎控制台';
+    document.title = pageTitle(v);
     clearTimeout(nameTimer);
     nameTimer = setTimeout(() => commitEventName(v), 450);
   });
@@ -1065,12 +1106,6 @@
     sendState();
     toast('畫面風格已切換（投影畫面同步更新）');
   };
-  $('#setBgImage').onchange = e => {
-    Store.updateSettings({ bgImage: e.target.value });
-    const item = window.bgItem ? bgItem(e.target.value) : null;
-    $('#setBgHint').textContent = (item && item.credit) || '';
-    toast('背景圖片已切換（投影畫面）');
-  };
   $('#setBgOpacity').addEventListener('input', e => {
     $('#setBgOpacityVal').textContent = e.target.value + '%';
   });
@@ -1087,15 +1122,17 @@
     sendState();
     toast('背景音樂已切換');
   };
-  function bindStageText(sel, key, fallback) {
+  function bindStageText(sel, key, placeholder) {
     const el = $(sel);
     if (!el) return;
+    if (el.placeholder !== placeholder) el.placeholder = placeholder;
     let timer = null;
     const commit = () => {
       clearTimeout(timer);
       timer = null;
-      const value = el.value.trim() || fallback;
-      if (value !== S().settings[key]) Store.updateSettings({ [key]: value });
+      // 刻意留空＝真的不顯示文字（不補回預設值）
+      const value = el.value.trim();
+      if (value !== (S().settings[key] || '')) Store.updateSettings({ [key]: value });
     };
     el.addEventListener('input', () => {
       clearTimeout(timer);
@@ -1207,7 +1244,7 @@
   });
 
   pickDefaultPrize();
-  initBgSelect();
+  initBgPicker();
   renderAll();
   updateStagePill();
   startHeartbeat();
