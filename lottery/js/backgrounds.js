@@ -15,9 +15,10 @@
     { id: 'cny-plum', label: '春日梅花枝（照片・CC0）', file: 'img/bg/cny-plum.jpg', credit: 'Wikimedia Commons，CC0；梅花盛開，攝影 Gerda Arendt。中央已留白。' },
     { id: 'cny-orchard', label: '春日花園（照片・CC0）', file: 'img/bg/cny-orchard.jpg', credit: 'Wikimedia Commons，CC0；荷蘭花園，攝影 Cultureel Gelderland。中央已留白。' },
     { id: 'cny-satin', label: '暖金緞紋（照片・CC0）', file: 'img/bg/cny-satin.jpg', credit: 'Poly Haven／Wikimedia Commons，CC0；緞面織物，攝影 colormass。中央已留白。' },
-    { id: 'pattern-dots', label: '極淡點陣紙紋（Pixabay＋自製）', file: 'img/bg/pattern-dots.jpg', credit: '底圖 Pixabay Content License（免標註）手工紙；點陣為本專案自製。中央留白。' },
-    { id: 'pattern-washi', label: '和紙纖維（Pixabay）', file: 'img/bg/pattern-washi.jpg', credit: 'Pixabay Content License（免標註）；手工紙纖維特寫，中央留白。' },
-    { id: 'pattern-watercolor', label: '水彩暈染（Pixabay）', file: 'img/bg/pattern-watercolor.jpg', credit: 'Pixabay Content License（免標註）；柔和水彩紙紋，中央留白。' }
+    { id: 'xmas-gingerbread', label: '薑餅人雪景（你提供的照片）', file: 'img/bg/xmas-gingerbread.jpg', credit: '使用者提供照片；已做柔焦與中央留白處理。' },
+    { id: 'xmas-stars', label: '節慶星光散景（你提供的照片）', file: 'img/bg/xmas-stars.jpg', credit: '使用者提供照片；已提亮柔焦、中央留白。' },
+    { id: 'xmas-green', label: '松枝雪花框景（你提供的照片）', file: 'img/bg/xmas-green.jpg', credit: '使用者提供照片；原祝福文字已去除，中央留白。' },
+    { id: 'xmas-red', label: '紅色節慶框景（你提供的照片）', file: 'img/bg/xmas-red.jpg', credit: '使用者提供照片；浮水印已淡化，中央留白（原圖來自付費圖庫，授權請自行確認）。' }
   ];
 
   global.BG_IMAGES = BG_IMAGES;

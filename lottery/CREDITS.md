@@ -18,9 +18,10 @@
 | `img/bg/cny-plum.jpg` | 春日梅花枝（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Gerda Arendt |
 | `img/bg/cny-orchard.jpg` | 春日花園（中央已留白） | **CC0**（不需署名） | Wikimedia Commons，攝影 Cultureel Gelderland |
 | `img/bg/cny-satin.jpg` | 暖金緞紋（中央已留白） | **CC0**（不需署名） | Poly Haven／Wikimedia Commons，攝影 colormass |
-| `img/bg/pattern-dots.jpg` | 極淡點陣紙紋（中央已留白） | 底圖 **Pixabay Content License**（免標註）＋點陣自製 | Pixabay 社群 |
-| `img/bg/pattern-washi.jpg` | 和紙纖維（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
-| `img/bg/pattern-watercolor.jpg` | 水彩暈染（中央已留白） | **Pixabay Content License**（免標註） | Pixabay 社群 |
+| `img/bg/xmas-gingerbread.jpg` | 薑餅人雪景框景（中央已留白） | 使用者提供照片（已柔焦處理） | 本機處理 |
+| `img/bg/xmas-stars.jpg` | 節慶星光散景框景（中央已留白） | 使用者提供照片（已提亮柔焦） | 本機處理 |
+| `img/bg/xmas-green.jpg` | 松枝雪花框景（原祝福文字已去除、中央留白） | 使用者提供照片（已柔焦處理） | 本機處理 |
+| `img/bg/xmas-red.jpg` | 紅色節慶框景（浮水印已淡化、中央留白） | 使用者提供照片；原圖來自付費圖庫，授權請自行確認 | 本機處理 |
 
 > 若要在活動公告、照片或錄影中使用 `winter-lights.jpg`，請標示：
 > “Winter Lights” by Tony Webster (Flickr), CC BY 2.0。
