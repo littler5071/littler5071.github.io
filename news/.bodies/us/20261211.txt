@@ -1,0 +1,29 @@
+**美股晨報｜12/10（四）：AI 融資疑慮＋通膨黏著＋Fed 鷹派三重殺，四大指數齊挫約 3%，費半重摔 4.69%、道瓊創近一個月最大跌幅**
+
+① 四大指數收盤
+・道瓊 49,148.59　-1,586.58　-3.13%（11/5 以來最大單日跌幅）
+・S&P 500 7,046.57　-211.50　-2.91%（11/20 以來最大單日跌幅）
+・那斯達克 23,334.34　-729.04　-3.03%
+・費半 8,794.95　-433.19　-4.69%
+一句話原因：AI 資料中心融資疑慮（輝達延遲財報警告合作夥伴籌資困難、其支持的 Nscale 暫停西維吉尼亞資料中心工程）撞上 11 月 CPI 年增仍達 3.7%，加上 Fed 升息一碼後釋出 2027 再升兩次訊號，恐慌指數 VIX 飆 26.53% 至 26.23，科技與工業族群領跌。（[Reuters](https://ca.marketscreener.com/news/wall-st-tumbles-around-3-as-ai-fears-jolt-tech-more-rate-hikes-seen-ce7850d8da8ff42c)、[CEO Economy](https://ceoeconomy.com/article/nyse-market-close-2026-12-10)、[MarketWatch](https://firstfeednews.com/2026/12/10/market-closing-bell-dec-10-2026)）
+
+② 最強／最弱族群
+・最弱：AI 資料中心與半導體供應鏈 — 資訊科技類股 -3.8% 為標普最大拖累；費半 -4.69%，CoreWeave -6.4%、Nebius -9.9%、資料中心設備商 Caterpillar -7.8%，輝達 -5.46%、AMD -6.94%、SK 海力士 -6.85%。（[Reuters](https://ca.marketscreener.com/news/wall-st-tumbles-around-3-as-ai-fears-jolt-tech-more-rate-hikes-seen-ce7850d8da8ff42c)、[Sedaily](https://en.sedaily.com/world/2026/12/11/us-stocks-tumble-on-rate-fears-ai-funding-strains-nasdaq)）
+・最強：客製化 AI 晶片（ASIC） — 博通 +1.99%～2%，是當日唯一收紅的大型科技股，因上調 2027 財年 AI 半導體營收預估由 1,150 億美元升至 1,250 億美元。（Reuters、MarketWatch）
+
+③ 三件會影響後續的消息
+・Fed：12/9 升息一碼至 4.00%～4.25%（今年第二度），點陣圖預告 2027 至少再升兩次，主席沃什重申恢復物價穩定；CME FedWatch 顯示 1 月升息機率由約 76% 升至約 80%，摩根士丹利、巴克萊等上修明年升息預期。（[Reuters](https://mecktimes.com/news/2026/12/10/wall-st-declines-as-tech-industrials-weigh-rate-hike-bets-build-after-data)）
+・經濟數據：11 月 CPI 月減 0.1%（汽油 -8.6% 帶動）、年增 3.7%，符合預期但仍在 Fed 目標之上；初次申請失業救濟 19.3 萬人，高於預期 19.1 萬，就業仍具韌性。（[CBS News](https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/)、Reuters）
+・財報／事件：輝達延遲提交的 10-Q 首度警告 AI 資料中心合作夥伴面臨融資、土地與電力取得困難；Nscale 暫停與約 450 億美元 Anthropic 合約相關的工程；博通逆勢上調 AI 營收指引。（[Reuters](https://ca.marketscreener.com/news/wall-st-tumbles-around-3-as-ai-fears-jolt-tech-more-rate-hikes-seen-ce7850d8da8ff42c)、WSJ／MarketWatch）
+
+④ 台指期夜盤（近月）37,695　-3.27%　成交量 55,421 口
+夜盤相對日盤收盤偏空，跌幅明顯，情緒偏保守。（期交所）
+
+⑤【對台股的影響】
+電子權值與 AI 供應鏈今天可能偏空：費半重挫 4.69%、台積電 ADR -4.73%、記憶體族群 SK 海力士 -6.85%、美光 -3.97%，加上輝達、AMD 重跌，台股相關權值與 AI 伺服器、散熱、先進封裝供應鏈可能承接賣壓；但博通逆勢收紅、客製化晶片題材仍在，個別族群可能存在跌深反彈，整體推論偏空但波動可能加大。（Sedaily、Reuters）
+資金面：Fed 鷹派路線讓美元與美債殖利率維持高檔（10 年期約 4.94%），外資是否擴大賣超、新台幣兌美元有無貶壓，是判斷資金是否流出台股的觀察點。（Reuters、[Baystreet](https://www.baystreet.ca/articles/market_updates_us.aspx?id=15609)）
+開盤盯兩個變數：一是台指期夜盤 -3.27% 的弱勢是否在日盤被消化或擴大；二是台積電 ADR 與費半重挫是否引發電子權值補跌、記憶體族群是否跟跌。（期交所、Sedaily）
+
+⑥ 今天要盯的一件事：AI 融資疑慮是否續燒。在輝達警告、Nscale 停工之後，市場正重新定價 AI 資本支出的永續性；觀察美股期貨與日韓半導體股（如 SK 海力士）能否止跌，可能是決定台股電子族群今天能否止血的關鍵。（Reuters、MarketWatch）
+
+資料來源：Reuters、MarketWatch、CEO Economy、CBS News、Sedaily、Baystreet、CNBC、美國勞工統計局（BLS）、台灣期貨交易所。以上為公開資訊整理，非投資建議。
