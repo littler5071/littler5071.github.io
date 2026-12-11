@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>股市觀察 2026/12/11 · 上市前 50＋上櫃前 20 逐檔技術線型 · 小R 頻道</title>
+<meta name="description" content="2026/12/11 成交金額上市前 50 名與上櫃前 20 名個股的技術線型逐檔分析：月線位置、底底高、頭頭高、頸線突破與三大法人籌碼。公開資料整理，不構成投資建議。">
+<link rel="stylesheet" href="../../css/stock-report.css">
+<style>
+  .sub{text-align:center;color:var(--blue);margin-bottom:20px}
+  .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .bbar{display:flex;height:11px;border-radius:6px;overflow:hidden;margin:6px 0 4px;border:1px solid #d8d2c6}
+  .bbar span{display:block;height:100%} .bup{background:#c0392b} .bdn{background:#2e8c64} .bfl{background:#d8d2c6}
+  .scroll{overflow-x:auto}
+  @media (max-width:430px){
+    .anconcl{font-size:16px}
+    .anpts{font-size:14.5px}
+  }
+  .tg{font-size:12.5px;color:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:1px 9px}
+  a.top{display:block;text-align:center;margin-top:34px;color:var(--blue)}
+  .abc-concl{font-size:15px;color:var(--sub);margin:6px 0 14px}
+  .stk{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 6px;margin:18px 0 24px;box-shadow:0 2px 9px rgba(28,26,23,.05)}
+  .stk+.stk{margin-top:28px}
+  .stk-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .stk-head .nums{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stk-meta{font-size:12.5px;color:var(--sub);margin:4px 0 8px}
+  .chart svg{width:100%;height:auto;display:block}
+  .zoomtip{font-size:11.5px;color:var(--sub);text-align:right;margin:2px 2px 6px}
+  .abc-group{margin:24px 0 32px}
+  .abc-list{font-size:14px;color:var(--blue);font-weight:700;margin-left:8px}
+  .full-data{margin-top:34px;border-top:1.5px dashed var(--line);padding-top:14px}
+  .full-data>summary{cursor:pointer;font-size:15px;color:var(--blue);padding:8px 0;font-weight:700}
+  .full-data[open]>summary{margin-bottom:14px}
+  .mktbox{border:2px solid var(--blue);border-radius:16px;padding:14px 18px;background:rgba(255,253,246,.75);margin:6px 0 10px}
+  .mkstate{font-size:clamp(19px,3.4vw,25px);color:var(--blue);margin:2px 0 4px;font-weight:bold}
+  .mkprev{font-size:13.5px;color:var(--soft);margin:0 0 8px}
+  .mksrc{font-size:13px;color:var(--soft);font-weight:normal;margin-left:8px}
+  .mktbox table{margin:6px 0}
+  .mktbox th[scope],.mktbox tr th{width:26%}
+  .mtgs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .mtgs a.tg{text-decoration:none;color:var(--soft)}
+  .mtgs a.tg:hover{color:var(--red);border-color:var(--red)}
+  .mksum{font-size:15.5px;margin:6px 0 0}
+  .mkbrief{margin:12px 0 2px}
+  .mkconcl{font-size:clamp(16.5px,2.4vw,19px);line-height:1.75;margin:0 0 8px;color:var(--ink,#4a4640)}
+  .mkpts{margin:0;padding:0 0 0 1.15em;font-size:15px;line-height:1.8;color:var(--ink,#4a4640)}
+  .mkpts li{margin:0 0 3px}
+  .mkpts b{color:var(--blue)}
+  .mkchart{margin:12px 0 0}
+  .mkchart img{width:100%;height:auto;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+  .mkchart .cap{font-size:13.5px;color:var(--soft);margin:6px 0 0;line-height:1.65}
+  .mkchart .ylink{margin:6px 0 0}
+  details.mkfold{margin:8px 0 0;border:1.5px solid var(--line);border-radius:12px;background:rgba(255,255,255,.55)}
+  details.mkfold>summary{cursor:pointer;list-style:none;padding:9px 13px;font-size:14.5px;color:var(--blue);font-weight:bold;line-height:1.5}
+  details.mkfold>summary::-webkit-details-marker{display:none}
+  details.mkfold>summary::before{content:"▶ ";font-size:11px;color:var(--soft)}
+  details.mkfold[open]>summary::before{content:"▼ "}
+  details.mkfold[open]>summary{border-bottom:1px dashed var(--line)}
+  details.mkfold>.scroll{padding:4px 8px 2px}
+  details.mkfold>.mknote{padding:0 13px 10px}
+  #sec-market-chiptrend svg{display:block}
+  .mkchip h3 .dim{font-weight:normal;font-size:13px;color:var(--soft)}
+  @media (max-width:430px){
+    .mkconcl{font-size:16px}
+    .mkpts{font-size:14.5px}
+  }
+  .mkchip,.mkotc,.mkhist{border:2px solid var(--line);border-radius:16px;padding:12px 18px;
+    background:rgba(255,253,246,.75);margin:12px 0 0}
+  .mkchip h3,.mkotc h3,.mkhist h3{font-size:17px;margin:2px 0 8px;color:var(--blue)}
+  .mkchip h3 .dim,.mkhist h3 .dim{font-weight:normal;font-size:13.5px}
+  .mkchip table,.mkotc table,.mkhist table{margin:6px 0;font-size:14.5px}
+  .mkchip th[scope],.mkchip tr th,.mkotc tr th,.mkhist tr th{width:auto;white-space:nowrap}
+  .mkchip tr th{width:34%}
+  .mkotcline,.mknote{font-size:13.5px;color:var(--soft);margin:4px 0 0}
+  /* hermesviews（瀏覽次數） */
+  .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
+        border-top:2px dashed #d9d1c2;font-size:13px;color:#78706a}
+  .viewsline .vnum{color:#364e70}
+  .viewsline .vnum.vnum-on{color:#bf4a3a}
+  .viewsline .vnum.vnum-off{color:#78706a}
+</style>
+<link rel="stylesheet" href="../../nav.css?v=b7b27715">
+<script defer src="../../nav.js?v=edb73412"></script>
+<script defer src="../../counter.js?v=e837f732"></script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 回股市觀察</a>
+  <h1>逐檔技術線型分析</h1>
+  <div class="sub">2026/12/11 · 成交金額上市前 50 名 ＋ 上櫃前 20 名（共 70 檔）· 公開資料整理</div>
+  <details class="full-data" style="margin-top:0"><summary>當日市場統計（展開）</summary>
+  <div class="summary">
+    <div class="box"><div class="big dn">36814.39</div>
+      <div>加權指數　-2,065.73 點（-5.31%）</div></div>
+    <div class="box"><div class="big">45 / 1009</div><div>上市個股上漲／下跌家數</div><div class="bbar"><span class="bup" style="width:4.17%"></span><span class="bfl" style="width:2.23%"></span><span class="bdn" style="width:93.60%"></span></div><div class="dim">上漲 4.2%　·　下跌 93.6%　·　持平 2.2%（共 1078 檔）</div></div>
+    <div class="box"><div class="big">99 / 724</div><div>上櫃個股上漲／下跌家數</div><div class="bbar"><span class="bup" style="width:11.47%"></span><span class="bfl" style="width:4.63%"></span><span class="bdn" style="width:83.89%"></span></div><div class="dim">上漲 11.5%　·　下跌 83.9%　·　持平 4.6%（共 863 檔）</div></div>
+    <div class="box"><div class="big">4,884 億</div><div>上市個股成交金額</div></div>
+    <div class="box"><div class="big">810 億</div><div>上櫃個股成交金額</div></div>
+  </div>
+  <div class="note" style="border-style:solid">
+    <strong>統計範圍</strong>：當日成交金額<strong>上市前 50 名 ＋ 上櫃前 20 名</strong>（共 70 檔，皆為 4 位數代號的個股，不含 ETF／權證）。
+    兩個市場<strong>各自取前 N 名</strong>後合併呈現，卡片上標示市場別（<span class="mk mk-l">上市</span>／<span class="mk mk-o">上櫃</span>），清單也附市場分布。<br>
+    <strong>條件統計</strong>：上市 上升趨勢：底底高 ＋ 頭頭高 3 檔、突破頸線 0 檔、底底高 6 檔、頭頭高 8 檔、站上月線 13 檔、月線向上 12 檔、外資買超 25 檔、量價攻擊（收紅＋大量） 1 檔、跌破前低（線型轉弱） 15 檔；上櫃 上升趨勢：底底高 ＋ 頭頭高 3 檔、突破頸線 1 檔、底底高 3 檔、頭頭高 7 檔、站上月線 10 檔、月線向上 7 檔、外資買超 12 檔、量價攻擊（收紅＋大量） 3 檔、跌破前低（線型轉弱） 3 檔。<br>
+    <strong>五項全滿足</strong>（底底高＋頭頭高＋站上月線＋月線向上＋5 日線向上）：上市 中華資安；上櫃 萊德光電-KY、訊達。<br>
+    資料日 2026/12/11。籌碼：上市為證交所三大法人、上櫃為櫃買中心三大法人；上櫃另附融資餘額。
+  </div></details>
+  
+  <details class="full-data"><summary>展開完整數據：大盤快篩、排行榜、條件清單、逐檔分析（70 檔）</summary>
+  <div class="note">
+    每一檔都附上 K 線圖與線型說明：黃圈是轉折低點、粉圈是轉折高點、藍線是月線。
+    圖上兩條水平虛線、左側標數值：<strong>高點頸線</strong>（紅，連到最多「轉折高點」的那條水平線，代表上方壓力帶；收盤站上就算突破）與
+    <strong>低點頸線</strong>（綠，連到最多「轉折低點」的那條水平線，代表下方支撐帶；收盤跌破就算跌破）；
+    兩條線都只看最近 6 個轉折點、容忍同一價位帶 4%，連不到 2 個轉折點就不畫。
+    卡片的標籤可以點回上方對應清單，清單裡的股名也可以點到該檔。
+    本頁為公開資料（證交所每日收盤行情與三大法人、櫃買中心每日收盤行情與三大法人、Yahoo 股市日線）的整理與觀察，
+    <strong>不構成投資建議</strong>，不報牌、不預測、不下買賣決策。
+  </div>
+  
+  <section id="sec-market">
+    <h2>大盤趨勢快篩（加權指數） <small class="mksrc">資料日 2026/12/11・來源：證交所公開資料</small></h2>
+    <div class="mktbox">
+      <div class="mkstate">主狀態：跌破頸線（M 頭成立）</div>
+      <div class="mkprev">前一交易日對照（12/10）：跌破頸線（M 頭成立）（量比 20 0.70） → 今日跌破頸線（M 頭成立）（量比 20 0.73）</div>
+      <details class="mkfold">
+        <summary>指標、數值、判定（點開看 12 項明細：均線位置／排列、月線方向、頸線、轉折結構、位階、量價…）</summary>
+        <div class="scroll"><table>
+        <tr><th>指標</th><th>數值</th><th>判定</th></tr>
+        
+        <tr><th>收盤指數</th><td>36,814.39</td><td>-2,065.73 點（-5.31%）</td></tr>
+        <tr id="sec-market-ma"><th>均線位置<br><span class="dim">收盤 vs MA5／10／20／60</span></th>
+          <td>MA5 38,438.18／MA10 39,910.90／MA20 39,424.29／MA60 44,014.85</td><td>站上 0／4｜跌破／跌破／跌破／跌破（-4.22%／-7.76%／-6.62%／-16.36%）</td></tr>
+        <tr><th>均線排列</th><td>MA60 &gt; MA10 &gt; MA20 &gt; MA5</td><td>非標準排列（MA60 &gt; MA10 &gt; MA20 &gt; MA5，糾結度 14.15% → 發散）</td></tr>
+        <tr><th>月線方向（MA20）</th><td>下彎（比 5 日前 -1,160.34 點／-2.86%）</td><td>下彎（-232.1 點／日）</td></tr>
+        <tr id="sec-market-neck"><th>高點頸線<br><span class="dim">壓力帶</span></th>
+          <td>48,370.22（連到 4 個轉折高點：47,332.18 ~ 49,968.92）</td><td>未突破，距 -23.89%</td></tr>
+        <tr><th>低點頸線<br><span class="dim">支撐帶</span></th><td>44,639.15（連到 3 個轉折低點：44,210.31 ~ 45,398.43）</td><td>已跌破</td></tr>
+        <tr><th>轉折結構<br><span class="dim">頭頭高／底底高</span></th>
+          <td>高點 47,332.18 → 44,525.24 → 42,655.36（未遞增）；低點 47,573.09 → 37,837.05 → 35,442.41（未遞增）</td><td>無明顯遞增（容差 0.5%）</td></tr>
+        <tr id="sec-market-pos"><th>位置</th><td>近 20 日高 43,512.42（11-16）／低 35,442.41（11-23）</td><td>距高 -15.39%、距低 +3.87%</td></tr>
+        <tr id="sec-market-rank"><th>位階<br><span class="dim">近 20／60／120 日區間</span></th>
+          <td>近 120 日高 49,968.92（收盤價高 49,822.55）／低 35,442.41；近 60 日高 49,968.92／低 35,442.41</td><td>收盤位在 120 日區間第 9.4 個百分位（距 120 日高 -26.33%）</td></tr>
+        <tr id="sec-market-vol"><th>成交金額</th><td>6,196.8 億（集中市場總成交金額）</td><td>量比 5 = 0.99、量比 20 = 0.73（明顯量縮）</td></tr>
+        <tr id="sec-market-quad"><th>量價四象限<br><span class="dim">漲跌方向 × 量比 20</span></th>
+          <td>跌＋量平或縮 → 量縮回檔（賣壓不重）</td><td>量比 20 = 0.73（門檻 1.05 判定增／縮）→ 量縮回檔（賣壓不重）</td></tr>
+        </table></div>
+      </details>
+      <div class="mkbrief"><p class="mkconcl">加權指數今天跌 2,065.73 點（-5.31%），收 36,814.39、跌破月線 39,424.29；月線還在下彎，MA5 這條短均還沒收復，離高點頸線 48,370.22 還差 23.89%。</p><ul class="mkpts"><li><b>均線位置</b>：4 條均線站上 0 條；沒站上的是 MA5 38,438.18（收盤比它低 4.22%）、MA10 39,910.90（收盤比它低 7.76%）、MA20 39,424.29（收盤比它低 6.62%）、MA60 44,014.85（收盤比它低 16.36%）</li><li><b>月線方向</b>：月線 MA20 現在 39,424.29，比 5 個交易日前低 1,160.34 點 → 下彎</li><li><b>量能</b>：集中市場成交 6,196.8 億，跟 5 日均量差不多（0.99 倍）、比 20 日均量少很多（0.73 倍）</li><li><b>關鍵價位</b>：高點頸線 48,370.22，還差 23.89%；低點頸線 44,639.15已跌破</li><li><b>大小型股</b>：加權 -5.31%、櫃買 -6.31%，兩邊同向</li></ul></div>
+      <div class="mtgs"><a class="tg" href="#sec-market-ma">收盤 &lt; MA10（短均未收復）</a><a class="tg" href="#sec-market-vol">量縮回檔（賣壓不重）</a><a class="tg" href="#sec-market-neck">待確認轉折</a></div>
+      <div class="mkchart"><a class="chartlink" href="https://tw.stock.yahoo.com/quote/%5ETWII/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看加權指數技術線圖"><img src="charts/market.jpg" alt="加權指數日 K 線圖（黃圈＝轉折低點、粉圈＝轉折高點、藍線＝月線 MA20、水平虛線＝高點／低點頸線；點圖可看 Yahoo 台股技術線圖）" decoding="async"></a><div class="ylink"><a href="https://tw.stock.yahoo.com/quote/%5ETWII/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看加權指數技術分析</a></div><div class="cap">圖說：加權指數日 K（與個股圖相同標記）：黃圈＝轉折低點、粉圈＝轉折高點、虛線小圈＝還沒確認的轉折、藍線＝月線 MA20、水平虛線＝高點／低點頸線。最後一根是資料日當天。</div></div>
+      <div class="note" style="margin:10px 0 0">本區塊為公開資料的技術面觀察，<strong>不構成投資建議</strong>，
+        不報牌、不預測、不下買賣決策。成交金額為<strong>集中市場總成交金額</strong>（含 ETF／權證），
+        與頁首摘要的「上市個股成交金額」口徑不同。標籤是統計，不是評分、也不是推薦。</div>
+    </div>
+
+
+      <div class="mkotc" id="sec-market-otc">
+        <h3>上市 vs 上櫃（同期快篩）</h3>
+        <div class="mkotcline">加權 -5.31% vs 櫃買 -6.31%（同向）　→　同向
+          （兩個市場分開寫，不合併成一個數字；櫃買為 TPEX 公開資料）</div>
+        <div class="scroll"><table>
+          <tr><th>指標</th><th>加權（集中市場）</th><th>櫃買（上櫃）</th></tr>
+          <tr><th>收盤／漲跌</th><td data-label="加權">36,814.39（-5.31%）</td><td data-label="櫃買">290.70（-6.31%）</td></tr><tr><th>站上均線數</th><td data-label="加權">0／4</td><td data-label="櫃買">0／4</td></tr><tr><th>月線（MA20）</th><td data-label="加權">跌破（-6.62%）／下彎</td><td data-label="櫃買">跌破（-2.77%）／下彎</td></tr><tr><th>高點頸線</th><td data-label="加權">48,370.22｜未突破 -23.89%</td><td data-label="櫃買">418.23｜未突破 -30.49%</td></tr><tr><th>低點頸線</th><td data-label="加權">44,639.15｜已跌破</td><td data-label="櫃買">382.21｜已跌破</td></tr><tr><th>近 120 日區間百分位</th><td data-label="加權">9.4%</td><td data-label="櫃買">18.0%</td></tr><tr><th>主狀態</th><td data-label="加權">跌破頸線（M 頭成立）</td><td data-label="櫃買">跌破頸線（M 頭成立）</td></tr>
+        </table></div>
+        <div class="mknote">櫃買歷史：TPEX 逐日回補 130 根；來源：櫃買中心 www/zh-tw/indexInfo/sectinx（逐日，官方；OpenAPI tpex_index 只回當月）
+          （TPEX OpenAPI 只回當月，故逐日回補；歷史不足就不算該條均線並標「資料不足」，不用錯數字）</div>
+      </div>
+
+      <div class="mkhist" id="sec-market-hist">
+        <details class="mkfold">
+          <summary>近 20 個交易日大盤狀態回溯（最新在上）（點開看逐日主狀態／量比／量價象限）</summary>
+          <div class="scroll"><table>
+            <tr><th>日期</th><th>主狀態</th><th>量比 20</th><th>量價象限</th></tr>
+            <tr><td class="d">12/11</td><td>跌破頸線（M 頭成立）</td><td class="d">0.73</td><td class="d">量縮回檔（賣壓不重）</td></tr><tr><td class="d">12/10</td><td>跌破頸線（M 頭成立）</td><td class="d">0.70</td><td class="d">量縮上漲（追價意願有限）</td></tr><tr><td class="d">12/09</td><td>跌破頸線（M 頭成立）</td><td class="d">0.63</td><td class="d">量縮回檔（賣壓不重）</td></tr><tr><td class="d">12/08</td><td>跌破頸線（M 頭成立）</td><td class="d">0.69</td><td class="d">量縮上漲（追價意願有限）</td></tr><tr><td class="d">12/07</td><td>跌破頸線（M 頭成立）</td><td class="d">0.74</td><td class="d">量縮回檔（賣壓不重）</td></tr><tr><td class="d">12/04</td><td>跌破頸線（M 頭成立）</td><td class="d">0.94</td><td class="d">量縮回檔（賣壓不重）</td></tr><tr><td class="d">12/03</td><td>跌破頸線（M 頭成立）</td><td class="d">0.82</td><td class="d">量縮上漲（追價意願有限）</td></tr><tr><td class="d">12/02</td><td>跌破頸線（M 頭成立）</td><td class="d">1.05</td><td class="d">量增下跌（賣壓出籠）</td></tr><tr><td class="d">12/01</td><td>跌破頸線（M 頭成立）</td><td class="d">1.07</td><td class="d">量價配合（攻擊）</td></tr><tr><td class="d">11/30</td><td>跌破頸線（M 頭成立）</td><td class="d">1.07</td><td class="d">量價配合（攻擊）</td></tr><tr><td class="d">11/27</td><td>跌破頸線（M 頭成立）</td><td class="d">0.72</td><td class="d">量縮上漲（追價意願有限）</td></tr><tr><td class="d">11/26</td><td>跌破頸線（M 頭成立）</td><td class="d">0.87</td><td class="d">量縮上漲（追價意願有限）</td></tr><tr><td class="d">11/25</td><td>跌破頸線（M 頭成立）</td><td class="d">1.26</td><td class="d">量增下跌（賣壓出籠）</td></tr><tr><td class="d">11/24</td><td>跌破頸線（M 頭成立）</td><td class="d">0.46</td><td class="d">量縮上漲（追價意願有限）</td></tr><tr><td class="d">11/23</td><td>跌破頸線（M 頭成立）</td><td class="d">1.14</td><td class="d">量價配合（攻擊）</td></tr><tr><td class="d">11/20</td><td>跌破頸線（M 頭成立）</td><td class="d">0.96</td><td class="d">量縮回檔（賣壓不重）</td></tr><tr><td class="d">11/19</td><td>跌破頸線（M 頭成立）</td><td class="d">0.97</td><td class="d">量縮回檔（賣壓不重）</td></tr><tr><td class="d">11/18</td><td>跌破頸線（M 頭成立）</td><td class="d">1.12</td><td class="d">量價配合（攻擊）</td></tr><tr><td class="d">11/17</td><td>跌破頸線（M 頭成立）</td><td class="d">1.06</td><td class="d">量增下跌（賣壓出籠）</td></tr><tr><td class="d">11/16</td><td>跌破頸線（M 頭成立）</td><td class="d">0.95</td><td class="d">量縮回檔（賣壓不重）</td></tr>
+          </table></div>
+          <div class="mknote">用同一支程式回算最近 20 個交易日（主狀態 S1~S8 與量比 20 皆為當日收盤當時的判定，
+            不是事後調整）；量比 20 未公布的日子寫「—」。</div>
+        </details>
+      </div>
+    <script>
+    /* 標籤連結（#sec-market-…）若指向折疊區塊內的列，先自動展開再跳過去，否則點了看不到東西 */
+    (function () {
+      function openHash() {
+        var id = (location.hash || '').slice(1);
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (!el) return;
+        var d = el.closest ? el.closest('details') : null;
+        if (!d && el.querySelector) d = el.querySelector('details');   // 目標是折疊區塊的外層 div 時
+        if (d && !d.open) { d.open = true; setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 30); }
+      }
+      window.addEventListener('hashchange', openHash);
+      if (document.readyState !== 'loading') setTimeout(openHash, 80);
+      else document.addEventListener('DOMContentLoaded', openHash);
+    })();
+    </script>
+  </section>
+  <section id="sec-rank">
+    <h2>好條件最多的（前 10）</h2>
+    <div class="scroll"><table>
+      <tr><th>#</th><th>股票</th><th>好／不好</th><th>收盤漲跌</th><th>相對大盤</th><th>符合的好條件</th></tr>
+      <tr><td class="d">1</td><td><a href="#2618">長榮航</a> <small>2618</small> <span class="mk mk-l">上市</span></td><td class="d">4／0</td><td class="d dn">42.7（-2.84%）</td><td class="d">+2.47</td><td>跌破前低、在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">2</td><td><a href="#2301">光寶科</a> <small>2301</small> <span class="mk mk-l">上市</span></td><td class="d">4／0</td><td class="d dn">196.5（-6.87%）</td><td class="d">-1.56</td><td>跌破前低、在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">3</td><td><a href="#2344">華邦電</a> <small>2344</small> <span class="mk mk-l">上市</span></td><td class="d">4／0</td><td class="d dn">101（-7.34%）</td><td class="d">-2.03</td><td>跌破前低、在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">4</td><td><a href="#2379">瑞昱</a> <small>2379</small> <span class="mk mk-l">上市</span></td><td class="d">4／0</td><td class="d dn">643（-7.35%）</td><td class="d">-2.04</td><td>跌破前低、在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">5</td><td><a href="#8299">群聯</a> <small>8299</small> <span class="mk mk-o">上櫃</span></td><td class="d">4／0</td><td class="d dn">1540（-7.51%）</td><td class="d">-2.20</td><td>跌破前低、在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">6</td><td><a href="#2368">金像電</a> <small>2368</small> <span class="mk mk-l">上市</span></td><td class="d">4／0</td><td class="d dn">648（-9.87%）</td><td class="d">-4.56</td><td>跌破前低、在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">7</td><td><a href="#8046">南電</a> <small>8046</small> <span class="mk mk-l">上市</span></td><td class="d">4／0</td><td class="d dn">553（-9.93%）</td><td class="d">-4.62</td><td>跌破前低、在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">8</td><td><a href="#3443">創意</a> <small>3443</small> <span class="mk mk-l">上市</span></td><td class="d">4／0</td><td class="d dn">5915（-9.97%）</td><td class="d">-4.66</td><td>跌破前低、在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">9</td><td><a href="#2382">廣達</a> <small>2382</small> <span class="mk mk-l">上市</span></td><td class="d">3／0</td><td class="d dn">261.5（-2.43%）</td><td class="d">+2.88</td><td>在月線之下、月線下彎、外資買超</td></tr>
+      <tr><td class="d">10</td><td><a href="#2317">鴻海</a> <small>2317</small> <span class="mk mk-l">上市</span></td><td class="d">3／0</td><td class="d dn">206（-3.29%）</td><td class="d">+2.02</td><td>在月線之下、月線下彎、外資買超</td></tr>
+    </table></div>
+    <h2>不好條件最多的（前 10）</h2>
+    <div class="scroll"><table>
+      <tr><th>#</th><th>股票</th><th>好／不好</th><th>收盤漲跌</th><th>相對大盤</th><th>符合的不好條件</th></tr>
+      <tr><td class="d">1</td><td><a href="#6140">訊達</a> <small>6140</small> <span class="mk mk-o">上櫃</span></td><td class="d">0／4</td><td class="d dn">38.35（-4.01%）</td><td class="d">+1.30</td><td>站上月線、月線向上、突破頸線、外資賣超</td></tr>
+      <tr><td class="d">2</td><td><a href="#6150">撼訊</a> <small>6150</small> <span class="mk mk-o">上櫃</span></td><td class="d">0／4</td><td class="d up">88（+3.29%）</td><td class="d">+8.60</td><td>站上月線、月線向上、量價攻擊（收紅＋大量）、外資賣超</td></tr>
+      <tr><td class="d">3</td><td><a href="#2313">華通</a> <small>2313</small> <span class="mk mk-l">上市</span></td><td class="d">0／3</td><td class="d dn">203.5（-9.96%）</td><td class="d">-4.65</td><td>站上月線、月線向上、外資賣超</td></tr>
+      <tr><td class="d">4</td><td><a href="#4576">大銀微系統</a> <small>4576</small> <span class="mk mk-l">上市</span></td><td class="d">0／3</td><td class="d dn">230.5（-9.96%）</td><td class="d">-4.65</td><td>站上月線、月線向上、外資賣超</td></tr>
+      <tr><td class="d">5</td><td><a href="#3105">穩懋</a> <small>3105</small> <span class="mk mk-o">上櫃</span></td><td class="d">1／3</td><td class="d dn">509（-9.91%）</td><td class="d">-4.60</td><td>站上月線、月線向上、外資賣超</td></tr>
+      <tr><td class="d">6</td><td><a href="#2464">盟立</a> <small>2464</small> <span class="mk mk-l">上市</span></td><td class="d">0／3</td><td class="d dn">166.5（-9.76%）</td><td class="d">-4.45</td><td>站上月線、月線向上、外資賣超</td></tr>
+      <tr><td class="d">7</td><td><a href="#6285">啟碁</a> <small>6285</small> <span class="mk mk-l">上市</span></td><td class="d">0／3</td><td class="d dn">198（-6.16%）</td><td class="d">-0.85</td><td>站上月線、月線向上、外資賣超</td></tr>
+      <tr><td class="d">8</td><td><a href="#2471">資通</a> <small>2471</small> <span class="mk mk-l">上市</span></td><td class="d">0／3</td><td class="d dn">76（-5.00%）</td><td class="d">+0.31</td><td>站上月線、月線向上、外資賣超</td></tr>
+      <tr><td class="d">9</td><td><a href="#2359">所羅門</a> <small>2359</small> <span class="mk mk-l">上市</span></td><td class="d">1／3</td><td class="d up">102（+2.00%）</td><td class="d">+7.31</td><td>站上月線、量價攻擊（收紅＋大量）、外資賣超</td></tr>
+      <tr><td class="d">10</td><td><a href="#4916">事欣科</a> <small>4916</small> <span class="mk mk-l">上市</span></td><td class="d">1／2</td><td class="d dn">105（-9.48%）</td><td class="d">-4.17</td><td>站上月線、月線向上</td></tr>
+    </table></div>
+    <div class="note" style="margin-top:14px">
+      <strong>本期市場狀態：空頭（等權指數在 60 日均線之下）</strong>（空頭期間：趨勢類條件反向（回測後 20 日差距 −0.9% ~ −2.1%），本排行改用超跌反轉類（跌破前低／在月線之下／月線下彎））<br>
+      <strong>好條件（4 項）</strong>：跌破前低、在月線之下、月線下彎、外資買超。<br>
+      <strong>不好條件（5 項）</strong>：站上月線、月線向上、突破頸線、量價攻擊（收紅＋大量）、外資賣超。<br>
+      兩邊都是同一組資料（日線結構＋當日收盤量價籌碼）算出來的「符合項目數」，只是方向相反；
+      條件數<strong>不是評分、也不是推薦</strong>，不構成投資建議。
+    </div>
+  </section>
+  <a id="lists"></a><section id="sec-up"><h2>上升趨勢：底底高 ＋ 頭頭高（6　上市 3／上櫃 3）</h2><div class="nl"><a href="#7765">中華資安<i class="mk-l">上市</i></a><a href="#3715">定穎投控<i class="mk-l">上市</i></a><a href="#4916">事欣科<i class="mk-l">上市</i></a><a href="#3293">鈊象<i class="mk-o">上櫃</i></a><a href="#7717">萊德光電-KY<i class="mk-o">上櫃</i></a><a href="#6140">訊達<i class="mk-o">上櫃</i></a></div></section><section id="sec-neck"><h2>突破頸線（1　上市 0／上櫃 1）</h2><div class="nl"><a href="#6140">訊達<i class="mk-o">上櫃</i></a></div></section><section id="sec-hl"><h2>底底高（9　上市 6／上櫃 3）</h2><div class="nl"><a href="#3661">世芯-KY<i class="mk-l">上市</i></a><a href="#7765">中華資安<i class="mk-l">上市</i></a><a href="#3715">定穎投控<i class="mk-l">上市</i></a><a href="#4916">事欣科<i class="mk-l">上市</i></a><a href="#3044">健鼎<i class="mk-l">上市</i></a><a href="#2618">長榮航<i class="mk-l">上市</i></a><a href="#3293">鈊象<i class="mk-o">上櫃</i></a><a href="#7717">萊德光電-KY<i class="mk-o">上櫃</i></a><a href="#6140">訊達<i class="mk-o">上櫃</i></a></div></section><section id="sec-hh"><h2>頭頭高（15　上市 8／上櫃 7）</h2><div class="nl"><a href="#7765">中華資安<i class="mk-l">上市</i></a><a href="#2359">所羅門<i class="mk-l">上市</i></a><a href="#2471">資通<i class="mk-l">上市</i></a><a href="#3715">定穎投控<i class="mk-l">上市</i></a><a href="#4916">事欣科<i class="mk-l">上市</i></a><a href="#2468">華經<i class="mk-l">上市</i></a><a href="#2355">敬鵬<i class="mk-l">上市</i></a><a href="#4576">大銀微系統<i class="mk-l">上市</i></a><a href="#3529">力旺<i class="mk-o">上櫃</i></a><a href="#3293">鈊象<i class="mk-o">上櫃</i></a><a href="#3491">昇達科<i class="mk-o">上櫃</i></a><a href="#8069">元太<i class="mk-o">上櫃</i></a><a href="#6150">撼訊<i class="mk-o">上櫃</i></a><a href="#7717">萊德光電-KY<i class="mk-o">上櫃</i></a><a href="#6140">訊達<i class="mk-o">上櫃</i></a></div></section><section id="sec-ma"><h2>站上月線（23　上市 13／上櫃 10）</h2><div class="nl"><a href="#3653">健策<i class="mk-l">上市</i></a><a href="#7765">中華資安<i class="mk-l">上市</i></a><a href="#2345">智邦<i class="mk-l">上市</i></a><a href="#2359">所羅門<i class="mk-l">上市</i></a><a href="#2313">華通<i class="mk-l">上市</i></a><a href="#2471">資通<i class="mk-l">上市</i></a><a href="#3715">定穎投控<i class="mk-l">上市</i></a><a href="#4916">事欣科<i class="mk-l">上市</i></a><a href="#2468">華經<i class="mk-l">上市</i></a><a href="#6446">藥華藥<i class="mk-l">上市</i></a><a href="#6285">啟碁<i class="mk-l">上市</i></a><a href="#4576">大銀微系統<i class="mk-l">上市</i></a><a href="#2464">盟立<i class="mk-l">上市</i></a><a href="#3105">穩懋<i class="mk-o">上櫃</i></a><a href="#3529">力旺<i class="mk-o">上櫃</i></a><a href="#5274">信驊<i class="mk-o">上櫃</i></a><a href="#5475">德宏<i class="mk-o">上櫃</i></a><a href="#8069">元太<i class="mk-o">上櫃</i></a><a href="#2221">大甲<i class="mk-o">上櫃</i></a><a href="#6150">撼訊<i class="mk-o">上櫃</i></a><a href="#7717">萊德光電-KY<i class="mk-o">上櫃</i></a><a href="#5536">聖暉*<i class="mk-o">上櫃</i></a><a href="#6140">訊達<i class="mk-o">上櫃</i></a></div></section><section id="sec-maup"><h2>月線向上（19　上市 12／上櫃 7）</h2><div class="nl"><a href="#3661">世芯-KY<i class="mk-l">上市</i></a><a href="#7765">中華資安<i class="mk-l">上市</i></a><a href="#2345">智邦<i class="mk-l">上市</i></a><a href="#2313">華通<i class="mk-l">上市</i></a><a href="#2471">資通<i class="mk-l">上市</i></a><a href="#3715">定穎投控<i class="mk-l">上市</i></a><a href="#4916">事欣科<i class="mk-l">上市</i></a><a href="#2468">華經<i class="mk-l">上市</i></a><a href="#2355">敬鵬<i class="mk-l">上市</i></a><a href="#6285">啟碁<i class="mk-l">上市</i></a><a href="#4576">大銀微系統<i class="mk-l">上市</i></a><a href="#2464">盟立<i class="mk-l">上市</i></a><a href="#3105">穩懋<i class="mk-o">上櫃</i></a><a href="#3529">力旺<i class="mk-o">上櫃</i></a><a href="#3293">鈊象<i class="mk-o">上櫃</i></a><a href="#3491">昇達科<i class="mk-o">上櫃</i></a><a href="#6150">撼訊<i class="mk-o">上櫃</i></a><a href="#7717">萊德光電-KY<i class="mk-o">上櫃</i></a><a href="#6140">訊達<i class="mk-o">上櫃</i></a></div></section><section id="sec-flow"><h2>外資買超（37　上市 25／上櫃 12）</h2><div class="nl"><a href="#3661">世芯-KY<i class="mk-l">上市</i></a><a href="#3653">健策<i class="mk-l">上市</i></a><a href="#7765">中華資安<i class="mk-l">上市</i></a><a href="#2383">台光電<i class="mk-l">上市</i></a><a href="#2408">南亞科<i class="mk-l">上市</i></a><a href="#3711">日月光投控<i class="mk-l">上市</i></a><a href="#2345">智邦<i class="mk-l">上市</i></a><a href="#2317">鴻海<i class="mk-l">上市</i></a><a href="#2344">華邦電<i class="mk-l">上市</i></a><a href="#3017">奇鋐<i class="mk-l">上市</i></a><a href="#6669">緯穎<i class="mk-l">上市</i></a><a href="#3008">大立光<i class="mk-l">上市</i></a><a href="#2368">金像電<i class="mk-l">上市</i></a><a href="#3715">定穎投控<i class="mk-l">上市</i></a><a href="#4916">事欣科<i class="mk-l">上市</i></a><a href="#2468">華經<i class="mk-l">上市</i></a><a href="#2379">瑞昱<i class="mk-l">上市</i></a><a href="#4958">臻鼎-KY<i class="mk-l">上市</i></a><a href="#8046">南電<i class="mk-l">上市</i></a><a href="#3044">健鼎<i class="mk-l">上市</i></a><a href="#2355">敬鵬<i class="mk-l">上市</i></a><a href="#3443">創意<i class="mk-l">上市</i></a><a href="#2382">廣達<i class="mk-l">上市</i></a><a href="#2618">長榮航<i class="mk-l">上市</i></a><a href="#2301">光寶科<i class="mk-l">上市</i></a><a href="#3529">力旺<i class="mk-o">上櫃</i></a><a href="#5274">信驊<i class="mk-o">上櫃</i></a><a href="#1815">富喬<i class="mk-o">上櫃</i></a><a href="#8299">群聯<i class="mk-o">上櫃</i></a><a href="#5475">德宏<i class="mk-o">上櫃</i></a><a href="#6488">環球晶<i class="mk-o">上櫃</i></a><a href="#3293">鈊象<i class="mk-o">上櫃</i></a><a href="#3491">昇達科<i class="mk-o">上櫃</i></a><a href="#8069">元太<i class="mk-o">上櫃</i></a><a href="#2221">大甲<i class="mk-o">上櫃</i></a><a href="#7717">萊德光電-KY<i class="mk-o">上櫃</i></a><a href="#3264">欣銓<i class="mk-o">上櫃</i></a></div></section><section id="sec-vol"><h2>量價攻擊（收紅＋大量）（4　上市 1／上櫃 3）</h2><div class="nl"><a href="#2359">所羅門<i class="mk-l">上市</i></a><a href="#5475">德宏<i class="mk-o">上櫃</i></a><a href="#2221">大甲<i class="mk-o">上櫃</i></a><a href="#6150">撼訊<i class="mk-o">上櫃</i></a></div></section><section id="sec-weak"><h2>跌破前低（線型轉弱）（18　上市 15／上櫃 3）</h2><div class="nl"><a href="#2454">聯發科<i class="mk-l">上市</i></a><a href="#3661">世芯-KY<i class="mk-l">上市</i></a><a href="#2327">國巨*<i class="mk-l">上市</i></a><a href="#2303">聯電<i class="mk-l">上市</i></a><a href="#2891">中信金<i class="mk-l">上市</i></a><a href="#2344">華邦電<i class="mk-l">上市</i></a><a href="#2368">金像電<i class="mk-l">上市</i></a><a href="#2379">瑞昱<i class="mk-l">上市</i></a><a href="#2881">富邦金<i class="mk-l">上市</i></a><a href="#8046">南電<i class="mk-l">上市</i></a><a href="#2887">台新新光金<i class="mk-l">上市</i></a><a href="#3443">創意<i class="mk-l">上市</i></a><a href="#3481">群創<i class="mk-l">上市</i></a><a href="#2618">長榮航<i class="mk-l">上市</i></a><a href="#2301">光寶科<i class="mk-l">上市</i></a><a href="#3105">穩懋<i class="mk-o">上櫃</i></a><a href="#8299">群聯<i class="mk-o">上櫃</i></a><a href="#3293">鈊象<i class="mk-o">上櫃</i></a></div></section>
+  <h2 style="margin-top:40px">逐檔分析（70 檔）</h2>
+  
+  <article class="card" id="2330">
+    <div class="hd">
+      <h3>台積電 <small>2330</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">2010　-100.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 802.31 億・全榜第 1 名（上市第 1 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2330.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 台積電 的技術線">
+      <img src="charts/2330.jpg" alt="台積電 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2330.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2330.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 2167.5，離高點頸線 2395 還差 16.1%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 2010 在月線 2167.5 之下；5 日線 2102 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.91 倍，比 20 日均量少一些</li><li><b>關鍵價位</b>：高點頸線 2395 還沒突破，差 16.1%；最近轉折高點 2350（低於 14.5%）；最近轉折低點 1970（高於 2.0%）</li><li><b>轉折結構</b>：低點 2020、1970、1970 與高點 2395、2230、2350 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 2100、12-11 2000；還沒確認的轉折高點 12-04 2335、12-10 2160（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2454">
+    <div class="hd">
+      <h3>聯發科 <small>2454</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">3485　-310.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 362.64 億・全榜第 2 名（上市第 2 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2454.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 聯發科 的技術線">
+      <img src="charts/2454.jpg" alt="聯發科 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2454.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2454.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 3786，跌破前一個轉折低點（高點頸線 4300 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 3485 在月線 3786 之下；5 日線 3677 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.85 倍，比 20 日均量少一些</li><li><b>關鍵價位</b>：高點頸線 4300 還沒突破、還在收盤上方 19.0%；最近轉折高點 4300（低於 19.0%）；最近轉折低點 3580（低於 2.7%）</li><li><b>轉折結構</b>：低點 3350、3595、3580 與高點 4235、4050、4300 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 3605、12-11 3485；還沒確認的轉折高點 12-08 3865、12-10 3830（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2308">
+    <div class="hd">
+      <h3>台達電 <small>2308</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">955　-90.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 168.53 億・全榜第 3 名（上市第 3 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2308.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 台達電 的技術線">
+      <img src="charts/2308.jpg" alt="台達電 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2308.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2308.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 1079.75，離高點頸線 2115 還差 54.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 955 在月線 1079.75 之下；5 日線 1039 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.92 倍，比 20 日均量少一些</li><li><b>關鍵價位</b>：高點頸線 2115 還沒突破，差 54.8%；最近轉折高點 1305（低於 26.8%）；最近轉折低點 864（高於 10.5%）</li><li><b>轉折結構</b>：低點 1810、1020、864 與高點 2115、1335、1305 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 1025、12-11 941；還沒確認的轉折高點 11-26 1140、12-10 1090（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3661">
+    <div class="hd">
+      <h3>世芯-KY <small>3661</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">3765　-395.0</div>
+    </div>
+    <div class="pat">底部墊高、未過前高　<span class="dim">成交金額 128.59 億・全榜第 4 名（上市第 4 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、外資買超<br>
+      不好條件 <b>1/5</b>：月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3661.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 世芯-KY 的技術線">
+      <img src="charts/3661.jpg" alt="世芯-KY K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3661.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3661.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 3859.75，跌破前一個轉折低點（高點頸線 4570 還在收盤上方），底部還在墊高（但高點沒同步創高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 3765 在月線 3859.75 之下；5 日線 4042 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.89 倍，比 20 日均量少一些</li><li><b>關鍵價位</b>：高點頸線 4570 還沒突破、還在收盤上方 17.6%；最近轉折高點 4570（低於 17.6%）；最近轉折低點 3885（低於 3.1%）</li><li><b>轉折結構</b>：低點 2665、3210、3885 墊高 45.8%（底底高），但高點 4085、3970、4570 沒有同步創高；還沒確認的轉折低點 12-02 3890、12-11 3745；還沒確認的轉折高點 12-02 4425、12-10 4305（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3653">
+    <div class="hd">
+      <h3>健策 <small>3653</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">4720　-380.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 114.68 億・全榜第 5 名（上市第 5 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：月線下彎、外資買超<br>
+      不好條件 <b>1/5</b>：站上月線</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3653.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 健策 的技術線">
+      <img src="charts/3653.jpg" alt="健策 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3653.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3653.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 4651.5，離高點頸線 6595 還差 28.4%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 4720 在月線 4651.5 之上；5 日線 4786 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.52 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 6595 還沒突破，差 28.4%；最近轉折高點 5660（低於 16.6%）；最近轉折低點 4250（高於 11.1%）</li><li><b>轉折結構</b>：低點 4970、3335、4250 與高點 6595、6360、5660 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 4990、12-11 4590；還沒確認的轉折高點 12-08 4900、12-10 5100（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="1802">
+    <div class="hd">
+      <h3>台玻 <small>1802</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">59.9　-4.7</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 111.63 億・全榜第 6 名（上市第 6 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/1802.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 台玻 的技術線">
+      <img src="charts/1802.jpg" alt="台玻 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/1802.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（1802.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 62.645，離高點頸線 89.5 還差 33.1%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 59.9 在月線 62.645 之下；5 日線 60.26 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.92 倍，比 20 日均量少一些</li><li><b>關鍵價位</b>：高點頸線 89.5 還沒突破，差 33.1%；最近轉折高點 71.7（低於 16.5%）；最近轉折低點 55.7（高於 7.5%）</li><li><b>轉折結構</b>：低點 49.5、56.4、55.7 與高點 89.5、69.6、71.7 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-11 58.2；還沒確認的轉折高點 12-10 64.6（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="7765">
+    <div class="hd">
+      <h3>中華資安 <small>7765</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">416　-15.5</div>
+    </div>
+    <div class="pat">上升趨勢（底底高＋頭頭高）　<span class="dim">成交金額 109.87 億・全榜第 7 名（上市第 7 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/7765.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 中華資安 的技術線">
+      <img src="charts/7765.jpg" alt="中華資安 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/7765.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（7765.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 330.375，離高點頸線 442.5 還差 6.0%，轉折結構仍是底底高＋頭頭高。</p><ul class="anpts"><li><b>月線位置</b>：收盤 416 在月線 330.375 之上；5 日線 398.1 也在月線之上（短均在上）；月線向上、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 4.36 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 442.5 還沒突破，差 6.0%；最近轉折高點 442.5（低於 6.0%）；最近轉折低點 277（高於 50.2%）</li><li><b>轉折結構</b>：低點 220.5、249、277 一路墊高 25.6%、高點 252、296、442.5 也一路墊高 75.6%，是底底高＋頭頭高；還沒確認的轉折低點 12-08 346.5；還沒確認的轉折高點 12-11 460（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2383">
+    <div class="hd">
+      <h3>台光電 <small>2383</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">3590　-380.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 103.11 億・全榜第 8 名（上市第 8 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2383.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 台光電 的技術線">
+      <img src="charts/2383.jpg" alt="台光電 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2383.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2383.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 3733.75，離高點頸線 5295 還差 32.2%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 3590 在月線 3733.75 之下；5 日線 3896 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.55 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 5295 還沒突破，差 32.2%；最近轉折高點 4815（低於 25.4%）；最近轉折低點 2560（高於 40.2%）</li><li><b>轉折結構</b>：低點 4930、3690、2560 與高點 5295、4565、4815 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 3825、12-11 3575；還沒確認的轉折高點 12-10 4215（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2408">
+    <div class="hd">
+      <h3>南亞科 <small>2408</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">303　-22.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 97.51 億・全榜第 9 名（上市第 9 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2408.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 南亞科 的技術線">
+      <img src="charts/2408.jpg" alt="南亞科 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2408.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2408.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 321.6，離高點頸線 497.5 還差 39.1%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 303 在月線 321.6 之下；5 日線 321 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.74 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 497.5 還沒突破，差 39.1%；最近轉折高點 391（低於 22.5%）；最近轉折低點 255.5（高於 18.6%）</li><li><b>轉折結構</b>：低點 412、324、255.5 與高點 497.5、417、391 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 308、12-11 298.5；還沒確認的轉折高點 12-04 390、12-10 339（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3711">
+    <div class="hd">
+      <h3>日月光投控 <small>3711</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">490　-46.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 97.49 億・全榜第 10 名（上市第 10 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3711.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 日月光投控 的技術線">
+      <img src="charts/3711.jpg" alt="日月光投控 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3711.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3711.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 530.1，離高點頸線 709 還差 30.9%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 490 在月線 530.1 之下；5 日線 526.6 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.83 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 709 還沒突破，差 30.9%；最近轉折高點 619（低於 20.8%）；最近轉折低點 451（高於 8.6%）</li><li><b>轉折結構</b>：低點 639、515、451 與高點 709、630、619 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 520、12-11 487；還沒確認的轉折高點 12-01 595、12-10 555（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="1303">
+    <div class="hd">
+      <h3>南亞 <small>1303</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">222.5　-24.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 92.03 億・全榜第 11 名（上市第 11 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/1303.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 南亞 的技術線">
+      <img src="charts/1303.jpg" alt="南亞 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/1303.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（1303.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 245.35，離高點頸線 325.5 還差 31.6%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 222.5 在月線 245.35 之下；5 日線 235.8 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.48 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 325.5 還沒突破，差 31.6%；最近轉折高點 283（低於 21.4%）；最近轉折低點 196（高於 13.5%）</li><li><b>轉折結構</b>：低點 295、224.5、196 與高點 325、325.5、283 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 228、12-11 222.5；還沒確認的轉折高點 12-04 279.5、12-10 253.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2345">
+    <div class="hd">
+      <h3>智邦 <small>2345</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">1535　-150.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 82.67 億・全榜第 12 名（上市第 12 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2345.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 智邦 的技術線">
+      <img src="charts/2345.jpg" alt="智邦 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2345.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2345.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、站上月線 1507.33，離高點頸線 1770 還差 13.3%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 1535 在月線 1507.33 之上；5 日線 1569 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.85 倍，比 20 日均量少一些</li><li><b>關鍵價位</b>：高點頸線 1770 還沒突破，差 13.3%；最近轉折高點 1770（低於 13.3%）；最近轉折低點 1410（高於 8.9%）</li><li><b>轉折結構</b>：低點 1245、1200、1410 與高點 1665、1535、1770 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 1563.94、12-11 1530；還沒確認的轉折高點 12-02 1723.33、12-10 1770（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2327">
+    <div class="hd">
+      <h3>國巨* <small>2327</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">331　-36.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 74.54 億・全榜第 13 名（上市第 13 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2327.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 國巨* 的技術線">
+      <img src="charts/2327.jpg" alt="國巨* K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2327.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2327.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 351.975，跌破前一個轉折低點（高點頸線 686 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 331 在月線 351.975 之下；5 日線 354.6 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.51 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 686 還沒突破、還在收盤上方 51.7%；最近轉折高點 416（低於 20.4%）；最近轉折低點 350（低於 5.4%）</li><li><b>轉折結構</b>：低點 364.5、288.5、350 與高點 686、442、416 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 369.5、12-11 331；還沒確認的轉折高點 12-08 373、12-10 375（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3037">
+    <div class="hd">
+      <h3>欣興 <small>3037</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">604　-67.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 71.38 億・全榜第 14 名（上市第 14 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3037.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 欣興 的技術線">
+      <img src="charts/3037.jpg" alt="欣興 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3037.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3037.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 669，離高點頸線 1180 還差 48.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 604 在月線 669 之下；5 日線 666.4 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.39 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 1180 還沒突破，差 48.8%；最近轉折高點 858（低於 29.6%）；最近轉折低點 484.5（高於 24.7%）</li><li><b>轉折結構</b>：低點 1040、720、484.5 與高點 1180、894、858 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 648、12-11 604；還沒確認的轉折高點 12-10 712（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2317">
+    <div class="hd">
+      <h3>鴻海 <small>2317</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">206　-7.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 71.12 億・全榜第 15 名（上市第 15 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2317.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 鴻海 的技術線">
+      <img src="charts/2317.jpg" alt="鴻海 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2317.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2317.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 217.9，離高點頸線 247.5 還差 16.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 206 在月線 217.9 之下；5 日線 213.1 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.76 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 247.5 還沒突破，差 16.8%；最近轉折高點 235（低於 12.3%）；最近轉折低點 204（高於 1.0%）</li><li><b>轉折結構</b>：低點 237、212.5、204 與高點 247.5、226.5、235 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 211、12-11 206；還沒確認的轉折高點 12-04 229.5、12-10 219.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2303">
+    <div class="hd">
+      <h3>聯電 <small>2303</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">83.4　-4.7</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 57.2 億・全榜第 17 名（上市第 16 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2303.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 聯電 的技術線">
+      <img src="charts/2303.jpg" alt="聯電 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2303.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2303.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 89.885，跌破前一個轉折低點（高點頸線 107.5 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 83.4 在月線 89.885 之下；5 日線 86.8 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.53 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 107.5 還沒突破、還在收盤上方 22.4%；最近轉折高點 99.2（低於 15.9%）；最近轉折低點 84（低於 0.7%）</li><li><b>轉折結構</b>：低點 88.6、79.4、84 與高點 107.5、97.1、99.2 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 11-26 86.6、12-11 82.7；還沒確認的轉折高點 12-04 96.4、12-10 90.2（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2891">
+    <div class="hd">
+      <h3>中信金 <small>2891</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">57　-3.3</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 55.63 億・全榜第 18 名（上市第 17 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2891.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 中信金 的技術線">
+      <img src="charts/2891.jpg" alt="中信金 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2891.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2891.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、跌破月線 66.945，跌破前一個轉折低點（高點頸線 80.6 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 57 在月線 66.945 之下；5 日線 60.18 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.50 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 80.6 還沒突破、還在收盤上方 29.3%；最近轉折高點 70.5（低於 19.1%）；最近轉折低點 61.5（低於 7.3%）</li><li><b>轉折結構</b>：低點 73.8、67.5、61.5 與高點 76.2、80.6、70.5 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 11-30 67.3、12-11 57；還沒確認的轉折高點 12-02 69.1（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2344">
+    <div class="hd">
+      <h3>華邦電 <small>2344</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">101　-8.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 55.56 億・全榜第 19 名（上市第 18 名）</span></div>
+    <div class="score">好條件 <b>4/4</b>：跌破前低、在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2344.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 華邦電 的技術線">
+      <img src="charts/2344.jpg" alt="華邦電 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2344.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2344.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 107.76，跌破前一個轉折低點（高點頸線 178.5 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 101 在月線 107.76 之下；5 日線 109.2 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.78 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 178.5 還沒突破、還在收盤上方 43.4%；最近轉折高點 128（低於 21.1%）；最近轉折低點 106.5（低於 5.2%）</li><li><b>轉折結構</b>：低點 115、88.2、106.5 與高點 178.5、142、128 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 106.5、12-11 99.9；還沒確認的轉折高點 12-04 125、12-10 116（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3017">
+    <div class="hd">
+      <h3>奇鋐 <small>3017</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">2285　-250.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 51.37 億・全榜第 20 名（上市第 19 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3017.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 奇鋐 的技術線">
+      <img src="charts/3017.jpg" alt="奇鋐 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3017.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3017.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 2644.25，離高點頸線 3450 還差 33.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 2285 在月線 2644.25 之下；5 日線 2510 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.58 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 3450 還沒突破，差 33.8%；最近轉折高點 3080（低於 25.8%）；最近轉折低點 2005（高於 14.0%）</li><li><b>轉折結構</b>：低點 2310、2310、2005 與高點 3450、3060、3080 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 2440、12-11 2285；還沒確認的轉折高點 12-01 3060、12-10 2705（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6669">
+    <div class="hd">
+      <h3>緯穎 <small>6669</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">1400　-80.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 48.6 億・全榜第 21 名（上市第 20 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6669.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 緯穎 的技術線">
+      <img src="charts/6669.jpg" alt="緯穎 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6669.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6669.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 1509，離高點頸線 2020 還差 30.7%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 1400 在月線 1509 之下；5 日線 1462 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.79 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 2020 還沒突破，差 30.7%；最近轉折高點 1785（低於 21.6%）；最近轉折低點 1275（高於 9.8%）</li><li><b>轉折結構</b>：低點 1795、1485、1275 與高點 2020、1990、1785 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 1405、12-11 1385；還沒確認的轉折高點 12-04 1690、12-10 1540（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2359">
+    <div class="hd">
+      <h3>所羅門 <small>2359</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px up">102　+2.0</div>
+    </div>
+    <div class="pat">剛突破前高　<span class="dim">成交金額 45.88 億・全榜第 22 名（上市第 21 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：月線下彎<br>
+      不好條件 <b>3/5</b>：站上月線、量價攻擊（收紅＋大量）、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2359.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 所羅門 的技術線">
+      <img src="charts/2359.jpg" alt="所羅門 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2359.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2359.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收紅、站上月線 85.34，離高點頸線 131 還差 22.1%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 102 在月線 85.34 之上；5 日線 95.38 也在月線之上（短均在上）；月線走平或向下、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 15.05 倍，比 20 日均量大不少；收紅又量增，量價配合</li><li><b>關鍵價位</b>：高點頸線 131 還沒突破，差 22.1%；最近轉折高點 102.5（低於 0.5%）；最近轉折低點 85（高於 20.0%）</li><li><b>轉折結構</b>：高點 131、123、102.5 墊高 5.4%（頭頭高），但低點 89.5、66.8、85 沒有同步墊高；還沒確認的轉折高點 12-08 97.2、12-11 108（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-vol">量價攻擊</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3008">
+    <div class="hd">
+      <h3>大立光 <small>3008</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">3895　-380.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 43.81 億・全榜第 23 名（上市第 22 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3008.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 大立光 的技術線">
+      <img src="charts/3008.jpg" alt="大立光 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3008.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3008.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 4263，離高點頸線 6370 還差 38.9%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 3895 在月線 4263 之下；5 日線 4159 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.54 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 6370 還沒突破，差 38.9%；最近轉折高點 4930（低於 21.0%）；最近轉折低點 3400（高於 14.6%）</li><li><b>轉折結構</b>：低點 5970、4075、3400 與高點 6370、5560、4930 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 3990、12-11 3890；還沒確認的轉折高點 12-04 4740、12-10 4495（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2313">
+    <div class="hd">
+      <h3>華通 <small>2313</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">203.5　-22.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 42.82 億・全榜第 24 名（上市第 23 名）</span></div>
+    <div class="score">好條件 <b>0/4</b>：無<br>
+      不好條件 <b>3/5</b>：站上月線、月線向上、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2313.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 華通 的技術線">
+      <img src="charts/2313.jpg" alt="華通 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2313.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2313.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、站上月線 195.225，離高點頸線 266 還差 23.5%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 203.5 在月線 195.225 之上；5 日線 217 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.59 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 266 還沒突破，差 23.5%；最近轉折高點 240.5（低於 15.4%）；最近轉折低點 200.5（高於 1.5%）</li><li><b>轉折結構</b>：低點 149、139.5、200.5 與高點 266、215.5、240.5 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-11 203.5；還沒確認的轉折高點 12-08 225、12-10 228（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2368">
+    <div class="hd">
+      <h3>金像電 <small>2368</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">648　-71.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 41.17 億・全榜第 25 名（上市第 24 名）</span></div>
+    <div class="score">好條件 <b>4/4</b>：跌破前低、在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2368.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 金像電 的技術線">
+      <img src="charts/2368.jpg" alt="金像電 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2368.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2368.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 852.35，跌破前一個轉折低點（高點頸線 1190 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 648 在月線 852.35 之下；5 日線 736 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.53 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 1190 還沒突破、還在收盤上方 45.5%；最近轉折高點 1050（低於 38.3%）；最近轉折低點 657（低於 1.4%）</li><li><b>轉折結構</b>：低點 1120、782、657 與高點 1190、1085、1050 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 910、12-11 648；還沒確認的轉折高點 12-04 963、12-10 780（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2471">
+    <div class="hd">
+      <h3>資通 <small>2471</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">76　-4.0</div>
+    </div>
+    <div class="pat">高點墊高、底部不穩　<span class="dim">成交金額 38.99 億・全榜第 26 名（上市第 25 名）</span></div>
+    <div class="score">好條件 <b>0/4</b>：無<br>
+      不好條件 <b>3/5</b>：站上月線、月線向上、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2471.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 資通 的技術線">
+      <img src="charts/2471.jpg" alt="資通 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2471.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2471.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 70.875，離高點頸線 94.3 還差 19.4%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 76 在月線 70.875 之上；5 日線 77.26 也在月線之上（短均在上）；月線向上、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 2.48 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 94.3 還沒突破，差 19.4%；最近轉折高點 94.3（低於 19.4%）；最近轉折低點 53.7（高於 41.5%）</li><li><b>轉折結構</b>：高點 57.7、78.2、94.3 墊高 63.4%（頭頭高），但低點 49.55、49.15、53.7 沒有同步墊高；還沒確認的轉折低點 11-27 61.6、12-09 72.3；還沒確認的轉折高點 11-27 68.4、12-10 82.2（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hh">頭頭高</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3715">
+    <div class="hd">
+      <h3>定穎投控 <small>3715</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">155.5　-7.0</div>
+    </div>
+    <div class="pat">上升趨勢（底底高＋頭頭高）　<span class="dim">成交金額 38.15 億・全榜第 27 名（上市第 26 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3715.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 定穎投控 的技術線">
+      <img src="charts/3715.jpg" alt="定穎投控 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3715.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3715.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、站上月線 144.4，離高點頸線 177 還差 12.1%，轉折結構仍是底底高＋頭頭高。</p><ul class="anpts"><li><b>月線位置</b>：收盤 155.5 在月線 144.4 之上；5 日線 151.2 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.98 倍，跟 20 日均量差不多</li><li><b>關鍵價位</b>：高點頸線 177 還沒突破，差 12.1%；最近轉折高點 177（低於 12.1%）；最近轉折低點 139.5（高於 11.5%）</li><li><b>轉折結構</b>：低點 93.2、105、139.5 一路墊高 49.7%、高點 145、150.5、177 也一路墊高 22.1%，是底底高＋頭頭高；還沒確認的轉折低點 12-11 146.5；還沒確認的轉折高點 12-04 176.5、12-10 162.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="4916">
+    <div class="hd">
+      <h3>事欣科 <small>4916</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">105　-11.0</div>
+    </div>
+    <div class="pat">上升趨勢（底底高＋頭頭高）　<span class="dim">成交金額 37.91 億・全榜第 28 名（上市第 27 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/4916.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 事欣科 的技術線">
+      <img src="charts/4916.jpg" alt="事欣科 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/4916.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（4916.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 102.38，離高點頸線 124 還差 15.3%，轉折結構仍是底底高＋頭頭高。</p><ul class="anpts"><li><b>月線位置</b>：收盤 105 在月線 102.38 之上；5 日線 107.4 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.65 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 124 還沒突破，差 15.3%；最近轉折高點 124（低於 15.3%）；最近轉折低點 99.6（高於 5.4%）</li><li><b>轉折結構</b>：低點 80.3、81、99.6 一路墊高 24.0%、高點 109.5、121、124 也一路墊高 13.2%，是底底高＋頭頭高；還沒確認的轉折低點 12-03 105.5、12-11 104.5；還沒確認的轉折高點 12-08 112、12-10 116（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2468">
+    <div class="hd">
+      <h3>華經 <small>2468</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">70.7　-2.8</div>
+    </div>
+    <div class="pat">高點墊高、底部不穩　<span class="dim">成交金額 36.69 億・全榜第 29 名（上市第 28 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2468.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 華經 的技術線">
+      <img src="charts/2468.jpg" alt="華經 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2468.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2468.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 69.215，離高點頸線 83.2 還差 15.0%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 70.7 在月線 69.215 之上；5 日線 71.02 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.17 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 83.2 還沒突破，差 15.0%；最近轉折高點 83.2（低於 15.0%）；最近轉折低點 67（高於 5.5%）</li><li><b>轉折結構</b>：高點 49.45、82.1、83.2 墊高 68.3%（頭頭高），但低點 59.5、58.2、67 沒有同步墊高；還沒確認的轉折低點 12-02 67、12-10 68.4；還沒確認的轉折高點 12-09 74.9、12-11 74.6（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6446">
+    <div class="hd">
+      <h3>藥華藥 <small>6446</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">1285　-40.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 32.63 億・全榜第 31 名（上市第 29 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：月線下彎<br>
+      不好條件 <b>2/5</b>：站上月線、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6446.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 藥華藥 的技術線">
+      <img src="charts/6446.jpg" alt="藥華藥 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6446.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6446.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、站上月線 1225.25，離高點頸線 1410 還差 8.9%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 1285 在月線 1225.25 之上；5 日線 1289 也在月線之上（短均在上）；月線走平或向下、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 0.89 倍，比 20 日均量少一些</li><li><b>關鍵價位</b>：高點頸線 1410 還沒突破，差 8.9%；最近轉折高點 1410（低於 8.9%）；最近轉折低點 1210（高於 6.2%）</li><li><b>轉折結構</b>：低點 1075、1045、1210 與高點 1300、1255、1410 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-11 1250；還沒確認的轉折高點 12-08 1330、12-10 1350（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2379">
+    <div class="hd">
+      <h3>瑞昱 <small>2379</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">643　-51.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 31.65 億・全榜第 32 名（上市第 30 名）</span></div>
+    <div class="score">好條件 <b>4/4</b>：跌破前低、在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2379.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 瑞昱 的技術線">
+      <img src="charts/2379.jpg" alt="瑞昱 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2379.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2379.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、跌破月線 708.45，跌破前一個轉折低點（高點頸線 845 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 643 在月線 708.45 之下；5 日線 692.8 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.33 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 845 還沒突破、還在收盤上方 23.9%；最近轉折高點 765（低於 15.9%）；最近轉折低點 665（低於 3.3%）</li><li><b>轉折結構</b>：低點 658、656、665 與高點 845、782、765 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 11-30 721、12-11 642；還沒確認的轉折高點 12-04 734、12-09 735（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2357">
+    <div class="hd">
+      <h3>華碩 <small>2357</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">750　-18.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 31.37 億・全榜第 34 名（上市第 31 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2357.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 華碩 的技術線">
+      <img src="charts/2357.jpg" alt="華碩 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2357.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2357.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、跌破月線 792.65，離高點頸線 915 還差 18.0%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 750 在月線 792.65 之下；5 日線 760.2 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.14 倍，比 20 日均量大一些；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 915 還沒突破，差 18.0%；最近轉折高點 821（低於 8.6%）；最近轉折低點 722（高於 3.9%）</li><li><b>轉折結構</b>：低點 790、742、722 與高點 915、915、821 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 795、12-11 717；還沒確認的轉折高點 12-08 781、12-10 783（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="4958">
+    <div class="hd">
+      <h3>臻鼎-KY <small>4958</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">310　-34.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 31.31 億・全榜第 35 名（上市第 32 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/4958.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 臻鼎-KY 的技術線">
+      <img src="charts/4958.jpg" alt="臻鼎-KY K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/4958.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（4958.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 364.875，離高點頸線 614 還差 49.5%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 310 在月線 364.875 之下；5 日線 348.1 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.49 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 614 還沒突破，差 49.5%；最近轉折高點 432（低於 28.2%）；最近轉折低點 290（高於 6.9%）</li><li><b>轉折結構</b>：低點 518、355、290 與高點 614、466.5、432 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 345、12-11 310；還沒確認的轉折高點 12-10 373（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2881">
+    <div class="hd">
+      <h3>富邦金 <small>2881</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">118.5　-4.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 30.64 億・全榜第 37 名（上市第 33 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2881.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 富邦金 的技術線">
+      <img src="charts/2881.jpg" alt="富邦金 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2881.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2881.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、跌破月線 136.125，跌破前一個轉折低點（高點頸線 164 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 118.5 在月線 136.125 之下；5 日線 123.1 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.98 倍，跟 20 日均量差不多</li><li><b>關鍵價位</b>：高點頸線 164 還沒突破、還在收盤上方 27.7%；最近轉折高點 144（低於 17.7%）；最近轉折低點 125（低於 5.2%）</li><li><b>轉折結構</b>：低點 153.5、140、125 與高點 164、163.5、144 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 121、12-11 118；還沒確認的轉折高點 12-02 141.5、12-10 125.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3231">
+    <div class="hd">
+      <h3>緯創 <small>3231</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">149　-7.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 30.05 億・全榜第 38 名（上市第 34 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3231.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 緯創 的技術線">
+      <img src="charts/3231.jpg" alt="緯創 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3231.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3231.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 159.025，離高點頸線 199.5 還差 25.3%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 149 在月線 159.025 之下；5 日線 155.4 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.77 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 199.5 還沒突破，差 25.3%；最近轉折高點 172（低於 13.4%）；最近轉折低點 143（高於 4.2%）</li><li><b>轉折結構</b>：低點 173.5、152、143 與高點 199.5、181、172 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 154、12-11 148；還沒確認的轉折高點 12-04 169.5、12-09 161.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="8046">
+    <div class="hd">
+      <h3>南電 <small>8046</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">553　-61.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 28.25 億・全榜第 40 名（上市第 35 名）</span></div>
+    <div class="score">好條件 <b>4/4</b>：跌破前低、在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/8046.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 南電 的技術線">
+      <img src="charts/8046.jpg" alt="南電 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/8046.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（8046.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 712.65，跌破前一個轉折低點（高點頸線 1400 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 553 在月線 712.65 之下；5 日線 630.8 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.33 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 1400 還沒突破、還在收盤上方 60.5%；最近轉折高點 826（低於 33.1%）；最近轉折低點 569（低於 2.8%）</li><li><b>轉折結構</b>：低點 1050、867、569 與高點 1400、1080、826 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 719、12-11 553；還沒確認的轉折高點 12-04 815、12-10 680（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3044">
+    <div class="hd">
+      <h3>健鼎 <small>3044</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">482　-36.0</div>
+    </div>
+    <div class="pat">底部墊高、未過前高　<span class="dim">成交金額 26.9 億・全榜第 43 名（上市第 36 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3044.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 健鼎 的技術線">
+      <img src="charts/3044.jpg" alt="健鼎 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3044.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3044.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、跌破月線 485.125，離高點頸線 582 還差 17.2%，底部還在墊高（但高點沒同步創高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 482 在月線 485.125 之下；5 日線 499.3 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.99 倍，跟 20 日均量差不多</li><li><b>關鍵價位</b>：高點頸線 582 還沒突破，差 17.2%；最近轉折高點 552（低於 12.7%）；最近轉折低點 461（高於 4.6%）</li><li><b>轉折結構</b>：低點 395、397.5、461 墊高 16.7%（底底高），但高點 563、582、552 沒有同步創高；還沒確認的轉折低點 12-11 474；還沒確認的轉折高點 12-04 542、12-10 544（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2882">
+    <div class="hd">
+      <h3>國泰金 <small>2882</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">93.1　-2.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 25.02 億・全榜第 44 名（上市第 37 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2882.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 國泰金 的技術線">
+      <img src="charts/2882.jpg" alt="國泰金 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2882.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2882.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 100.85，離高點頸線 117.5 還差 20.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 93.1 在月線 100.85 之下；5 日線 94.3 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.47 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 117.5 還沒突破，差 20.8%；最近轉折高點 106.5（低於 12.6%）；最近轉折低點 91.5（高於 1.7%）</li><li><b>轉折結構</b>：低點 110、101、91.5 與高點 117.5、115.5、106.5 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 91.8、12-11 92.7；還沒確認的轉折高點 12-08 96、12-10 97.4（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2887">
+    <div class="hd">
+      <h3>台新新光金 <small>2887</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">30.85　-1.2</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 24.99 億・全榜第 45 名（上市第 38 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2887.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 台新新光金 的技術線">
+      <img src="charts/2887.jpg" alt="台新新光金 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2887.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2887.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、跌破月線 34.34，跌破前一個轉折低點（高點頸線 42.9 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 30.85 在月線 34.34 之下；5 日線 31.71 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.01 倍，跟 20 日均量差不多</li><li><b>關鍵價位</b>：高點頸線 42.9 還沒突破、還在收盤上方 28.1%；最近轉折高點 35.65（低於 13.5%）；最近轉折低點 31.15（低於 1.0%）</li><li><b>轉折結構</b>：低點 40.9、36.3、31.15 與高點 42.9、41.35、35.65 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 31.05、12-11 30.55；還沒確認的轉折高點 12-04 34.6、12-10 32.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2355">
+    <div class="hd">
+      <h3>敬鵬 <small>2355</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">60.1　-6.2</div>
+    </div>
+    <div class="pat">高點墊高、底部不穩　<span class="dim">成交金額 24.08 億・全榜第 46 名（上市第 39 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、外資買超<br>
+      不好條件 <b>1/5</b>：月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2355.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 敬鵬 的技術線">
+      <img src="charts/2355.jpg" alt="敬鵬 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2355.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2355.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 62.372，離高點頸線 77.9 還差 22.8%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 60.1 在月線 62.372 之下；5 日線 65.3 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.60 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 77.9 還沒突破，差 22.8%；最近轉折高點 77.9（低於 22.8%）；最近轉折低點 48.3（高於 24.4%）</li><li><b>轉折結構</b>：高點 56.3、66.7、77.9 墊高 38.4%（頭頭高），但低點 48.9、43.35、48.3 沒有同步墊高；還沒確認的轉折低點 12-09 63.8、12-11 59.7；還沒確認的轉折高點 12-10 72（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6285">
+    <div class="hd">
+      <h3>啟碁 <small>6285</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">198　-13.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 23.87 億・全榜第 47 名（上市第 40 名）</span></div>
+    <div class="score">好條件 <b>0/4</b>：無<br>
+      不好條件 <b>3/5</b>：站上月線、月線向上、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6285.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 啟碁 的技術線">
+      <img src="charts/6285.jpg" alt="啟碁 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6285.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6285.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、站上月線 197.05，離高點頸線 231 還差 14.3%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 198 在月線 197.05 之上；5 日線 201.3 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.60 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 231 還沒突破，差 14.3%；最近轉折高點 231（低於 14.3%）；最近轉折低點 189（高於 4.8%）</li><li><b>轉折結構</b>：低點 171、160、189 與高點 207.5、203.5、231 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 205.5、12-11 196；還沒確認的轉折高點 12-04 223、12-10 215（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3443">
+    <div class="hd">
+      <h3>創意 <small>3443</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">5915　-655.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 23.74 億・全榜第 48 名（上市第 41 名）</span></div>
+    <div class="score">好條件 <b>4/4</b>：跌破前低、在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3443.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 創意 的技術線">
+      <img src="charts/3443.jpg" alt="創意 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3443.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3443.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 6129.75，跌破前一個轉折低點（高點頸線 8645 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 5915 在月線 6129.75 之下；5 日線 6406 也在月線之上（短均在上）；月線走平或向下、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 0.15 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 8645 還沒突破、還在收盤上方 31.6%；最近轉折高點 7225（低於 18.1%）；最近轉折低點 6090（低於 2.9%）</li><li><b>轉折結構</b>：低點 4860、4855、6090 與高點 8255、8645、7225 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-11 5915；還沒確認的轉折高點 12-02 6765、12-10 7200（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6770">
+    <div class="hd">
+      <h3>力積電 <small>6770</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">47.25　-3.6</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 23.08 億・全榜第 50 名（上市第 42 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6770.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 力積電 的技術線">
+      <img src="charts/6770.jpg" alt="力積電 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6770.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6770.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 51.005，離高點頸線 63 還差 25.0%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 47.25 在月線 51.005 之下；5 日線 49.8 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.68 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 63 還沒突破，差 25.0%；最近轉折高點 57.7（低於 18.1%）；最近轉折低點 43.7（高於 8.1%）</li><li><b>轉折結構</b>：低點 63、49.35、43.7 與高點 63、53.3、57.7 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 48.2、12-11 46.9；還沒確認的轉折高點 12-04 56.8、12-10 52.7（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2382">
+    <div class="hd">
+      <h3>廣達 <small>2382</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">261.5　-6.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 22.75 億・全榜第 51 名（上市第 43 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2382.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 廣達 的技術線">
+      <img src="charts/2382.jpg" alt="廣達 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2382.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2382.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 268.4，離高點頸線 338 還差 22.6%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 261.5 在月線 268.4 之下；5 日線 265.3 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.65 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 338 還沒突破，差 22.6%；最近轉折高點 284.5（低於 8.1%）；最近轉折低點 260（高於 0.6%）</li><li><b>轉折結構</b>：低點 272、247.5、260 與高點 337.5、338、284.5 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 272、12-11 259.5；還沒確認的轉折高點 12-04 280.5、12-10 273（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3481">
+    <div class="hd">
+      <h3>群創 <small>3481</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">30.95　-2.8</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 22.26 億・全榜第 52 名（上市第 44 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3481.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 群創 的技術線">
+      <img src="charts/3481.jpg" alt="群創 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3481.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3481.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 33.74，跌破前一個轉折低點（高點頸線 49.7 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 30.95 在月線 33.74 之下；5 日線 32.91 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.61 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 49.7 還沒突破、還在收盤上方 37.7%；最近轉折高點 38.05（低於 18.7%）；最近轉折低點 32.4（低於 4.5%）</li><li><b>轉折結構</b>：低點 34.2、28.95、32.4 與高點 49.7、43.3、38.05 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 35、12-11 30.85；還沒確認的轉折高點 12-02 37.85、12-10 34.65（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2618">
+    <div class="hd">
+      <h3>長榮航 <small>2618</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">42.7　-1.2</div>
+    </div>
+    <div class="pat">底部墊高、未過前高　<span class="dim">成交金額 21.51 億・全榜第 54 名（上市第 45 名）</span></div>
+    <div class="score">好條件 <b>4/4</b>：跌破前低、在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2618.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 長榮航 的技術線">
+      <img src="charts/2618.jpg" alt="長榮航 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2618.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2618.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、跌破月線 45.928，跌破前一個轉折低點（高點頸線 49.95 還在收盤上方），底部還在墊高（但高點沒同步創高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 42.7 在月線 45.928 之下；5 日線 43.78 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.26 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 49.95 還沒突破、還在收盤上方 14.5%；最近轉折高點 49.95（低於 14.5%）；最近轉折低點 43.85（低於 2.6%）</li><li><b>轉折結構</b>：低點 42、43.3、43.85 墊高 4.4%（底底高），但高點 48.95、48.6、49.95 沒有同步創高；還沒確認的轉折低點 12-09 43、12-11 42.4；還沒確認的轉折高點 12-10 45.2（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2301">
+    <div class="hd">
+      <h3>光寶科 <small>2301</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">196.5　-14.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 21.2 億・全榜第 55 名（上市第 46 名）</span></div>
+    <div class="score">好條件 <b>4/4</b>：跌破前低、在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2301.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 光寶科 的技術線">
+      <img src="charts/2301.jpg" alt="光寶科 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2301.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2301.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 204.2，跌破前一個轉折低點（高點頸線 304.5 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 196.5 在月線 204.2 之下；5 日線 206.3 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.63 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 304.5 還沒突破、還在收盤上方 35.5%；最近轉折高點 233.5（低於 15.8%）；最近轉折低點 198.5（低於 1.0%）</li><li><b>轉折結構</b>：低點 190.5、169.5、198.5 與高點 304.5、243.5、233.5 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 206、12-11 192；還沒確認的轉折高點 12-08 213、12-10 221.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="7769">
+    <div class="hd">
+      <h3>鴻勁 <small>7769</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">2750　-305.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 20.54 億・全榜第 57 名（上市第 47 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/7769.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 鴻勁 的技術線">
+      <img src="charts/7769.jpg" alt="鴻勁 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/7769.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（7769.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 3219，離高點頸線 4405 還差 37.6%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 2750 在月線 3219 之下；5 日線 2971 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.72 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 4405 還沒突破，差 37.6%；最近轉折高點 3720（低於 26.1%）；最近轉折低點 2680（高於 2.6%）</li><li><b>轉折結構</b>：低點 5035、3585、2680 與高點 4405、3495、3720 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 2850、12-11 2750；還沒確認的轉折高點 12-04 3675、12-10 3150（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3189">
+    <div class="hd">
+      <h3>景碩 <small>3189</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">427.5　-47.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 20.52 億・全榜第 58 名（上市第 48 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3189.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 景碩 的技術線">
+      <img src="charts/3189.jpg" alt="景碩 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3189.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3189.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 530.9，離高點頸線 1150 還差 62.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 427.5 在月線 530.9 之下；5 日線 481.1 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.18 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 1150 還沒突破，差 62.8%；最近轉折高點 636（低於 32.8%）；最近轉折低點 423（高於 1.1%）</li><li><b>轉折結構</b>：低點 666、666、423 與高點 1150、1065、636 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 469、12-11 427.5；還沒確認的轉折高點 12-03 635、12-10 510（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="4576">
+    <div class="hd">
+      <h3>大銀微系統 <small>4576</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">230.5　-25.5</div>
+    </div>
+    <div class="pat">剛突破前高　<span class="dim">成交金額 20.32 億・全榜第 59 名（上市第 49 名）</span></div>
+    <div class="score">好條件 <b>0/4</b>：無<br>
+      不好條件 <b>3/5</b>：站上月線、月線向上、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/4576.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 大銀微系統 的技術線">
+      <img src="charts/4576.jpg" alt="大銀微系統 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/4576.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（4576.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 198.625，離高點頸線 250.5 還差 8.0%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 230.5 在月線 198.625 之上；5 日線 235.3 也在月線之上（短均在上）；月線向上、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 2.42 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 250.5 還沒突破，差 8.0%；最近轉折高點 250.5（低於 8.0%）；最近轉折低點 216.5（高於 6.5%）</li><li><b>轉折結構</b>：高點 236、214.5、250.5 墊高 2.2%（頭頭高），但低點 160、141、216.5 沒有同步墊高；還沒確認的轉折低點 12-07 216.5、12-11 230.5；還沒確認的轉折高點 12-10 256、12-11 256（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hh">頭頭高</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2464">
+    <div class="hd">
+      <h3>盟立 <small>2464</small> <span class="mk mk-l">上市</span></h3>
+      <div class="px dn">166.5　-18.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 19.8 億・全榜第 61 名（上市第 50 名）</span></div>
+    <div class="score">好條件 <b>0/4</b>：無<br>
+      不好條件 <b>3/5</b>：站上月線、月線向上、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2464.TW/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 盟立 的技術線">
+      <img src="charts/2464.jpg" alt="盟立 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2464.TW/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2464.TW）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 152.35，離高點頸線 198 還差 15.9%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 166.5 在月線 152.35 之上；5 日線 171.8 也在月線之上（短均在上）；月線向上、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 1.06 倍，比 20 日均量大一些；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 198 還沒突破，差 15.9%；最近轉折高點 198（低於 15.9%）；最近轉折低點 160.5（高於 3.7%）</li><li><b>轉折結構</b>：低點 130.5、111、160.5 與高點 182、167、198 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 11-27 135、12-11 166.5；還沒確認的轉折高點 12-10 188.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3105">
+    <div class="hd">
+      <h3>穩懋 <small>3105</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">509　-56.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 64.43 億・全榜第 16 名（上櫃第 1 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：跌破前低<br>
+      不好條件 <b>3/5</b>：站上月線、月線向上、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3105.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 穩懋 的技術線">
+      <img src="charts/3105.jpg" alt="穩懋 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3105.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3105.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、站上月線 497.125，跌破前一個轉折低點（高點頸線 612 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 509 在月線 497.125 之上；5 日線 547.8 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.39 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 612 還沒突破、還在收盤上方 16.8%；最近轉折高點 612（低於 16.8%）；最近轉折低點 526（低於 3.2%）</li><li><b>轉折結構</b>：低點 403.5、351、526 與高點 573、612、612 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 526、12-11 509；還沒確認的轉折高點 12-10 602（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-weak">跌破前低</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3529">
+    <div class="hd">
+      <h3>力旺 <small>3529</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">3095　-125.0</div>
+    </div>
+    <div class="pat">剛突破前高　<span class="dim">成交金額 33.78 億・全榜第 30 名（上櫃第 2 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3529.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 力旺 的技術線">
+      <img src="charts/3529.jpg" alt="力旺 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3529.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3529.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、站上月線 2329.75，離高點頸線 3635 還差 14.9%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 3095 在月線 2329.75 之上；5 日線 3046 也在月線之上（短均在上）；月線向上、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 0.88 倍，比 20 日均量少一些</li><li><b>關鍵價位</b>：高點頸線 3635 還沒突破，差 14.9%；最近轉折高點 2425（高於 27.6%）；最近轉折低點 1705（高於 81.5%）</li><li><b>轉折結構</b>：高點 3635、2675、2425 墊高 34.0%（頭頭高），但低點 2470、1825、1705 沒有同步墊高；還沒確認的轉折低點 12-08 2665、12-11 2900；還沒確認的轉折高點 12-10 3250（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="5274">
+    <div class="hd">
+      <h3>信驊 <small>5274</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">10725　-1190.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 31.64 億・全榜第 33 名（上櫃第 3 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：月線下彎、外資買超<br>
+      不好條件 <b>1/5</b>：站上月線</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/5274.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 信驊 的技術線">
+      <img src="charts/5274.jpg" alt="信驊 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/5274.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（5274.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、站上月線 10250.5，離高點頸線 17490 還差 38.7%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 10725 在月線 10250.5 之上；5 日線 11249 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.75 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 17490 還沒突破，差 38.7%；最近轉折高點 12675（低於 15.4%）；最近轉折低點 10400（高於 3.1%）</li><li><b>轉折結構</b>：低點 10710、7295、10400 與高點 17490、13375、12675 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-03 10830、12-11 10725；還沒確認的轉折高點 12-02 12030、12-10 12525（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="1815">
+    <div class="hd">
+      <h3>富喬 <small>1815</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">104　-9.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 30.71 億・全榜第 36 名（上櫃第 4 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/1815.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 富喬 的技術線">
+      <img src="charts/1815.jpg" alt="富喬 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/1815.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（1815.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 113.875，離高點頸線 150.5 還差 30.9%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 104 在月線 113.875 之下；5 日線 110.7 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.44 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 150.5 還沒突破，差 30.9%；最近轉折高點 133.5（低於 22.1%）；最近轉折低點 90.4（高於 15.0%）</li><li><b>轉折結構</b>：低點 124、109.5、90.4 與高點 150.5、115.5、133.5 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 107、12-11 102；還沒確認的轉折高點 12-10 118.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="8299">
+    <div class="hd">
+      <h3>群聯 <small>8299</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">1540　-125.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 28.53 億・全榜第 39 名（上櫃第 5 名）</span></div>
+    <div class="score">好條件 <b>4/4</b>：跌破前低、在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/8299.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 群聯 的技術線">
+      <img src="charts/8299.jpg" alt="群聯 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/8299.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（8299.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 1613.75，跌破前一個轉折低點（高點頸線 2090 還在收盤上方），轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 1540 在月線 1613.75 之下；5 日線 1652 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.45 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 2090 還沒突破、還在收盤上方 26.3%；最近轉折高點 1915（低於 19.6%）；最近轉折低點 1615（低於 4.6%）</li><li><b>轉折結構</b>：低點 1405、1260、1615 與高點 2090、1765、1915 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 1615、12-11 1525；還沒確認的轉折高點 12-04 1890、12-10 1730（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="5475">
+    <div class="hd">
+      <h3>德宏 <small>5475</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px up">164.5　+12.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 28.23 億・全榜第 41 名（上櫃第 6 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：月線下彎、外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、量價攻擊（收紅＋大量）</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/5475.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 德宏 的技術線">
+      <img src="charts/5475.jpg" alt="德宏 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/5475.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（5475.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收紅、站上月線 156.875，離高點頸線 216 還差 23.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 164.5 在月線 156.875 之上；5 日線 150.9 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 3.52 倍，比 20 日均量大不少；收紅又量增，量價配合</li><li><b>關鍵價位</b>：高點頸線 216 還沒突破，差 23.8%；最近轉折高點 183.5（低於 10.4%）；最近轉折低點 122.5（高於 34.3%）</li><li><b>轉折結構</b>：低點 184、150、122.5 與高點 216、161.5、183.5 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 136、12-11 138；還沒確認的轉折高點 12-11 164.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-vol">量價攻擊</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6147">
+    <div class="hd">
+      <h3>頎邦 <small>6147</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">127　-13.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 27.36 億・全榜第 42 名（上櫃第 7 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6147.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 頎邦 的技術線">
+      <img src="charts/6147.jpg" alt="頎邦 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6147.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6147.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、跌破月線 135.3，離高點頸線 223 還差 43.0%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 127 在月線 135.3 之下；5 日線 130.1 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.31 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 223 還沒突破，差 43.0%；最近轉折高點 157.5（低於 19.4%）；最近轉折低點 121（高於 5.0%）</li><li><b>轉折結構</b>：低點 142、108.5、121 與高點 223、180、157.5 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-11 127；還沒確認的轉折高點 12-04 154、12-10 140（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6488">
+    <div class="hd">
+      <h3>環球晶 <small>6488</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">505　-44.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 23.74 億・全榜第 49 名（上櫃第 8 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6488.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 環球晶 的技術線">
+      <img src="charts/6488.jpg" alt="環球晶 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6488.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6488.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 532.7，離高點頸線 1260 還差 59.9%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 505 在月線 532.7 之下；5 日線 531.6 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.63 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 1260 還沒突破，差 59.9%；最近轉折高點 642（低於 21.3%）；最近轉折低點 410.5（高於 23.0%）</li><li><b>轉折結構</b>：低點 872、508、410.5 與高點 1260、663、642 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 506、12-11 497.5；還沒確認的轉折高點 12-08 552、12-10 562（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6274">
+    <div class="hd">
+      <h3>台燿 <small>6274</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">597　-66.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 21.89 億・全榜第 53 名（上櫃第 9 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6274.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 台燿 的技術線">
+      <img src="charts/6274.jpg" alt="台燿 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6274.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6274.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 746.3，離高點頸線 1450 還差 58.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 597 在月線 746.3 之下；5 日線 670 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.26 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 1450 還沒突破，差 58.8%；最近轉折高點 880（低於 32.2%）；最近轉折低點 585（高於 2.1%）</li><li><b>轉折結構</b>：低點 1275、897、585 與高點 1450、1080、880 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 626、12-11 597；還沒確認的轉折高點 12-04 879、12-10 716（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3293">
+    <div class="hd">
+      <h3>鈊象 <small>3293</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">785　-33.0</div>
+    </div>
+    <div class="pat">底部墊高、突破前高　<span class="dim">成交金額 20.89 億・全榜第 56 名（上櫃第 10 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：跌破前低、在月線之下、外資買超<br>
+      不好條件 <b>1/5</b>：月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3293.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 鈊象 的技術線">
+      <img src="charts/3293.jpg" alt="鈊象 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3293.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3293.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、跌破月線 794.65，跌破前一個轉折低點（高點頸線 831 還在收盤上方），轉折結構仍是底底高＋頭頭高。</p><ul class="anpts"><li><b>月線位置</b>：收盤 785 在月線 794.65 之下；5 日線 808 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 1.47 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 831 還沒突破、還在收盤上方 5.5%；最近轉折高點 831（低於 5.5%）；最近轉折低點 787（低於 0.3%）</li><li><b>轉折結構</b>：低點 698、740、787 一路墊高 12.8%、高點 812、816、831 也一路墊高 1.4%，是底底高＋頭頭高；還沒確認的轉折低點 11-27 767、12-11 781；還沒確認的轉折高點 11-26 798、12-10 843（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-weak">跌破前低</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3491">
+    <div class="hd">
+      <h3>昇達科 <small>3491</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">1410　-145.0</div>
+    </div>
+    <div class="pat">高點墊高、底部不穩　<span class="dim">成交金額 20.31 億・全榜第 60 名（上櫃第 11 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、外資買超<br>
+      不好條件 <b>1/5</b>：月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3491.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 昇達科 的技術線">
+      <img src="charts/3491.jpg" alt="昇達科 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3491.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3491.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 1485，離高點頸線 1845 還差 23.6%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 1410 在月線 1485 之下；5 日線 1520 也在月線之上（短均在上）；月線向上、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.56 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 1845 還沒突破，差 23.6%；最近轉折高點 1845（低於 23.6%）；最近轉折低點 1105（高於 27.6%）</li><li><b>轉折結構</b>：高點 1575、1585、1845 墊高 17.1%（頭頭高），但低點 1315、1065、1105 沒有同步墊高；還沒確認的轉折低點 12-08 1435、12-11 1400；還沒確認的轉折高點 12-08 1615、12-10 1630（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6223">
+    <div class="hd">
+      <h3>旺矽 <small>6223</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">3980　-440.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 18.93 億・全榜第 62 名（上櫃第 12 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6223.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 旺矽 的技術線">
+      <img src="charts/6223.jpg" alt="旺矽 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6223.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6223.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 4240，離高點頸線 5220 還差 23.8%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 3980 在月線 4240 之下；5 日線 4221 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.50 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 5220 還沒突破，差 23.8%；最近轉折高點 5220（低於 23.8%）；最近轉折低點 3250（高於 22.5%）</li><li><b>轉折結構</b>：低點 4995、3355、3250 與高點 5150、5100、5220 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 3990、12-11 3980；還沒確認的轉折高點 12-04 5155、12-10 4420（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="8069">
+    <div class="hd">
+      <h3>元太 <small>8069</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">134　-3.5</div>
+    </div>
+    <div class="pat">剛突破前高　<span class="dim">成交金額 17.68 億・全榜第 63 名（上櫃第 13 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：月線下彎、外資買超<br>
+      不好條件 <b>1/5</b>：站上月線</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/8069.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 元太 的技術線">
+      <img src="charts/8069.jpg" alt="元太 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/8069.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（8069.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、站上月線 128.925，離高點頸線 162 還差 17.3%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 134 在月線 128.925 之上；5 日線 130.5 也在月線之上（短均在上）；月線走平或向下、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 0.82 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 162 還沒突破，差 17.3%；最近轉折高點 133（高於 0.8%）；最近轉折低點 118（高於 13.6%）</li><li><b>轉折結構</b>：高點 162、150.5、133 墊高 6.4%（頭頭高），但低點 129、116.5、118 沒有同步墊高；還沒確認的轉折低點 12-02 121、12-11 129；還沒確認的轉折高點 12-04 132、12-10 141.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="2221">
+    <div class="hd">
+      <h3>大甲 <small>2221</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px up">126.5　+3.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 16.45 億・全榜第 64 名（上櫃第 14 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：月線下彎、外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、量價攻擊（收紅＋大量）</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/2221.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 大甲 的技術線">
+      <img src="charts/2221.jpg" alt="大甲 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/2221.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（2221.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收紅、站上月線 126.375，離高點頸線 181 還差 30.1%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 126.5 在月線 126.375 之上；5 日線 120.6 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 3.15 倍，比 20 日均量大不少；收紅又量增，量價配合</li><li><b>關鍵價位</b>：高點頸線 181 還沒突破，差 30.1%；最近轉折高點 140（低於 9.6%）；最近轉折低點 109.5（高於 15.5%）</li><li><b>轉折結構</b>：低點 110.5、112、109.5 與高點 181、134、140 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-02 122、12-11 114；還沒確認的轉折高點 12-08 122、12-11 134.5（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-vol">量價攻擊</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6150">
+    <div class="hd">
+      <h3>撼訊 <small>6150</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px up">88　+2.8</div>
+    </div>
+    <div class="pat">高點墊高、底部不穩　<span class="dim">成交金額 16.07 億・全榜第 65 名（上櫃第 15 名）</span></div>
+    <div class="score">好條件 <b>0/4</b>：無<br>
+      不好條件 <b>4/5</b>：站上月線、月線向上、量價攻擊（收紅＋大量）、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6150.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 撼訊 的技術線">
+      <img src="charts/6150.jpg" alt="撼訊 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6150.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6150.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收紅、站上月線 75.74，離高點頸線 89.4 還差 1.6%，高點還在墊高（但底部沒同步墊高）。</p><ul class="anpts"><li><b>月線位置</b>：收盤 88 在月線 75.74 之上；5 日線 82.4 也在月線之上（短均在上）；月線向上、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 6.33 倍，比 20 日均量大不少；收紅又量增，量價配合</li><li><b>關鍵價位</b>：高點頸線 89.4 還沒突破，差 1.6%；最近轉折高點 89.4（低於 1.6%）；最近轉折低點 75.2（高於 17.0%）</li><li><b>轉折結構</b>：高點 72.9、84.6、89.4 墊高 22.6%（頭頭高），但低點 60.5、58.7、75.2 沒有同步墊高；還沒確認的轉折低點 12-11 83.1；還沒確認的轉折高點 12-02 85.5、12-11 92（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-vol">量價攻擊</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="7717">
+    <div class="hd">
+      <h3>萊德光電-KY <small>7717</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">682　-44.0</div>
+    </div>
+    <div class="pat">上升趨勢（底底高＋頭頭高）　<span class="dim">成交金額 13.11 億・全榜第 66 名（上櫃第 16 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：外資買超<br>
+      不好條件 <b>2/5</b>：站上月線、月線向上</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/7717.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 萊德光電-KY 的技術線">
+      <img src="charts/7717.jpg" alt="萊德光電-KY K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/7717.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（7717.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 592，離高點頸線 739 還差 7.7%，轉折結構仍是底底高＋頭頭高。</p><ul class="anpts"><li><b>月線位置</b>：收盤 682 在月線 592 之上；5 日線 688.6 也在月線之上（短均在上）；月線向上、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 1.91 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 739 還沒突破，差 7.7%；最近轉折高點 739（低於 7.7%）；最近轉折低點 600（高於 13.7%）</li><li><b>轉折結構</b>：低點 315、416、600 一路墊高 90.5%、高點 515、575、739 也一路墊高 43.5%，是底底高＋頭頭高；還沒確認的轉折低點 12-11 654；還沒確認的轉折高點 12-08 705、12-10 726（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="5536">
+    <div class="hd">
+      <h3>聖暉* <small>5536</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">687　-42.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 12.58 億・全榜第 67 名（上櫃第 17 名）</span></div>
+    <div class="score">好條件 <b>1/4</b>：月線下彎<br>
+      不好條件 <b>2/5</b>：站上月線、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/5536.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 聖暉* 的技術線">
+      <img src="charts/5536.jpg" alt="聖暉* K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/5536.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（5536.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 660，離高點頸線 1085 還差 36.7%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 687 在月線 660 之上；5 日線 681.6 也在月線之上（短均在上）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 2.10 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 1085 還沒突破，差 36.7%；最近轉折高點 730（低於 5.9%）；最近轉折低點 632（高於 8.7%）</li><li><b>轉折結構</b>：低點 564、632、632 與高點 1085、773、730 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-11 679；還沒確認的轉折高點 12-04 725、12-10 729（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="6140">
+    <div class="hd">
+      <h3>訊達 <small>6140</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">38.35　-1.6</div>
+    </div>
+    <div class="pat">底部墊高、突破前高　<span class="dim">成交金額 12.29 億・全榜第 68 名（上櫃第 18 名）</span></div>
+    <div class="score">好條件 <b>0/4</b>：無<br>
+      不好條件 <b>4/5</b>：站上月線、月線向上、突破頸線、外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/6140.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 訊達 的技術線">
+      <img src="charts/6140.jpg" alt="訊達 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/6140.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（6140.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天帶量收黑、站上月線 34.172，已站上高點頸線 36.85，轉折結構仍是底底高＋頭頭高。</p><ul class="anpts"><li><b>月線位置</b>：收盤 38.35 在月線 34.172 之上；5 日線 39.13 也在月線之上（短均在上）；月線向上、5 日線向上</li><li><b>量能</b>：成交量是 20 日均量的 2.74 倍，比 20 日均量大不少；收黑卻量增，量價背離</li><li><b>關鍵價位</b>：高點頸線 36.85 已站上；最近轉折高點 35.95（高於 6.7%）；最近轉折低點 24.75（高於 54.9%）</li><li><b>轉折結構</b>：低點 20.1、21.15、24.75 一路墊高 23.1%、高點 26.35、36.85、35.95 也一路墊高 23.1%，是底底高＋頭頭高；還沒確認的轉折低點 12-07 35.85、12-09 37.4；還沒確認的轉折高點 12-09 44.25、12-11 41.2（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-ma">站上月線</a><a class="tg" href="#sec-maup">月線向上</a><a class="tg" href="#sec-hl">底底高</a><a class="tg" href="#sec-hh">頭頭高</a><a class="tg" href="#sec-neck">突破頸線</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="3264">
+    <div class="hd">
+      <h3>欣銓 <small>3264</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">149　-12.0</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 11.57 億・全榜第 69 名（上櫃第 19 名）</span></div>
+    <div class="score">好條件 <b>3/4</b>：在月線之下、月線下彎、外資買超<br>
+      不好條件 <b>0/5</b>：無</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/3264.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 欣銓 的技術線">
+      <img src="charts/3264.jpg" alt="欣銓 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/3264.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（3264.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 159.725，離高點頸線 204.5 還差 27.1%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 149 在月線 159.725 之下；5 日線 155.6 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.81 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 204.5 還沒突破，差 27.1%；最近轉折高點 185（低於 19.5%）；最近轉折低點 127（高於 17.3%）</li><li><b>轉折結構</b>：低點 241.5、162、127 與高點 204.5、185、185 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-09 151、12-11 145.5；還沒確認的轉折高點 12-10 168（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"><a class="tg" href="#sec-flow">外資買超</a></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  <article class="card" id="8358">
+    <div class="hd">
+      <h3>金居 <small>8358</small> <span class="mk mk-o">上櫃</span></h3>
+      <div class="px dn">260.5　-28.5</div>
+    </div>
+    <div class="pat">區間或轉弱　<span class="dim">成交金額 11.55 億・全榜第 70 名（上櫃第 20 名）</span></div>
+    <div class="score">好條件 <b>2/4</b>：在月線之下、月線下彎<br>
+      不好條件 <b>1/5</b>：外資賣超</div>
+    <a class="chartlink" href="https://tw.stock.yahoo.com/quote/8358.TWO/technical-analysis" target="_blank" rel="noopener" title="在 Yahoo 股市看 金居 的技術線">
+      <img src="charts/8358.jpg" alt="金居 K 線圖（點圖看 Yahoo 技術分析）" decoding="async">
+    </a>
+    <div class="ylink"><a href="https://tw.stock.yahoo.com/quote/8358.TWO/technical-analysis" target="_blank" rel="noopener">在 Yahoo 股市看技術線（8358.TWO）↗</a></div>
+    <div class="anbrief"><p class="anconcl">今天收黑、成交量也比平均少、跌破月線 287.8，離高點頸線 510 還差 48.9%，轉折還沒走出明顯方向。</p><ul class="anpts"><li><b>月線位置</b>：收盤 260.5 在月線 287.8 之下；5 日線 281.6 也在月線之下（短均在下）；月線走平或向下、5 日線走平或向下</li><li><b>量能</b>：成交量是 20 日均量的 0.35 倍，比 20 日均量少很多</li><li><b>關鍵價位</b>：高點頸線 510 還沒突破，差 48.9%；最近轉折高點 344（低於 24.3%）；最近轉折低點 222.5（高於 17.1%）</li><li><b>轉折結構</b>：低點 399.5、301、222.5 與高點 510、413、344 都沒有明顯遞增，屬於區間震盪或轉弱；還沒確認的轉折低點 12-08 266.5、12-11 260.5；還沒確認的轉折高點 12-10 300（圖上虛線小圈）</li></ul></div>
+    <div class="tgs"></div>
+    <a class="toplink" href="#lists">↑ 回上方清單</a>
+  </article>
+  </details>
+  <a class="top" href="../">← 回股市觀察</a>
+</div>
+<script>
+function openFold(){
+  var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (el) { var d = el.closest('details'); if (d) d.open = true; }
+}
+window.addEventListener('hashchange', openFold); openFold();
+</script>
+<div class="viewsline">瀏覽次數 <span class="vnum" data-views>—</span></div>
+</body>
+</html>
