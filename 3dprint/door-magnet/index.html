@@ -40,7 +40,7 @@
 <meta property="og:url" content="https://littler5071.github.io/3dprint/door-magnet/">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="大門橋式磁吸座・3D 預覽｜小R頻道">
+<meta name="twitter:title" content="大門圓角 L 磁吸座・3D 預覽｜小R頻道">
 <meta name="twitter:description" content="小R頻道的影片索引與實測報告。">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"小R頻道","alternateName":["小R","小R頻道","小R 頻道","小R老師","xiaor"],"url":"https://littler5071.github.io/","inLanguage":"zh-Hant","publisher":{"@type":"Organization","name":"小R頻道","alternateName":["小R頻道"],"url":"https://littler5071.github.io/","sameAs":["https://www.youtube.com/channel/UCl-5q4SoIybOvibMN1kRpsw"]},"potentialAction":{"@type":"SearchAction","target":"https://littler5071.github.io/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <!-- /hermes-seo -->
@@ -49,17 +49,17 @@
 <script defer src="../../counter.js?v=e837f732"></script>
 </head>
 <body><div class="wrap">
-  <h1>大門橋式磁吸座・3D 預覽</h1>
-  <p class="sub">右邊固定門貼 1 件橋式座，40×50 mm 寬底座；右磁鐵裝在跨縫橫臂內，磁面朝下，吸左門片上朝上的磁鐵。以下是實際要列印的幾何，可直接旋轉縮放查看。檔案本機解析，不會上傳。</p>
+  <h1>大門圓角 L 磁吸座・3D 預覽</h1>
+  <p class="sub">照你手繪的圓角 L 彎臂改的版本。右邊固定門貼 1 件，40×50 mm 寬底座；左臂跨過 5 mm 門縫，20×5 mm 圓磁鐵藏在左臂下方凹槽，磁面朝門面吸左門磁鐵。可直接旋轉縮放查看，檔案本機解析，不會上傳。</p>
   <div class="bar">
-    <button id="b-magnet" class="on">橋式右側基座</button>
-    <a class="dl" href="bridge-magnet-base.stl" download>下載橋式基座 STL</a>
+    <button id="b-magnet" class="on">圓角 L 彎臂基座</button>
+    <a class="dl" href="curved-magnet-base.stl" download>下載圓角 L 基座 STL</a>
   </div>
   <div class="stage" id="stage"></div>
   <div class="cards">
-    <div class="card"><b>橋式右側基座</b><p>只印 1 件，貼在右邊固定門內面靠近中縫。<b>底座加寬到 40×50 mm</b>、R3 圓角；右側立柱把橫臂墊高 13 mm，橫臂跨過 5 mm 中縫。20×5 mm 磁鐵裝在橫臂凹槽，<b>磁面朝下</b>，開口 19.6 mm、上層槽 20.4 mm 防止掉落。</p></div>
+    <div class="card"><b>圓角 L 彎臂基座</b><p>只印 1 件，貼在右邊固定門內面靠近中縫。<b>底座加寬到 40×50 mm</b>；側視是手繪的圓角 L：左水平臂、右短下垂腿、外凸弧 R8、內凹弧 R6。20×5 mm 圓磁鐵裝在左臂下方 <b>Ø20.4 × 5.2 mm</b> 凹槽，磁面朝門面。外觀 62.5×50×15.8 mm、11.53 cm³、1468 面、已驗證水密。</p></div>
     <div class="card"><b>左側磁鐵</b><p>不印零件。左磁鐵用雙面膠貼在左門片上，<b>平面朝上</b>對準右磁鐵。以 2 mm 膠帶＋5 mm 磁鐵計，磁面高度約 7 mm；右磁面設在 7.8 mm，關門時氣隙約 0.8 mm。若你貼的高度不同，跟我說再改立柱高度。</p></div>
-    <div class="card"><b>列印建議</b><p>PETG 或 PLA+，0.20 mm 層高、2 圈牆、20% 填充；此件有跨縫橫臂，切片器判斷<b>不用支撐</b>。實測約 45.8 分鐘、體積 7.17 cm³（PLA 約 8.9 g）。磁鐵先不要放進去；印好後試塞，太緊時把凹槽內徑放大 0.2 mm。</p></div>
+    <div class="card"><b>列印建議</b><p>PLA／PETG，0.20 mm 層高、2 圈牆、20% 填充。切片成功但<b>有懸空彎臂，建議開支撐</b>；關支撐也能切片，失敗風險自負。A1 實測約 <b>61.5 分鐘</b>、PLA 約 <b>8.4 g</b>、79 層。磁鐵先不要放進去；印好後試塞，太緊時把凹槽內徑放大 0.2 mm。</p></div>
     <div class="card"><b>安全提醒</b><p>我先不做實體動作。要上傳 A1 或開始列印，請在對話裡明確說；列印與裝料仍由你確認。</p></div>
   </div>
 </div>
@@ -91,7 +91,7 @@ function fit(obj){
   const r=Math.max(size.x,size.y,size.z);
   camera.position.set(r*1.7,r*1.25,r*2.0);
   controls.target.set(0,0,0); controls.update();
-  document.title='大門橋式磁吸座・3D 預覽';
+  document.title='大門圓角 L 磁吸座・3D 預覽';
 }
 function load(name,label){
   loader.load(name+'.glb',gltf=>{
@@ -108,8 +108,8 @@ function show(name){
     current=models[name]; current.visible=true; fit(current);
   }
 }
-document.getElementById('b-magnet').onclick=e=>{show('magnet-holder'); document.querySelectorAll('button').forEach(b=>b.classList.remove('on')); e.target.classList.add('on');};
-load('bridge-magnet-base','橋式右側基座');
+document.getElementById('b-magnet').onclick=e=>{show('curved-magnet-base'); document.querySelectorAll('button').forEach(b=>b.classList.remove('on')); e.target.classList.add('on');};
+load('curved-magnet-base','圓角 L 彎臂基座');
 
 function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;
