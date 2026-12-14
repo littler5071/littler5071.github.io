@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大門磁吸固定座・3D 預覽</title>
+<style>
+  body{margin:0;background:#f4f1ea;color:#2d2924;font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif}
+  .wrap{max-width:1100px;margin:auto;padding:18px}
+  h1{font-size:23px;margin:0 0 6px} h2{font-size:17px;margin:26px 0 8px}
+  .sub{color:#6b6258;font-size:13px;line-height:1.7}
+  .stage{position:relative;height:62vh;min-height:420px;background:#fffdf8;border:1px solid #ded6c8;border-radius:14px;overflow:hidden}
+  canvas{width:100%;height:100%;display:block}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  button,a.dl{font:inherit;font-size:14px;border:1px solid #c9bfae;background:#fffdf8;color:#2d2924;border-radius:999px;padding:7px 14px;cursor:pointer;text-decoration:none}
+  button.on{background:#c2452d;color:#fff;border-color:#c2452d}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+  .card{background:#fffdf8;border:1px solid #ded6c8;border-left:4px solid #c2452d;border-radius:10px;padding:12px 14px}
+  .card b{font-size:15px} .card p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#5b534a}
+  code{background:#efe9de;padding:2px 5px;border-radius:4px}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body><div class="wrap">
+  <h1>大門磁吸固定座・3D 預覽</h1>
+  <p class="sub">給 20×5 mm 圓形磁鐵＋車用無痕泡綿膠帶用。以下是實際要列印的幾何，可直接旋轉縮放查看。檔案本機解析，不會上傳。</p>
+  <div class="bar">
+    <button id="b-magnet" class="on">磁鐵固定座</button>
+    <a class="dl" href="magnet-holder.stl" download>下載磁鐵固定座 STL</a>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="cards">
+    <div class="card"><b>磁鐵固定座</b><p>外徑 26 mm、高 4.6 mm，內孔 20.4 mm。磁鐵從背面塞入，前緣 0.6 mm 擋唇防止掉出；磁面比環高 0.4 mm，可直接貼住對方鐵面。背面用泡綿膠帶封住磁鐵並貼在門框，共印 1 件。</p></div>
+    <div class="card"><b>適用條件</b><p>PLA 不會被磁鐵吸，所以這版只有磁鐵固定座：<b>門或門框至少一面要原本就是鐵</b>，磁吸才會作用在門上。若兩邊都不是金屬，PLA 片沒用，需要兩顆磁鐵對吸（我再改版）。</p></div>
+    <div class="card"><b>列印建議</b><p>PETG 或 PLA+，0.16 mm 層高、外壁 3 圈、填充 30～50%、不用支撐，平底貼床。磁鐵先不要放進去；印好後試塞，太緊時把內孔改 20.6 mm 再印。</p></div>
+    <div class="card"><b>安全提醒</b><p>我先不做實體動作。要上傳 A1 或開始列印，請在對話裡明確說；列印與裝料仍由你確認。</p></div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xfffdf8);
+const camera=new THREE.PerspectiveCamera(35,1,0.1,1000);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0xb0a08c,2.2));
+const key=new THREE.DirectionalLight(0xffffff,2.4); key.position.set(40,60,50); scene.add(key);
+const grid=new THREE.GridHelper(80,16,0xd8cfbe,0xe8e1d5); scene.add(grid);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0xf4f1ea,roughness:1}));
+floor.rotation.x=-Math.PI/2; floor.position.y=-0.05; scene.add(floor);
+
+const loader=new GLTFLoader();
+const models={};
+let current=null, loaded=0;
+function fit(obj){
+  const box=new THREE.Box3().setFromObject(obj); const size=box.getSize(new THREE.Vector3());
+  const center=box.getCenter(new THREE.Vector3()); obj.position.sub(center);
+  const r=Math.max(size.x,size.y,size.z);
+  camera.position.set(r*1.7,r*1.25,r*2.0);
+  controls.target.set(0,0,0); controls.update();
+  document.title=`大門磁吸固定座・${obj.userData.label}`;
+}
+function load(name,label){
+  loader.load(name+'.glb',gltf=>{
+    const obj=gltf.scene; obj.userData.label=label;
+    models[name]=obj; scene.add(obj);
+    if(current) current.visible=false;
+    current=obj; fit(obj); loaded++;
+    if(loaded===1) show('magnet-holder');
+  },undefined,err=>console.error('load failed',name,err));
+}
+function show(name){
+  if(models[name]){
+    Object.values(models).forEach(m=>m.visible=false);
+    current=models[name]; current.visible=true; fit(current);
+  }
+}
+document.getElementById('b-magnet').onclick=e=>{show('magnet-holder'); document.querySelectorAll('button').forEach(b=>b.classList.remove('on')); e.target.classList.add('on');};
+load('magnet-holder','磁鐵固定座');
+
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage); resize();
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
+</script>
+</body></html>
