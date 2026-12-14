@@ -57,7 +57,7 @@
   </div>
   <div class="stage" id="stage"></div>
   <div class="cards">
-    <div class="card"><b>圓角 L 彎臂基座</b><p>只印 1 件，貼在右邊固定門內面靠近中縫。<b>底座加寬到 40×50 mm</b>；側視是手繪的圓角 L：左水平臂、右短下垂腿、外凸弧 R8、內凹弧 R6。20×5 mm 圓磁鐵裝在左臂下方 <b>Ø20.4 × 5.2 mm</b> 凹槽，磁面朝門面。外觀 62.5×50×15.8 mm、11.53 cm³、1468 面、已驗證水密。</p></div>
+    <div class="card"><b>圓角 L 彎臂基座</b><p>只印 1 件，貼在右邊固定門內面靠近中縫。<b>底座加寬到 40×50 mm</b>；側視是手繪的圓角 L：左水平臂、右短下垂腿、外凸弧 R8、內凹弧 R6。20×5 mm 圓磁鐵裝在左臂下方 <b>Ø20.4 × 5.2 mm</b> 凹槽，磁面朝門面。外觀 62.5×50×15.8 mm、11.53 cm³、1468 面、已驗證水密。<b>three.js 預覽已把貼門平面轉到水平 Y=0；下載的 STL 仍維持 Z=0 貼床列印方向。</b></p></div>
     <div class="card"><b>左側磁鐵</b><p>不印零件。左磁鐵用雙面膠貼在左門片上，<b>平面朝上</b>對準右磁鐵。以 2 mm 膠帶＋5 mm 磁鐵計，磁面高度約 7 mm；右磁面設在 7.8 mm，關門時氣隙約 0.8 mm。若你貼的高度不同，跟我說再改立柱高度。</p></div>
     <div class="card"><b>列印建議</b><p>PLA／PETG，0.20 mm 層高、2 圈牆、20% 填充。切片成功但<b>有懸空彎臂，建議開支撐</b>；關支撐也能切片，失敗風險自負。A1 實測約 <b>61.5 分鐘</b>、PLA 約 <b>8.4 g</b>、79 層。磁鐵先不要放進去；印好後試塞，太緊時把凹槽內徑放大 0.2 mm。</p></div>
     <div class="card"><b>安全提醒</b><p>我先不做實體動作。要上傳 A1 或開始列印，請在對話裡明確說；列印與裝料仍由你確認。</p></div>
@@ -94,7 +94,7 @@ function fit(obj){
   document.title='大門圓角 L 磁吸座・3D 預覽';
 }
 function load(name,label){
-  loader.load(name+'.glb',gltf=>{
+  loader.load(name+'.glb?v=2',gltf=>{
     const obj=gltf.scene; obj.userData.label=label;
     models[name]=obj; scene.add(obj);
     if(current) current.visible=false;
