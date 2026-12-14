@@ -1,0 +1,29 @@
+**美股晨報｜12/14（一）：早盤反彈曇花一現，AI 估值疑慮再起、費半回吐 3.1%，四大指數全面收黑**
+
+① 四大指數收盤
+・道瓊 48,499.55　-494.33　-1.01%
+・S&P 500 6,984.58　-81.59　-1.15%
+・那斯達克 23,308.75　-279.21　-1.18%
+・費半 約 8,886　-3.1%
+一句話原因：早盤一度大漲近 1% 的氣勢快速消散，市場重新檢視 AI 高估值與資料中心資本支出，晶片股回吐上週五反彈（輝達 -3.1%、Meta -4.0%、微軟 -2.7%），VIX 升 8.03% 至 25.11，四大指數齊跌。（[Associated Press](https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212215163.html)、[Cedar Global Markets](https://cedarglobalmarkets.com/2026/12/14/market-glance-2026-12-14)）
+
+② 最強／最弱族群
+・最強：公用事業（XLU +0.81%）——賣壓中防禦性資金流入，相對抗跌。（[Nexqual](https://nexqual.com/markets/2026-12-14)）
+・最弱：通訊服務（XLC -1.92%），Meta 約跌 4% 拖累；半導體同樣弱勢，費半 -3.1%、輝達 -3.1%。（[Nexqual](https://nexqual.com/markets/2026-12-14)、[Cedar Global Markets](https://cedarglobalmarkets.com/2026/12/14/market-glance-2026-12-14)）
+
+③ 三件會影響後續的消息
+・Fed：12/9 升息一碼至 4.00%～4.25%（今年第二度），點陣圖預告 2027 至少再升兩次；下次會議 1/26–27，升息路徑仍是估值主要變數。（[CNBC](https://cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html)、[Investopedia](https://investopedia.com/federal-reserve-raises-interest-rates-fomc-december-2026-12356848)）
+・經濟數據：12/15 生產者物價（PPI）、12/16 零售銷售接力登場，將檢驗通膨與 Fed 路徑預期。（[Cedar Global Markets](https://cedarglobalmarkets.com/2026/12/14/market-glance-2026-12-14)）
+・財報／事件：甲骨文盤後公布營收年增 38% 至 221 億美元、雲端營收成長 80%，盤後股價上揚，為 AI 需求提供新支撐；美光 12/17 財報則是 2027 記憶體價格的重要訊號。（[Cedar Global Markets](https://cedarglobalmarkets.com/2026/12/14/market-glance-2026-12-14)、[Motley Fool](https://fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-s-and-p-500-sinks-1-as-oracle-earnings-raise-the-stakes-for-micron-and-the-ai-trade)）
+
+④ 台指期夜盤（近月）36,630　-1.28%　成交量 37,622 口
+夜盤相對日盤收盤偏空。（台灣期貨交易所）
+
+⑤【對台股的影響】
+電子權值與 AI 供應鏈今天可能偏空：費半回吐 3.1%、輝達 -3.1%，台積電 ADR 12/14 收 323.2 美元、較前一日約 330.97 美元下滑約 2.3%，加上 Fed 升息路徑壓抑估值，電子權值與 AI 伺服器、散熱、先進封裝族群可能面臨壓力；不過甲骨文盤後雲端財報強勢，有機會局部抵銷賣壓，整體推論偏空但震盪可能加大。（[Fiscal.ai](https://fiscal.ai/company/NYSE_TSM/)、[WSJ](https://www.wsj.com/market-data/stock/tsm)）
+資金面：外資近五個交易日對台股呈連續賣超（累計約 3.1 萬張），新台幣匯率能否守穩是資金壓力的觀察點；若台幣延續弱勢，外資賣壓可能延續。（[Chip Dispatch](https://chipdispatch.com/articles/tsmc-adr-drops-5-to-324-36-squeezing-taiwan-premium-to-1-5)）
+開盤盯兩個變數：一是台指期夜盤 -1.28%、收 36,630 的偏空氣勢能否在日盤延續，外資期貨空單是否增加；二是費半與台積電 ADR 走弱是否拖累電子權值，對比甲骨文盤後利多能否讓 AI 供應鏈止血。
+
+⑥ 今天要盯的一件事：AI 估值疑慮是否降溫。甲骨文盤後財報強勢，但費半當日仍舊回吐 3.1%；觀察今晚 PPI 數據與美股開盤後 AI 族群反應，若賣壓再現，台股電子權值可能續受壓；反之若有修復，跌深反彈契機可能浮現。（CNBC、Cedar Global Markets）
+
+資料來源：Associated Press、Cedar Global Markets、Nexqual、CNBC、Investopedia、Motley Fool、Fiscal.ai、WSJ、Chip Dispatch、台灣期貨交易所。以上為公開資訊整理，非投資建議。
