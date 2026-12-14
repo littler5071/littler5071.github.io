@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大門磁吸固定座・3D 預覽</title>
+<title>大門磁鐵對吸固定座・3D 預覽</title>
 <style>
   body{margin:0;background:#f4f1ea;color:#2d2924;font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif}
   .wrap{max-width:1100px;margin:auto;padding:18px}
@@ -25,16 +25,16 @@
 </script>
 </head>
 <body><div class="wrap">
-  <h1>大門磁吸固定座・3D 預覽</h1>
-  <p class="sub">給 20×5 mm 圓形磁鐵＋車用無痕泡綿膠帶用。以下是實際要列印的幾何，可直接旋轉縮放查看。檔案本機解析，不會上傳。</p>
+  <h1>大門磁鐵對吸固定座・3D 預覽</h1>
+  <p class="sub">給兩顆 20×5 mm 圓形磁鐵＋車用無痕泡綿膠帶用：同一個固定座印 2 件，磁面對吸，不需要鋼片。以下是實際要列印的幾何，可直接旋轉縮放查看。檔案本機解析，不會上傳。</p>
   <div class="bar">
-    <button id="b-magnet" class="on">磁鐵固定座</button>
-    <a class="dl" href="magnet-holder.stl" download>下載磁鐵固定座 STL</a>
+    <button id="b-magnet" class="on">磁鐵對吸固定座</button>
+    <a class="dl" href="magnet-holder.stl" download>下載固定座 STL（印 2 件）</a>
   </div>
   <div class="stage" id="stage"></div>
   <div class="cards">
-    <div class="card"><b>磁鐵固定座</b><p>外徑 26 mm、高 4.6 mm，內孔 20.4 mm。磁鐵從背面塞入，前緣 0.6 mm 擋唇防止掉出；磁面比環高 0.4 mm，可直接貼住對方鐵面。背面用泡綿膠帶封住磁鐵並貼在門框，共印 1 件。</p></div>
-    <div class="card"><b>適用條件</b><p>PLA 不會被磁鐵吸，所以這版只有磁鐵固定座：<b>門或門框至少一面要原本就是鐵</b>，磁吸才會作用在門上。若兩邊都不是金屬，PLA 片沒用，需要兩顆磁鐵對吸（我再改版）。</p></div>
+    <div class="card"><b>磁鐵對吸固定座</b><p>外徑 26 mm、高 4.6 mm，內孔 20.4 mm。磁鐵從背面塞入，前緣 0.6 mm 擋唇防止掉出；磁面比環高 0.4 mm。**印 2 件**，一片裝門、一片裝框，有擋唇的面互相對著。背面用泡綿膠帶封住磁鐵並貼上。</p></div>
+    <div class="card"><b>對吸配置</b><p>需要<b>兩顆磁鐵</b>；先讓兩顆磁鐵隔著門縫試吸，確定是相吸（會排斥就翻轉其中一顆），再裝進固定座。門縫注意：每片含膠帶約 6 mm，兩片對吸時表面間距約 12 mm；若原本門縫更小，磁力會隔空衰減，先試吸再貼。</p></div>
     <div class="card"><b>列印建議</b><p>PETG 或 PLA+，0.16 mm 層高、外壁 3 圈、填充 30～50%、不用支撐，平底貼床。磁鐵先不要放進去；印好後試塞，太緊時把內孔改 20.6 mm 再印。</p></div>
     <div class="card"><b>安全提醒</b><p>我先不做實體動作。要上傳 A1 或開始列印，請在對話裡明確說；列印與裝料仍由你確認。</p></div>
   </div>
@@ -85,7 +85,7 @@ function show(name){
   }
 }
 document.getElementById('b-magnet').onclick=e=>{show('magnet-holder'); document.querySelectorAll('button').forEach(b=>b.classList.remove('on')); e.target.classList.add('on');};
-load('magnet-holder','磁鐵固定座');
+load('magnet-holder','磁鐵對吸固定座');
 
 function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;
