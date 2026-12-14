@@ -18,11 +18,20 @@
   .card{background:#fffdf8;border:1px solid #ded6c8;border-left:4px solid #c2452d;border-radius:10px;padding:12px 14px}
   .card b{font-size:15px} .card p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#5b534a}
   code{background:#efe9de;padding:2px 5px;border-radius:4px}
+  /* hermesviews（瀏覽次數） */
+  .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
+        border-top:2px dashed #d9d1c2;font-size:13px;color:#78706a}
+  .viewsline .vnum{color:#364e70}
+  .viewsline .vnum.vnum-on{color:#bf4a3a}
+  .viewsline .vnum.vnum-off{color:#78706a}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
 "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
+<link rel="stylesheet" href="../../nav.css?v=b7b27715">
+<script defer src="../../nav.js?v=edb73412"></script>
+<script defer src="../../counter.js?v=e837f732"></script>
 </head>
 <body><div class="wrap">
   <h1>大門橋式磁吸座・3D 預覽</h1>
@@ -94,4 +103,5 @@ function resize(){
 new ResizeObserver(resize).observe(stage); resize();
 (function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
 </script>
+<div class="viewsline">瀏覽次數 <span class="vnum" data-views>—</span></div>
 </body></html>
