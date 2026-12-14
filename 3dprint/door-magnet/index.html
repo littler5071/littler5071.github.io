@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大門磁鐵對吸固定座・3D 預覽</title>
+<title>大門 Z 型磁吸基座・3D 預覽</title>
 <style>
   body{margin:0;background:#f4f1ea;color:#2d2924;font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif}
   .wrap{max-width:1100px;margin:auto;padding:18px}
@@ -25,17 +25,17 @@
 </script>
 </head>
 <body><div class="wrap">
-  <h1>大門磁鐵對吸固定座・3D 預覽</h1>
-  <p class="sub">給兩顆 20×5 mm 圓形磁鐵＋車用無痕泡綿膠帶用：同一個固定座印 2 件，磁面對吸，不需要鋼片。以下是實際要列印的幾何，可直接旋轉縮放查看。檔案本機解析，不會上傳。</p>
+  <h1>大門 Z 型磁吸基座・3D 預覽</h1>
+  <p class="sub">右邊固定門貼 1 件 Z 型基座，右磁鐵橫放凹槽、磁面朝左；左磁鐵直接用雙面膠貼在左門片上，隔 5 mm 中縫對吸。以下是實際要列印的幾何，可直接旋轉縮放查看。檔案本機解析，不會上傳。</p>
   <div class="bar">
-    <button id="b-magnet" class="on">磁鐵對吸固定座</button>
-    <a class="dl" href="magnet-holder.stl" download>下載固定座 STL（印 2 件）</a>
+    <button id="b-magnet" class="on">Z 型右側基座</button>
+    <a class="dl" href="z-magnet-base.stl" download>下載 Z 型基座 STL</a>
   </div>
   <div class="stage" id="stage"></div>
   <div class="cards">
-    <div class="card"><b>磁鐵對吸固定座</b><p>外徑 26 mm、高 4.6 mm，內孔 20.4 mm。磁鐵從背面塞入，前緣 0.6 mm 擋唇防止掉出；磁面比環高 0.4 mm。**印 2 件**，一片裝門、一片裝框，有擋唇的面互相對著。背面用泡綿膠帶封住磁鐵並貼上。</p></div>
-    <div class="card"><b>對吸配置</b><p>需要<b>兩顆磁鐵</b>；先讓兩顆磁鐵隔著門縫試吸，確定是相吸（會排斥就翻轉其中一顆），再裝進固定座。門縫注意：每片含膠帶約 6 mm，兩片對吸時表面間距約 12 mm；若原本門縫更小，磁力會隔空衰減，先試吸再貼。</p></div>
-    <div class="card"><b>列印建議</b><p>PETG 或 PLA+，0.16 mm 層高、外壁 3 圈、填充 30～50%、不用支撐，平底貼床。磁鐵先不要放進去；印好後試塞，太緊時把內孔改 20.6 mm 再印。</p></div>
+    <div class="card"><b>Z 型右側基座</b><p>只印 1 件，貼在右邊固定門的內面靠近中縫。右磁鐵橫放在凹槽內、磁面朝左，前緣 0.6 mm 擋唇防止掉出；左側預留 <b>5 mm 門縫＋5 mm 左磁鐵厚度</b>的定位槽。基座尺寸約 40×30×23.5 mm。</p></div>
+    <div class="card"><b>左側磁鐵</b><p>不印零件。左磁鐵用車用雙面膠貼在左門內面，讓它的<b>平面朝向中縫</b>（等於貼磁鐵的圓弧側面）。關門時它會進入 Z 基座左側的定位槽，與右磁鐵隔 5 mm 對吸。</p></div>
+    <div class="card"><b>列印建議</b><p>PETG 或 PLA+，0.20 mm 層高、2 圈牆、20% 填充、不用支撐，平底貼床。切片實測約 38 分鐘、體積 3.84 cm³（PLA 約 4.8 g）。磁鐵先不要放進去；印好後試塞，太緊時把凹槽內徑放大 0.2 mm。</p></div>
     <div class="card"><b>安全提醒</b><p>我先不做實體動作。要上傳 A1 或開始列印，請在對話裡明確說；列印與裝料仍由你確認。</p></div>
   </div>
 </div>
@@ -67,7 +67,7 @@ function fit(obj){
   const r=Math.max(size.x,size.y,size.z);
   camera.position.set(r*1.7,r*1.25,r*2.0);
   controls.target.set(0,0,0); controls.update();
-  document.title=`大門磁吸固定座・${obj.userData.label}`;
+  document.title=`大門 Z 型磁吸基座・${obj.userData.label}`;
 }
 function load(name,label){
   loader.load(name+'.glb',gltf=>{
@@ -85,7 +85,7 @@ function show(name){
   }
 }
 document.getElementById('b-magnet').onclick=e=>{show('magnet-holder'); document.querySelectorAll('button').forEach(b=>b.classList.remove('on')); e.target.classList.add('on');};
-load('magnet-holder','磁鐵對吸固定座');
+load('z-magnet-base','Z 型右側基座');
 
 function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;
