@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大門右側 L 型磁吸座・3D 預覽</title>
+<title>大門橋式磁吸座・3D 預覽</title>
 <style>
   body{margin:0;background:#f4f1ea;color:#2d2924;font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif}
   .wrap{max-width:1100px;margin:auto;padding:18px}
@@ -25,17 +25,17 @@
 </script>
 </head>
 <body><div class="wrap">
-  <h1>大門右側 L 型磁吸座・3D 預覽</h1>
-  <p class="sub">右邊固定門貼 1 件 L 型座，右磁鐵橫放凹槽、磁面朝左；左磁鐵直接用雙面膠貼在左門片上，隔 5 mm 中縫對吸。以下是實際要列印的幾何，可直接旋轉縮放查看。檔案本機解析，不會上傳。</p>
+  <h1>大門橋式磁吸座・3D 預覽</h1>
+  <p class="sub">右邊固定門貼 1 件橋式座，40×50 mm 寬底座；右磁鐵裝在跨縫橫臂內，磁面朝下，吸左門片上朝上的磁鐵。以下是實際要列印的幾何，可直接旋轉縮放查看。檔案本機解析，不會上傳。</p>
   <div class="bar">
-    <button id="b-magnet" class="on">右側 L 型磁吸座</button>
-    <a class="dl" href="l-magnet-base.stl" download>下載 L 型座 STL</a>
+    <button id="b-magnet" class="on">橋式右側基座</button>
+    <a class="dl" href="bridge-magnet-base.stl" download>下載橋式基座 STL</a>
   </div>
   <div class="stage" id="stage"></div>
   <div class="cards">
-    <div class="card"><b>右側 L 型磁吸座</b><p>只印 1 件，貼在右邊固定門內面靠近中縫。底座約 30×30×2 mm，右磁鐵橫放在凹槽內、磁面朝左，前緣 0.6 mm 擋唇防止掉出；磁鐵中心離內面 12 mm，與直接貼在左門的磁鐵對齊。整件約 29.6×30×23.0 mm，底座外側 R3 圓角，模型原點已對齊包圍盒左下角。</p></div>
-    <div class="card"><b>左側磁鐵</b><p>不印零件。左磁鐵用車用雙面膠貼在左門內面，讓它的<b>平面朝向中縫</b>（等於貼磁鐵的圓弧側面）；中心離內面也約 12 mm，關門時與右磁鐵隔 5 mm 對吸。</p></div>
-    <div class="card"><b>列印建議</b><p>PETG 或 PLA+，0.20 mm 層高、2 圈牆、20% 填充、不用支撐，平底貼床。切片實測約 23.3 分鐘、體積 2.13 cm³（PLA 約 2.6 g）。磁鐵先不要放進去；印好後試塞，太緊時把凹槽內徑放大 0.2 mm。</p></div>
+    <div class="card"><b>橋式右側基座</b><p>只印 1 件，貼在右邊固定門內面靠近中縫。<b>底座加寬到 40×50 mm</b>、R3 圓角；右側立柱把橫臂墊高 13 mm，橫臂跨過 5 mm 中縫。20×5 mm 磁鐵裝在橫臂凹槽，<b>磁面朝下</b>，開口 19.6 mm、上層槽 20.4 mm 防止掉落。</p></div>
+    <div class="card"><b>左側磁鐵</b><p>不印零件。左磁鐵用雙面膠貼在左門片上，<b>平面朝上</b>對準右磁鐵。以 2 mm 膠帶＋5 mm 磁鐵計，磁面高度約 7 mm；右磁面設在 7.8 mm，關門時氣隙約 0.8 mm。若你貼的高度不同，跟我說再改立柱高度。</p></div>
+    <div class="card"><b>列印建議</b><p>PETG 或 PLA+，0.20 mm 層高、2 圈牆、20% 填充；此件有跨縫橫臂，切片器判斷<b>不用支撐</b>。實測約 45.8 分鐘、體積 7.17 cm³（PLA 約 8.9 g）。磁鐵先不要放進去；印好後試塞，太緊時把凹槽內徑放大 0.2 mm。</p></div>
     <div class="card"><b>安全提醒</b><p>我先不做實體動作。要上傳 A1 或開始列印，請在對話裡明確說；列印與裝料仍由你確認。</p></div>
   </div>
 </div>
@@ -67,7 +67,7 @@ function fit(obj){
   const r=Math.max(size.x,size.y,size.z);
   camera.position.set(r*1.7,r*1.25,r*2.0);
   controls.target.set(0,0,0); controls.update();
-  document.title='大門右側 L 型磁吸座・3D 預覽';
+  document.title='大門橋式磁吸座・3D 預覽';
 }
 function load(name,label){
   loader.load(name+'.glb',gltf=>{
@@ -85,7 +85,7 @@ function show(name){
   }
 }
 document.getElementById('b-magnet').onclick=e=>{show('magnet-holder'); document.querySelectorAll('button').forEach(b=>b.classList.remove('on')); e.target.classList.add('on');};
-load('l-magnet-base','右側 L 型磁吸座');
+load('bridge-magnet-base','橋式右側基座');
 
 function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;
