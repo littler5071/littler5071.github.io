@@ -214,11 +214,26 @@ def build_stock():
 
 def build_toeic():
     dirs = [os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(SITE, "toeic", "*", "index.html"))]
+    # 每月題組（YYYY-MM）獨立列在最前面，不能被 Part 白名單過濾掉（否則成了孤島頁）
+    months = sorted([d for d in dirs if re.fullmatch(r"\d{4}-\d{2}", d)], reverse=True)
     # 分題型練習的 15 個題組頁與總表頁由 practice/ 索引頁統一入口，不列進分類頁表格（否則表格會多 16 列）
-    dirs = [d for d in dirs if not re.match(r"p7-s\d+$", d) and d != "practice"]
+    dirs = [d for d in dirs if not re.match(r"p7-s\d+$", d) and d != "practice"
+            and not re.fullmatch(r"\d{4}-\d{2}", d)]
     order = {"p7-full": 0, "p6-full": 1, "p5-full": 2, "p1-full": 3, "p4-full": 4,
              "p3-full": 5, "p2-sample": 6}
     dirs = sorted([d for d in dirs if d in order], key=lambda d: order[d])
+    month_cards = []
+    for d in months[:3]:
+        h = open(os.path.join(SITE, "toeic", d, "index.html"), encoding="utf-8").read()
+        t = txt(re.search(r"<title>(.*?)</title>", h, re.S).group(1)).split("｜")[0]
+        meta = re.search(r'<p class="meta">([^<]+)</p>', h)
+        sub_txt = txt(meta.group(1)) if meta else ""
+        month_cards.append(f"""  <div class="card">
+    <span class="tag">每月題組</span>
+    <h3>{t}</h3>
+    <p>{sub_txt}</p>
+    <a class="btn" href="{d}/">看這個月的題組 →</a>
+  </div>""")
     rows, cards = [], []
     for i, d in enumerate(dirs):
         h = open(os.path.join(SITE, "toeic", d, "index.html"), encoding="utf-8").read()
@@ -265,7 +280,16 @@ def build_toeic():
     <p>54 題拆成 15 個題組，每一組都能線上作答、送出計分，並顯示你在各題型的正確率，詳解預設隱藏。推論題有 9 組、目的題 5 組、NOT/EXCEPT 4 組 —— 就從你弱的那一型開始練。</p>
     <a class="btn" href="practice/">按題型找弱點 →</a>
   </div>
-""" + "\n".join(cards) + f"""
+""" + "\n".join(month_cards) + "\n".join(cards) + f"""
+  <h2><span class="dot"></span>每月題組（{len(months)}）</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>月份</th><th>內容</th><th></th></tr>
+""" + "\n".join(
+        f'    <tr><td class="d">{d}</td><td>{txt(re.search(r"<title>(.*?)</title>", open(os.path.join(SITE, "toeic", d, "index.html"), encoding="utf-8").read(), re.S).group(1)).split("｜")[0]}</td><td><a href="{d}/">進入 →</a></td></tr>'
+        for d in months) + f"""
+  </table>
+  </div>
   <h2><span class="dot"></span>全部題組（{len(rows)}）</h2>
   <div class="scroll">
   <table>
