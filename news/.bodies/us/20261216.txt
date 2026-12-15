@@ -1,0 +1,29 @@
+**美股晨報｜12/15（二）：道瓊重挫 786 點連 5 黑、今年漲幅全數回吐，甲骨文 +9.9% 獨木難撐，能源股領跌**
+
+① 四大指數收盤
+・道瓊 47,713.51　-786.04　-1.62%
+・S&P 500 6,893.46　-91.12　-1.30%
+・那斯達克 23,106.43　-202.32　-0.87%
+・費半 8,840.19　-45.90　-0.52%
+一句話原因：開高走低，11 月 PPI 服務價格仍黏、CME FedWatch 明年 1 月升息機率升至約 83%，AI 融資疑慮未消；甲骨文財測優於預期、與 Google／Meta 新簽合計 420 億美元合約，股價 +9.9% 居標普 500 之首，但買盤未擴散，油價跌至四個月低點讓能源股領跌，道瓊連 5 黑、與那指今年漲幅全數回吐。（[Associated Press](https://apnews.com/article/wall-street-stocks-dow-nasdaq-37b550b57015b933455a6c8c7a94d4cc)、[優分析](https://uanalyze.com.tw/articles/3872363740)、[ETtoday](https://finance.ettoday.net/news/3289409)）
+
+② 最強／最弱族群
+・最強（相對抗跌）：不動產（XLRE -0.07%）幾乎持平，通訊服務 -0.77%、資訊科技 -0.78% 也相對抗跌，甲骨文強勢撐住部分買盤。（[SSGA Sector Tracker](https://www.ssga.com/us/en/intermediary/resources/sector-tracker)）
+・最弱：能源（XLE -2.26%），油價跌至四個月低點拖累；金融 -1.58% 連跌 5 天，材料 -2.24% 同樣弱勢。（[SSGA Sector Tracker](https://www.ssga.com/us/en/intermediary/resources/sector-tracker)、[優分析](https://uanalyze.com.tw/articles/3872363740)）
+
+③ 三件會影響後續的消息
+・Fed：CME FedWatch 顯示明年 1 月至少升息 1 碼機率約 83%（一週前約 67%），升息路徑仍是估值主要變數，下次會議 1/26–27。（[優分析](https://uanalyze.com.tw/articles/3872363740)）
+・經濟數據：11 月 PPI 月減 0.1%，但服務價格仍上漲、批發通膨偏高，債券殖利率盤中回落但升息預期未減。（[Associated Press](https://apnews.com/article/wall-street-stocks-dow-nasdaq-37b550b57015b933455a6c8c7a94d4cc)、[優分析](https://uanalyze.com.tw/articles/3872363740)）
+・財報／事件：甲骨文財測優於預期並宣布與 Google、Meta 新簽總額 420 億美元合約，股價 +9.9% 居標普 500 成分股之首；美光 12/17 財報將是記憶體價格與 AI 需求的下一訊號。（[優分析](https://uanalyze.com.tw/articles/3872363740)、[Yahoo 奇摩股市](https://tw.stock.yahoo.com/news/%E9%81%93%E7%93%8A%E9%80%A35%E9%BB%91%E6%8A%B9%E5%B9%B3%E4%BB%8A%E5%B9%B4%E6%BC%B2%E5%B9%85-%E8%BC%9D%E9%81%94%E8%BC%83%E9%AB%98%E9%BB%9E%E8%85%B0%E6%96%AC-212644105.html)）
+
+④ 台指期夜盤（近月）35,788　-0.54%　成交量 31,487 口
+夜盤相對日盤收盤偏空。（台灣期貨交易所；[ETtoday](https://finance.ettoday.net/news/3289409)）
+
+⑤【對台股的影響】
+電子權值與 AI 供應鏈今天可能偏空：費半盤中一度漲 2.7% 但尾盤翻黑收 -0.52%，台積電 ADR 12/15 收 317.41 美元、較前一日 323.20 美元約 -1.79%，加上 Fed 升息預期升溫，電子權值與 AI 伺服器、散熱、先進封裝族群可能延續壓力；甲骨文利多為當日唯一亮點，整體推論偏空，但因跌幅已深，震盪可能加大。（[Fiscal.ai](https://fiscal.ai/company/NYSE_TSM/)、[Associated Press](https://apnews.com/article/wall-street-stocks-dow-nasdaq-37b550b57015b933455a6c8c7a94d4cc)）
+資金面：外資 12/15 由買轉賣、反手賣超台股 89.77 億元（台積電被提款 9,501 張），新台幣收 33.118 元、貶 7.8 分，創 11/26 以來新低；台幣能否守穩 33.1～33.2 是外資匯出壓力的觀察點。（[中央社](https://cna.com.tw/news/afe/202612150264.aspx)、[ETtoday](https://finance.ettoday.net/news/3289285)）
+開盤盯兩個變數：一是台指期夜盤 -0.54%、收 35,788 的偏空氣勢是否延續，外資期貨空單是否增加；二是費半與台積電 ADR 走弱是否拖累電子權值，對比甲骨文 +9.9% 能否讓 AI 供應鏈止血。
+
+⑥ 今天要盯的一件事：升息預期是否降溫。11 月 PPI 公布後，明年 1 月升息機率已升至約 83%，甲骨文強勢財報仍未能穩住大盤；觀察今晚美債殖利率與科技股是否止跌，若賣壓再現，台股電子權值可能續受壓，反之跌深反彈契機可能浮現。（優分析、Associated Press）
+
+資料來源：Associated Press、優分析、ETtoday、SSGA Sector Tracker、Yahoo 奇摩股市、Fiscal.ai、中央社、台灣期貨交易所。以上為公開資訊整理，非投資建議。
