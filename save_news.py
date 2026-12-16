@@ -217,10 +217,11 @@ CSS = """
   .idxcard{background:#fffdf6;border:2px solid var(--line);border-radius:14px;padding:10px 12px 6px}
   .idxcard .nm{font-size:13px;color:var(--soft)}
   .idxcard .px{font-size:17px;font-weight:700;margin:1px 0}
-  .idxcard .chg{font-size:13.5px;margin-bottom:4px}
+  .idxcard .chg{font-size:13.5px;margin-bottom:2px}
   .idxcard .asof{font-size:11.5px;color:var(--soft);margin-top:2px}
   .idxcard .up{color:var(--red)} .idxcard .dn{color:var(--green)}
-  .spark{display:block;width:100%;height:30px}
+  .spark{display:block;width:100%;height:auto}
+  .spark text{font-family:inherit}
   @media (min-width:640px){ .idxgrid{grid-template-columns:repeat(4,1fr)} }
   .body p.li{padding-left:6px}
   .body h3{font-size:18px;margin:22px 0 6px}

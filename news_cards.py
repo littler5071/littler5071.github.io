@@ -82,6 +82,44 @@ def spark_svg(closes, up):
             'stroke-linejoin="round" stroke-linecap="round"/></svg>' % (w, h, " ".join(pts), color))
 
 
+def tech_svg(ser, up):
+    """市場走勢技術圖：淡面積＋右側刻度＋起訖日期，沿用紅漲綠跌。"""
+    import datetime
+    vals = [(int(t), float(c)) for t, c in ser if c][-30:]
+    if len(vals) < 3:
+        return ""
+    cs = [v for _, v in vals]
+    w, h, L, R, T, B = 200, 96, 6, 148, 8, 74
+    lo, hi = min(cs), max(cs)
+    pad = (hi - lo) * 0.12 or abs(hi) * 0.001 or 1
+    lo, hi = lo - pad, hi + pad
+    px = lambda i: L + (R - L) * i / (len(cs) - 1)
+    py = lambda v: B - (B - T) * (v - lo) / (hi - lo)
+    color = "#c2452d" if up else "#1f7a4d"
+    fmt = lambda v: (f"{v:,.0f}" if abs(v) >= 1000 else f"{v:.4f}" if abs(v) < 1 else f"{v:.2f}")
+    out = [f'<svg class="spark" viewBox="0 0 {w} {h}" aria-hidden="true">']
+    for k in range(4):
+        v = lo + (hi - lo) * k / 3
+        y = py(v)
+        out.append(f'<line x1="{L}" y1="{y:.1f}" x2="{R}" y2="{y:.1f}" stroke="#ebe7df" stroke-width="1"/>')
+        out.append(f'<text x="{R+4}" y="{y+3:.1f}" font-size="13" fill="#524c45">{html.escape(fmt(v))}</text>')
+    poly = [(px(i), py(v)) for i, v in enumerate(cs)]
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in poly)
+    out.append(f'<polygon points="{pts} {R},{B} {L},{B}" fill="{color}" fill-opacity="0.08"/>')
+    out.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="1.8" '
+               'stroke-linejoin="round" stroke-linecap="round"/>')
+    lx, ly = poly[-1]
+    out.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.2" fill="{color}"/>')
+    out.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="1.4" fill="#fffdf6"/>')
+    for i in (0, len(cs) // 2, len(cs) - 1):
+        d = datetime.datetime.fromtimestamp(vals[i][0] + 8 * 3600, datetime.timezone.utc)
+        anchor = "start" if i == 0 else ("end" if i == len(cs) - 1 else "middle")
+        out.append(f'<text x="{px(i):.1f}" y="{h-6}" font-size="11" fill="#524c45" '
+                   f'text-anchor="{anchor}">{d.month}/{d.day}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 def _asof(ser):
     """最後一根 K 的日期（台北時間 M/D），讓卡片標示資料截止日。"""
     try:
@@ -268,7 +306,7 @@ def market_box():
             '<div class="chg %s">%s%.2f%%</div>'
             '%s'
             '</div>' % (html.escape(name), format(last, ",.2f"), cls, arrow, abs(chg),
-                        spark_svg(closes, up)))
+                        tech_svg(ser, up)))
     if not cards:
         return ""
     return ('<section class="blk idxsec"><h3><span class="dt"></span>'
