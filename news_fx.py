@@ -15,7 +15,11 @@ SYM = {
 
 CSS_EXTRA = ("  .fxh{font-size:15px;margin:16px 0 6px;color:#6f675d;font-weight:700}\n"
              "  a.idxcard{display:block;text-decoration:none;color:inherit}\n"
-             "  a.idxcard:hover .nm{color:#c2452d}\n")
+             "  a.idxcard:hover .nm{color:#c2452d}\n"
+             "  .fxcard{grid-column:1/-1;padding:12px 14px}\n"
+             "  .fxcard ul{margin:4px 0 0;padding-left:20px}\n"
+             "  .fxcard li{font-size:13.5px;line-height:1.7}\n"
+             "  .fxcard img.mdimg{margin-top:6px}\n")
 
 
 def yahoo(sym):
@@ -66,16 +70,25 @@ def move_fx(h):
     fx = m.group(0)
     h = h[:m.start()] + h[m.end():]
     inner = fx.replace('<section class="blk">', "", 1).rsplit("</section>", 1)[0]
-    inner = inner.replace('<h3><span class="dt"></span>【匯率】</h3>', '<h4 class="fxh">匯率</h4>')
-    ms = re.search(r'(<section class="blk idxsec"><h3><span class="dt"></span>市場走勢.*?)</section>', h, re.S)
+    inner = inner.replace('<h3><span class="dt"></span>【匯率】</h3>',
+                          '<div class="nm">匯率・日幣兌台幣</div>')
+    fxcard = '<div class="idxcard fxcard">' + inner + '</div>'
+    ms = re.search(r'<section class="blk idxsec">.*?</section>', h, re.S)
     if not ms:
         return h, False
-    return h[:ms.start()] + ms.group(1) + inner + "</section>" + h[ms.end():], True
+    sec = ms.group(0)
+    marker = '<div class="idxgrid">'
+    pos = sec.find(marker)
+    if pos < 0:
+        return h, False
+    pos += len(marker)
+    sec = sec[:pos] + fxcard + sec[pos:]
+    return h[:ms.start()] + sec + h[ms.end():], True
 
 
 def polish(h):
     h, _ = wrap_cards(h)
     h, moved = move_fx(h)
-    if moved and ".fxh{" not in h:
+    if moved and ".fxcard{" not in h:
         h = h.replace("</style>", CSS_EXTRA + "</style>", 1)
     return h
