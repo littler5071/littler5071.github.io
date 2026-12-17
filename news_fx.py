@@ -5,6 +5,8 @@
 
 import re
 
+from news_cards import fetch_series as _fetch_series, tech_svg as _tech_svg
+
 SYM = {
     "台股加權": "^TWII", "那斯達克": "^IXIC", "費半": "^SOX",
     "黃金": "GC=F", "石油": "CL=F", "美元兌台幣": "TWD=X",
@@ -16,10 +18,7 @@ SYM = {
 CSS_EXTRA = ("  .fxh{font-size:15px;margin:16px 0 6px;color:#6f675d;font-weight:700}\n"
              "  a.idxcard{display:block;text-decoration:none;color:inherit}\n"
              "  a.idxcard:hover .nm{color:#c2452d}\n"
-             "  .fxcard{grid-column:1/-1;padding:12px 14px}\n"
-             "  .fxcard ul{margin:4px 0 0;padding-left:20px}\n"
-             "  .fxcard li{font-size:13.5px;line-height:1.7}\n"
-             "  .fxcard img.mdimg{margin-top:6px}\n")
+             "  .fxmini .mdimg{width:100%;max-width:100%;height:auto;margin:2px 0 0;border-radius:6px}\n")
 
 
 def yahoo(sym):
@@ -70,25 +69,40 @@ def move_fx(h):
     fx = m.group(0)
     h = h[:m.start()] + h[m.end():]
     inner = fx.replace('<section class="blk">', "", 1).rsplit("</section>", 1)[0]
-    inner = inner.replace('<h3><span class="dt"></span>【匯率】</h3>',
-                          '<div class="nm">匯率・日幣兌台幣</div>')
-    fxcard = '<div class="idxcard fxcard">' + inner + '</div>'
+    mi = re.search(r'<img[^>]+src="([^"]+)"', inner)
+    if not mi:
+        return h, False
+    src = mi.group(1)
+    # 用同款技術圖；Yahoo 回的是 1 TWD = X JPY，倒數成台灣習慣的 1 JPY = X TWD
+    raw = _fetch_series("TWDJPY=X", 60)
+    inv = [[t, 1.0 / c] for t, c in raw if c]
+    if len(inv) < 3:
+        return h, False
+    last, prev = inv[-1][1], inv[-2][1]
+    chg = (last / prev - 1) * 100 if prev else 0
+    up = chg >= 0
+    cls = "up" if up else "dn"
+    arrow = "▲" if up else "▼"
+    fxcard = (f'<a class="idxcard fxmini" href="{src}" target="_blank" rel="noopener">'
+              f'<div class="nm">日幣兌台幣</div>'
+              f'<div class="px">{last:.4f}</div>'
+              f'<div class="chg {cls}">{arrow}{abs(chg):.2f}%</div>'
+              f'{_tech_svg(inv, up)}</a>')
     ms = re.search(r'<section class="blk idxsec">.*?</section>', h, re.S)
     if not ms:
         return h, False
     sec = ms.group(0)
-    marker = '<div class="idxgrid">'
-    pos = sec.find(marker)
-    if pos < 0:
+    note_i = sec.find('<p class="note">')
+    close_i = sec.rfind('</div>', 0, note_i) if note_i >= 0 else sec.rfind('</div>')
+    if close_i < 0:
         return h, False
-    pos += len(marker)
-    sec = sec[:pos] + fxcard + sec[pos:]
+    sec = sec[:close_i] + fxcard + sec[close_i:]
     return h[:ms.start()] + sec + h[ms.end():], True
 
 
 def polish(h):
     h, _ = wrap_cards(h)
     h, moved = move_fx(h)
-    if moved and ".fxcard{" not in h:
+    if moved and ".fxmini{" not in h:
         h = h.replace("</style>", CSS_EXTRA + "</style>", 1)
     return h
