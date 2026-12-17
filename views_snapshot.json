@@ -1,5 +1,5 @@
 {
- "snapshot_at": "2026-12-17 12:37:43",
+ "snapshot_at": "2026-12-17 18:52:47",
  "service": "abacus.jasoncameron.dev",
  "pages": {
   "3d/compare": 3,
@@ -211,6 +211,7 @@
   "stock/20261216-jia": null,
   "stock/20261216": null,
   "stock/20261217-intraday": null,
+  "stock/20261217": null,
   "stock/backtest": 17,
   "stock/backtest16": 6,
   "stock": 276,
