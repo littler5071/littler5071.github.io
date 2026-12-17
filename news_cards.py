@@ -278,7 +278,7 @@ def indices_box():
             '%s'
             '</a>' % (sym.replace("^", "%5E"), html.escape(name), html.escape(name),
                       format(last, ",.2f"), cls, arrow, abs(chg),
-                      spark_svg(closes, up)))
+                      tech_svg(ser, up)))
     if not cards:
         return ""
     return ('<section class="blk idxsec"><h3><span class="dt"></span>'
