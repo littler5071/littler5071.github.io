@@ -56,7 +56,14 @@
  .badge{display:inline-block;font-size:12.5px;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;vertical-align:middle}
  .note{font-size:12.5px;color:var(--sub);margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
  .report-date{font-size:13px;color:var(--sub);margin:-2px 0 10px;font-variant-numeric:tabular-nums}
- .abc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+ .abc-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+ .lead-conclusion{font-size:15px;line-height:1.7;margin:0 0 10px}
+ .lead-conclusion b{font-variant-numeric:tabular-nums}
+ .more-stats{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px}
+ .more-stats>summary{cursor:pointer;font-size:13.5px;color:var(--accent);font-weight:700;padding:4px 0}
+ .more-stats[open]>summary{margin-bottom:8px}
+ .other-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px}
+ .other-links a{white-space:nowrap;font-size:13px}
  .abc-summary a{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;color:var(--ink);font-weight:700}
  .abc-summary a span{font-size:12.5px;color:var(--sub);font-weight:500}
  .abc-summary a b{font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -92,7 +99,6 @@
   .wrap{padding:18px 14px 48px}
   .tape{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .pill{min-width:0;padding:6px 9px;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums}
-  .abc-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
   .abc-summary a{padding:7px 4px;text-align:center;align-items:center}
   .abc-summary a span{font-size:11.5px}
   .abc-summary a b{font-size:16px}
@@ -111,22 +117,26 @@
   .viewsline .vnum{color:#364e70}
   .viewsline .vnum.vnum-on{color:#bf4a3a}
   .viewsline .vnum.vnum-off{color:#78706a}
-</style><link rel="stylesheet" href="../../nav.css?v=b7b27715">
+</style><link rel="stylesheet" href="../../nav.css?v=34634c1f">
 <script defer src="../../nav.js?v=edb73412"></script>
 <script defer src="../../counter.js?v=e837f732"></script>
 </head><body><div class="wrap">
  <h1>2026/12/18 A/B/C 候選</h1>
  <p class="report-date">資料日 2026/12/18｜收盤資料</p>
  <p class="sub"><span class="keep">排序：</span>成交值由大到小</p>
- <div class="abc-summary" aria-label="報告分類快速跳轉">
+ <p class="lead-conclusion">今天 A 候選 <b>1</b> 檔、B 警示 <b>0</b> 檔、C 跳空 <b>24</b> 檔；大盤 <b class="up">+0.44%</b>。以下技術圖與統計都是公開資料整理，不是投資建議。</p>
+ <div class="abc-summary" aria-label="A/B/C 候選快速跳轉">
    <a href="#sec-a"><span>A 多頭候選</span><b>1/229</b><small>檔・成交≥5億</small></a>
    <a href="#sec-b"><span>B 持倉警示</span><b>0 檔</b><small>前次 A 名單分母未提供</small></a>
    <a href="#sec-c"><span>C 跳空上漲</span><b>24/229</b><small>檔・成交≥0.3億</small></a>
-   <a class="abc-jump" href="#market-trend"><span>大盤走勢</span><b>+0.44%</b><small>38,437・近30日</small></a>
-   <a class="abc-jump" href="#sec-bb"><span>布林量縮</span><b>2 檔</b><small>近 5 交易日</small></a>
-   <a class="abc-jump" href="#sec-foot"><span>第二隻腳</span><b>11 檔</b><small>當日・早期訊號</small></a>
-   <a class="abc-jump" href="#sec-neck"><span>接近頸線</span><b>4 檔</b><small>差 10% 內</small></a>
  </div>
+ <details class="more-stats" id="more-stats"><summary>大盤走勢、其他入口與樣本口徑（點開）</summary>
+   <div class="other-links" aria-label="其他快速入口">
+     <a href="#market-trend">大盤走勢 <b>+0.44%</b></a>
+     <a href="#sec-bb">布林量縮 <b>2 檔</b></a>
+     <a href="#sec-foot">第二隻腳 <b>11 檔</b></a>
+     <a href="#sec-neck">接近頸線 <b>4 檔</b></a>
+   </div>
  <p class="scope-note">
    <span><b>當日樣本</b>：成交值 ≥5 億・229 檔；第二隻腳 11/229 檔；A/C 以 229 為分母，B 分母未提供。</span>
    <span><b>近5日第二隻腳</b>：40 檔去重（12-14–12-18，訊號股票日 79）・非比例統計。</span>
@@ -150,13 +160,14 @@
     </div>
     <div class="mkt-cell">
       <div class="mkt-name">費城半導體</div>
-      <div class="mkt-num"><b>10,180.03</b> <span class="up">+8.65%</span></div>
-      <svg class="mkt-spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">8,150</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">9,041</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">9,932</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">10,823</text><polygon points="6.0,52.7 10.9,43.4 15.8,27.5 20.7,28.4 25.6,14.4 30.5,15.8 35.4,24.7 40.3,37.9 45.2,37.1 50.1,36.9 55.0,42.6 59.9,67.6 64.8,38.5 69.7,57.1 74.6,58.6 79.4,48.4 84.3,42.2 89.2,31.2 94.1,37.5 99.0,28.3 103.9,44.1 108.8,53.2 113.7,54.6 118.6,47.4 123.5,58.1 128.4,48.9 133.3,55.8 138.2,57.0 143.1,43.9 148.0,23.9 148,74 6,74" fill="#c2452d" fill-opacity="0.08"/><polyline points="6.0,52.7 10.9,43.4 15.8,27.5 20.7,28.4 25.6,14.4 30.5,15.8 35.4,24.7 40.3,37.9 45.2,37.1 50.1,36.9 55.0,42.6 59.9,67.6 64.8,38.5 69.7,57.1 74.6,58.6 79.4,48.4 84.3,42.2 89.2,31.2 94.1,37.5 99.0,28.3 103.9,44.1 108.8,53.2 113.7,54.6 118.6,47.4 123.5,58.1 128.4,48.9 133.3,55.8 138.2,57.0 143.1,43.9 148.0,23.9" fill="none" stroke="#c2452d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="23.9" r="3.2" fill="#c2452d"/><circle cx="148.0" cy="23.9" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11-05</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">11-27</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12-17</text></svg>
-      <div class="mkt-date">12-17・起 11-05</div>
+      <div class="mkt-num"><b>10,194.41</b> <span class="up">+0.14%</span></div>
+      <svg class="mkt-spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">8,150</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">9,041</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">9,932</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">10,823</text><polygon points="6.0,43.4 10.9,27.5 15.8,28.4 20.7,14.4 25.6,15.8 30.5,24.7 35.4,37.9 40.3,37.1 45.2,36.9 50.1,42.6 55.0,67.6 59.9,38.5 64.8,57.1 69.7,58.6 74.6,48.4 79.4,42.2 84.3,31.2 89.2,37.5 94.1,28.3 99.0,44.1 103.9,53.2 108.8,54.6 113.7,47.4 118.6,58.1 123.5,48.9 128.4,55.8 133.3,57.0 138.2,43.9 143.1,23.9 148.0,23.5 148,74 6,74" fill="#c2452d" fill-opacity="0.08"/><polyline points="6.0,43.4 10.9,27.5 15.8,28.4 20.7,14.4 25.6,15.8 30.5,24.7 35.4,37.9 40.3,37.1 45.2,36.9 50.1,42.6 55.0,67.6 59.9,38.5 64.8,57.1 69.7,58.6 74.6,48.4 79.4,42.2 84.3,31.2 89.2,37.5 94.1,28.3 99.0,44.1 103.9,53.2 108.8,54.6 113.7,47.4 118.6,58.1 123.5,48.9 128.4,55.8 133.3,57.0 138.2,43.9 143.1,23.9 148.0,23.5" fill="none" stroke="#c2452d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="23.5" r="3.2" fill="#c2452d"/><circle cx="148.0" cy="23.5" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11-06</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">11-30</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12-18</text></svg>
+      <div class="mkt-date">12-18・起 11-06</div>
     </div></div>
  </section>
  <a class="more" href="/stock/latest-full/">完整盤後數據（70 檔、71 張圖，口徑不同，非 A/B/C 分母）→</a>
  
+ </details>
 
  <h2 id="sec-a">A. 多頭候選 <span>共 1 檔・下列前 1 檔｜第一次底底高 ＋ 過前高 ＋ 量比 1.2・成交≥5億</span></h2>
  <a class="more" href="https://gogohome.mooo.com/?ids=2395&title=%E5%A4%9A%E9%A0%AD%E5%80%99%E9%81%B8&desc=%E5%85%88%E6%9C%89%E7%A9%BA%E9%A0%AD%E9%A0%AD%E9%A0%AD%E4%BD%8E%E3%80%81%E5%BA%95%E5%BA%95%E4%BD%8E%7C%E5%86%8D%E5%87%BA%E7%8F%BE%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%BA%95%E5%BA%95%E9%AB%98%E7%9A%84%E7%B4%85+K%7C%E7%95%B6%E5%A4%A9%E6%94%B6%E7%9B%A4%E8%B6%85%E9%81%8E%E5%89%8D%E4%B8%80%E5%80%8B%E8%BD%89%E6%8A%98%E9%AB%98%E9%BB%9E%EF%BC%88%E9%81%8E%E5%89%8D%E9%AB%98%EF%BC%89%7C%E6%88%90%E4%BA%A4%E9%87%8F+%E2%89%A5+20+%E6%97%A5%E5%9D%87%E9%87%8F+1.2+%E5%80%8D%7C%E6%88%90%E4%BA%A4%E5%80%BC+5+%E5%84%84%E5%85%83%E4%BB%A5%E4%B8%8A%EF%BC%9A%E5%85%88%E6%BF%BE%E6%8E%89%E5%86%B7%E9%96%80%E8%82%A1%7C%E6%8E%92%E5%BA%8F%EF%BC%9A%E6%88%90%E4%BA%A4%E5%80%BC%E7%94%B1%E5%A4%A7%E5%88%B0%E5%B0%8F%7C%E5%9B%9E%E6%B8%AC%EF%BC%9A%E7%8D%A8%E7%AB%8B%E6%A8%A3%E6%9C%AC+305+%E7%AD%86%EF%BC%8C20+%E6%97%A5+%2B1.73%25%EF%BC%9B%E6%AF%94%E5%BC%B7%E5%8B%A2%E5%B0%8D%E7%85%A7+%E2%88%921.22%25%E3%80%81t%E2%89%880.1%EF%BC%8C%E6%9C%AA%E9%81%94%E9%A1%AF%E8%91%97%EF%BC%8C%E5%B1%AC%E6%97%A9%E6%9C%9F%E8%A8%8A%E8%99%9F">在 Rich 趨勢觀察家看這 1 檔（下列前 1 檔，可切簡易／詳細）→</a>
@@ -668,12 +679,20 @@ function zoomClose(e, force){
 document.addEventListener('keydown', function(e){
   if(e.key==='Escape') zoomClose(null, true);
 });
-document.querySelectorAll('.abc-summary a[href^="#"]').forEach(function(a){
+document.querySelectorAll('.abc-summary a[href^="#"], .other-links a[href^="#"]').forEach(function(a){
   a.addEventListener('click', function(){
     var t=document.querySelector(a.getAttribute('href'));
     if(t && t.tagName==='DETAILS') t.open=true;
   });
 });
+(function(){
+  var h=location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(h){ var d=h.closest('details'); if(d) d.open=true; }
+  window.addEventListener('hashchange', function(){
+    var x=location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(x){ var y=x.closest('details'); if(y) y.open=true; }
+  });
+})();
 (function(){
   var t=document.getElementById('toTop');
   function upd(){ t.classList.toggle('show', window.scrollY > 300); }
