@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最近很紅的 Loop Engineering：5+1 對上 18 支常駐排程，小R 卡住的卻是 99% 記憶體｜AI 助理實測｜小R頻道</title>
+<meta name="description" content="把 Wisely Chen 的 Loop Engineering 5+1 實作指南對照小R頻道自己的 29 支排程、201 份技能與 99% 記憶體預算：真正用得上是 3.5 個，18 支常駐排程全是 /loop、0 個 /goal，最該先補的不是更多迴圈，是停止條件與記憶體濃縮。">
+<link rel="stylesheet" href="../../css/ai-article.css">
+<style>
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+  .kpi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+  .kpi b{display:block;font-size:30px;line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums}
+  .kpi span{display:block;font-size:12.5px;color:var(--soft);margin-top:4px;line-height:1.45}
+  .lead{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 22px;margin:0 0 14px}
+  .lead h2{margin:0 0 10px;font-size:20px}
+  .lead ol{margin:0;padding-left:22px}
+  .lead li{margin:7px 0;font-size:15.5px}
+  figure{margin:22px 0 26px}
+  figure img{display:block;width:100%;max-width:1120px;height:auto;border:1px solid var(--line);border-radius:12px}
+  figcaption{font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.6}
+  .pick{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px;margin:0 0 14px;
+        box-shadow:2px 3px 0 rgba(74,70,64,.06)}
+  .pick h3{margin:0 0 4px;font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .pick h3 small{font-size:12.5px;font-weight:400;color:var(--soft)}
+  .pick .rule{font-size:15px;margin:6px 0}
+  .pick .use{font-size:14.5px;margin:6px 0}
+  .pick .no{font-size:14px;margin:4px 0;color:var(--soft)}
+  .pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;border:1.5px solid var(--red);
+        color:var(--red);vertical-align:middle}
+  .gloss{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+  .gloss div{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+  .gloss b{display:block;color:var(--blue);font-size:15px;margin-bottom:2px}
+  table.flat{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14.5px;background:var(--card)}
+  table.flat th,table.flat td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  table.flat th{background:#f0eadc;color:var(--ink);font-weight:700}
+  .src{font-size:13px;color:var(--soft)}
+  .src li{margin:5px 0}
+  a{color:var(--blue)}
+  .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
+        border-top:2px dashed #d9d1c2;font-size:13px;color:#78706a}
+  .viewsline .vnum{color:#364e70}
+  .viewsline .vnum.vnum-on{color:#bf4a3a}
+  .viewsline .vnum.vnum-off{color:#78706a}
+  @media(max-width:640px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .gloss{grid-template-columns:1fr}
+  }
+</style>
+<!-- hermes-seo -->
+<link rel="canonical" href="https://littler5071.github.io/ai/loop-engineering-5plus1/">
+
+<meta name="keywords" content="小R頻道, 小R 頻道, 小R, 小R老師, xiaor, AI 助理實測, 股市觀察, 多益英文, 台股觀察">
+<meta property="og:site_name" content="小R頻道">
+<meta property="og:type" content="website">
+<meta property="og:title" content="最近很紅的 Loop Engineering：5+1 對上 18 支常駐排程，小R 卡住的卻是 99% 記憶體｜AI 助理實測｜小R頻道">
+<meta property="og:description" content="把 Wisely Chen 的 Loop Engineering 5+1 實作指南對照小R頻道自己的 29 支排程、201 份技能與 99% 記憶體預算：真正用得上是 3.5 個，18 支常駐排程全是 /loop、0 個 /goal，最該先補的不是更多迴圈，是停止條件與記憶體濃縮。">
+<meta property="og:url" content="https://littler5071.github.io/ai/loop-engineering-5plus1/">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="最近很紅的 Loop Engineering：5+1 對上 18 支常駐排程，小R 卡住的卻是 99% 記憶體｜AI 助理實測｜小R頻道">
+<meta name="twitter:description" content="把 Wisely Chen 的 Loop Engineering 5+1 實作指南對照小R頻道自己的 29 支排程、201 份技能與 99% 記憶體預算：真正用得上是 3.5 個，18 支常駐排程全是 /loop、0 個 /goal，最該先補的不是更多迴圈，是停止條件與記憶體濃縮。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"小R頻道","alternateName":["小R","小R頻道","小R 頻道","小R老師","xiaor"],"url":"https://littler5071.github.io/","inLanguage":"zh-Hant","publisher":{"@type":"Organization","name":"小R頻道","alternateName":["小R頻道"],"url":"https://littler5071.github.io/","sameAs":["https://www.youtube.com/channel/UCl-5q4SoIybOvibMN1kRpsw"]},"potentialAction":{"@type":"SearchAction","target":"https://littler5071.github.io/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<!-- /hermes-seo -->
+<link rel="stylesheet" href="../../nav.css?v=34634c1f">
+<script defer src="../../nav.js?v=edb73412"></script>
+<script defer src="../../counter.js?v=e837f732"></script>
+</head>
+<body>
+
+<main class="article">
+  <a class="back" href="../">← 回 AI 助理實測</a>
+  <a class="back" style="margin-left:14px" href="../../">← 回影片索引</a>
+  <h1>最近很紅的 Loop Engineering：<br>5+1 對上 18 支常駐排程，小R 卡住的卻是 99% 記憶體</h1>
+  <div class="sub">讀完 Wisely Chen 的實作指南，拿自己這台機器的真實設定逐項對照：哪些早就有了、哪些是空框、哪些不能抄</div>
+  <div class="meta">原文：ai-coding.wiselychen.com（2026/06/11）＋ 小R頻道本機 2026/12/22 實測</div>
+
+  <div class="kpis">
+    <div class="kpi"><b>18</b><span>常駐排程（全是心跳）</span></div>
+    <div class="kpi"><b>201</b><span>SKILL.md 程序記憶</span></div>
+    <div class="kpi"><b>0</b><span>獨立驗收的 /goal</span></div>
+    <div class="kpi"><b>99%</b><span>MEMORY.md 預算用量</span></div>
+  </div>
+
+  <div class="lead">
+    <h2><span class="dot"></span>先講結論（30 秒版）</h2>
+    <ol>
+      <li>原文把一個能自己跑的 Loop 拆成 <b>5 個組件＋1 個記憶體</b>。對照小R頻道本機的 <b>29 支排程（18 支在跑）</b>、<b>201 份 SKILL.md</b>、<b>666 份 cron 輸出</b>，真正有感的只有 <b>3.5 個</b>：Loop 選型、Skills、Memory，加上半個 maker/checker。</li>
+      <li><b>18 支常駐排程全部是 <code>/loop</code> 心跳，0 個 <code>/goal</code> 獨立驗收</b>。原文的「三道保險」裡，收斂檢測只有部分（A1 連續 3 次失聯暫停）、時間上限靠工具 300 秒逾時，<b>token 預算上限仍是空的</b>。</li>
+      <li>最卡住的不是迴圈不夠多，是 <b><code>MEMORY.md</code> 2,194／2,200 字元（99%）</b>、<b><code>USER.md</code> 1,353／1,375（98%）</b>——已經貼著預算上緣，任何新規則得先濃縮舊的才塞得進去。</li>
+      <li>有 <b>兩條不照抄</b>：原文「不同模型當 verifier」與「agent 自己觸發 publish」。前者跟「叫聰明子代理先問 Richard」衝突，後者跟「驗過才推、對外動作先問」衝突。</li>
+    </ol>
+  </div>
+
+  <p>Wisely Chen 這篇〈Loop Engineering 實作指南〉接續上一篇的概念拆解，把 <a href="https://ai-coding.wiselychen.com/loop-engineering-five-plus-one-implementation-guide/">Loop Engineering 的五個結構性組件</a>（Loop/Goal、Worktrees、Skills、Connectors、Sub-agents）加上最容易被低估的 Memory，逐個講哪些能直接用、哪些要改造、哪些看起來很美但場景可能不需要。這篇不重述他的表格，而是把框架的每一格拿來量小R頻道自己。</p>
+
+  <h2><span class="dot"></span>先用白話講懂四個詞</h2>
+  <div class="gloss">
+    <div><b>/loop 與 /goal</b>前者是「每隔 N 分鐘醒來檢查一次」的心跳，不會自己停；後者是「跑到可驗證條件成立」就停，例如測試全過。</div>
+    <div><b>maker／checker</b>寫的人和檢查的人在停止條件裡就要分開：寫程式碼的模型給自己打分，通常太友善。</div>
+    <div><b>Worktree</b>給平行 agent 各自一份獨立 checkout，避免同時改同一個檔案；但它只解機械衝突，不解「三個 PR 同時等你審」的認知負載。</div>
+    <div><b>State file／Memory</b>模型每次執行之間會忘記一切；把「上次跑到哪、什麼過了、什麼還 open」寫在磁碟上，下一輪才接得起來。</div>
+  </div>
+
+  <h2><span class="dot"></span>全景：5+1 對上自己的實際數字</h2>
+  <figure>
+    <img src="img/components.jpg" alt="Loop Engineering 5+1 對上小R頻道現況：18 支常駐排程、1 條 worktree 鐵則、201 份 SKILL.md、6 個延遲工具與 CDP、2 道 maker/checker、記憶體 99%／98%" width="800" height="660">
+    <figcaption><b>這張圖證明：</b>六格裡不是「都還沒做」，而是分布極不均——Skills 與排程早已遍地，Memory 已滿到 99%，Worktrees 只有一條紀律、平行 agent 仍是 0，進步空間不在多加元件，而在補齊最弱的幾格。</figcaption>
+  </figure>
+
+  <h2><span class="dot"></span>哪些對小R真正有幫助</h2>
+
+  <div class="pick"><h3>1. Loop / Goal：先選對模式，再談自動化 <small>最有幫助</small></h3>
+    <div class="rule"><span class="pill">抄</span> 有終點的用 <code>/goal</code>、沒終點的用 <code>/loop</code>；<code>/loop</code> 一定要配三道保險（預算、收斂、時間上限）。</div>
+    <div class="use">對照：本機 <b>29 支排程裡 18 支 scheduled</b>（8 支已完成的一次性、3 支 paused），18 支全部是固定節奏的心跳——盤中 12:30、收盤 18:40、條件追蹤 18:50、每日 03:00 盤點收尾、A1 每 3 分鐘扣料、每 30 分鐘監看。這句「沒終點的用 /loop」直接解釋了為什麼它們都設計成常駐，而不是 /goal。</div>
+    <div class="no">要補的：目前沒有 token 預算開關；收斂只看得到 A1「連續 3 次連不上就暫停報告」這條自訂規則。</div></div>
+
+  <div class="pick"><h3>2. Skills：201 份 SKILL.md，複利最明顯 <small>已落地最深</small></h3>
+    <div class="rule"><span class="pill">抄</span> 每次 session 都是冷啟動；把專案慣例、踩過的坑、「我們不這麼做是因為出過事故」寫成外部技能，寫一次、每次讀。</div>
+    <div class="use">對照：本機 <b>201 份 SKILL.md</b>，從 <code>xiaor-channel-website</code>（網站產生器順序、導覽列版本碼、推送前驗證）、<code>ggstock</code>、<code>design-md</code> 到 3D 列印修改鐵則，都是「不靠 agent 猜」的具體規則。這篇的判斷跟實際吻合：技能是全部組件裡最早產生複利的一塊。</div>
+    <div class="no">要注意：對話壓縮時技能內容會被抽掉，得重新載入；技能不是寫了就一勞永逸。</div></div>
+
+  <div class="pick"><h3>3. +1 Memory：最有用，也最痛 <small>現在的瓶頸</small></h3>
+    <div class="rule"><span class="pill">抄</span>「模型會忘記，但 repo 不會」；狀態要落磁碟，分層放：持久偏好／程序記憶／單一 Loop 的 state file。</div>
+    <div class="use">對照：小R已經是自訂的三層——<code>MEMORY.md</code>／<code>USER.md</code>（跨 session 偏好與鐵則）、201 份技能（程序記憶）、<b>666 份 cron 輸出</b>與 <code>state.db</code>、網站的 <code>views_snapshot.json</code>／<code>latest_items.json</code>、A1 線材看板（單一任務狀態）。位置和原文的分層幾乎一一對上。</div>
+    <div class="no">真正的問題是容量：<code>MEMORY.md</code> <b>2,194／2,200（99%）</b>、<code>USER.md</code> <b>1,353／1,375（98%）</b>，新規則進不來，得先合併舊的。原文說 Memory 最被低估，對小R而言更精確的說法是：<b>記憶體不是不夠多，是太滿而沒有定期濃縮</b>。</div></div>
+
+  <div class="pick"><h3>4. Sub-agents：只到位半個 <small>受規則限制</small></h3>
+    <div class="rule"><span class="pill">抄</span> maker 和 checker 拆開，尤其「Loop 會在你不盯著看的時候跑」，所以需要一個你信任的 verifier。</div>
+    <div class="use">對照：小R已有兩道實質分離——網站「<b>驗過才推</b>」（先只產出、截圖／DOM 實測，確認才 commit＋push）與「便宜重活走免費分身、判斷／對外發布留主力」。這兩道正是原文強調的 check。</div>
+    <div class="no">不照抄「用不同模型當 verifier」：Richard 明定叫聰明子代理前要先問，同模型的分身不用問。所以 checker 是「流程＋人為把關」，不是「換一個更強模型」。</div></div>
+
+  <div class="pick"><h3>5. Worktrees 與 Connectors：有對應，但都不是原文那套 <small>邊際幫助最低</small></h3>
+    <div class="rule"><span class="pill">抄</span> Worktree 解機械衝突，平行度上限其實是 review bandwidth；Connector 讓 Loop 走出檔案系統。</div>
+    <div class="use">對照：<code>xiaor-channel-website</code> 已明定「側分支一律開在獨立 git worktree（<code>~/rd-work</code>），不要在主要工作目錄切分支」，因為每日收盤排程會在主要目錄 <code>git checkout main</code>；但<b>平行 coding agent 仍是 0 個</b>——4 GB RAM 與一人 review 的現實，比 git 更早卡住。Connectors 這邊 <code>mcp_servers</code> 在設定檔裡仍是註解，實際靠 6 個延遲工具、CDP 瀏覽器、A1 的 8098／8099 與 Telegram gateway 接外部世界。</div>
+    <div class="no">所以這兩格對小R的結論不是「快去補 MCP／多開 worktree」，而是「先承認目前場景根本沒有需要平行改 code 的量的」。</div></div>
+
+  <h2><span class="dot"></span>三道保險：18 支 /loop 還缺哪一道</h2>
+  <figure>
+    <img src="img/stop_conditions.jpg" alt="/loop 三道停止保險對照：無 token 預算上限、部分收斂（3 次失聯暫停）、工具逾時 300 秒" width="800" height="480">
+    <figcaption><b>這張圖證明：</b>三道裡只有一道完全缺席、兩道是雛形；對照 18 支常駐排程，這就是「睡覺時還在跑」的實際風險位置，而不是要不要再多建一支排程。</figcaption>
+  </figure>
+
+  <h2><span class="dot"></span>+1 記憶體：先濃縮，再談新功能</h2>
+  <figure>
+    <img src="img/memory_budget.jpg" alt="記憶預算：MEMORY.md 2,194/2,200 字元 99%，USER.md 1,353/1,375 字元 98%" width="800" height="440">
+    <figcaption><b>這張圖證明：</b>兩份跨 session 記憶都只剩 1～22 個字元的空間；任何「再加一條長期規則」之前，必須先合併舊條目，否則只能改到一半或塞爆。</figcaption>
+  </figure>
+
+  <h2><span class="dot"></span>明說不建議照抄的</h2>
+  <table class="flat">
+    <tr><th>原文做法</th><th>為什麼不抄</th></tr>
+    <tr><td>用不同模型當獨立 verifier</td><td>跟「叫聰明子代理先問 Richard」衝突；改以同模型分身＋「驗過才推」的人工／流程關卡達成 maker/checker 分離。</td></tr>
+    <tr><td>文章完稿就自動觸發 publish skill 部署</td><td>小R的規則是「驗過才推」，且推送等同公開；自動部署跳過了截圖／DOM 實測與點頭。</td></tr>
+    <tr><td>平行開三個 worktree agent 修三個 bug</td><td>原文自己就承認 review bandwidth 才是上限；這台 4 GB RAM、單人審核，機械隔離了也沒有人能吃下三個 PR。</td></tr>
+    <tr><td><code>budget.remaining()</code> 當預算保險</td><td>那是 Claude Code workflow 的 API，目前這套環境沒有對應的 token 預算計數；不能假裝已有，只能先標成缺口。</td></tr>
+    <tr><td>「沒有可自動衡量 metric 也照建 Loop」</td><td>原文自己的三條件（有 metric／失敗代價可控／Harness 夠硬）已明說不適合；影片質感、文章吸不吸睛都沒有自動指標，只能 Loop 到「產出草稿等人審」。</td></tr>
+  </table>
+
+  <h2><span class="dot"></span>查不到的部分，照實說</h2>
+  <ul class="plain">
+    <li>原文沒有公布作者自己那套小型 Loop 的實際執行次數、耗時或成本數字，只寫「把手動 10 分鐘檢查壓縮到 2 分鐘」；所以這篇不推算任何省時百分比。</li>
+    <li>Codex 的 <code>/goal</code> pause／resume／clear、Claude Code 的 <code>budget.remaining()</code> 與 <code>agent()</code> 的 <code>isolation: 'worktree'</code> 都是那兩個工具的功能，<b>不是這套環境的原生指令</b>；文中提到時是當對照，不是可以直接下達的指令。</li>
+    <li>本機 29 支排程、201 份 <code>SKILL.md</code>、666 份 cron 輸出與兩個記憶預算，是 2026/12/22 當下讀取 <code>jobs.json</code>、<code>~/.hermes/skills</code> 與記憶檔的結果；明天排程跑過就會變。</li>
+    <li>「3.5 個」是依原文框架做的定性對照（Skills／Loop 選型／Memory 算 3，maker/checker 因規則限制只算半個），不是官方評分，也不是效能實測。</li>
+  </ul>
+
+  <div class="box">
+    <strong>內容說明</strong>：本文為公開文章的閱讀筆記與本機設定對照，僅整理 <a href="https://ai-coding.wiselychen.com/loop-engineering-five-plus-one-implementation-guide/">Wisely Chen 原文</a>的公開框架與小R頻道自己的可查證數字，不代表作者背書，也不構成投資或自動化建議。文中不出現任何憑證、帳號或個人資訊。
+  </div>
+
+  <h2><span class="dot"></span>資料來源</h2>
+  <ul class="plain src">
+    <li><a href="https://ai-coding.wiselychen.com/loop-engineering-five-plus-one-implementation-guide/">Wisely Chen：Loop Engineering 實作指南：五個組件 + 一個記憶體，讓 Agent 自己跑起來（2026/06/11）</a></li>
+    <li><a href="https://ai-coding.wiselychen.com/loop-engineering-from-prompt-to-loop-paradigm-shift/">延伸：Loop Engineering——不再 Prompt Agent，改設計 Loop 讓 Agent Prompt Agent</a></li>
+    <li><a href="https://ai-coding.wiselychen.com/harness-engineering-control-plane-pattern-agent-review-loop/">延伸：Harness Engineering 完整拆解</a></li>
+    <li><a href="https://ai-coding.wiselychen.com/agent-harness-three-migrations-mechanism/">延伸：Agent Harness 三次中心遷移</a></li>
+  </ul>
+
+  <footer>小R頻道 · AI 助理實測 ｜ <a href="../">回 AI 助理實測</a></footer>
+</main>
+<div class="viewsline">瀏覽次數 <span class="vnum" data-views>—</span></div>
+</body>
+</html>
