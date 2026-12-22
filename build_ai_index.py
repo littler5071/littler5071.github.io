@@ -72,6 +72,11 @@ HEAD = """<!DOCTYPE html>
 
 
 ARTICLES = [
+    dict(tag="新上線", title="134 份設計規格逐份拆完，只留 8 份：小R 對照手機 31→44px 的實際缺口",
+         date="2026/12/22", length="完整研究報告＋3 張成果圖", url="design-md-2026-12/",
+         desc="最近很紅的 awesome-design-md 收了 134 份 DESIGN.md。逐份解析 8 個必備章節、token 與手機規則："
+              "123 份章節齊全，但只有 53 份寫了手機尺寸；10 份滿分 13/13 裡有 8 份因超跑／加密／深色調性不合被剔掉。"
+              "對照小R頻道 12/21 實測的手機點擊區 31–33px → 已修到 44px，最後留 8 份可直接抄的規則，並明列不建議照抄的項目。"),
     dict(tag="新上線", title="76 MB 的 OCR 打敗幾十億參數的模型，代價是每 8 個字錯 1 個",
          date="2026/10/31", length="長片 2:18＋Shorts 1:25", url="indra-ocr-2026-10/",
          desc="純 CPU、免 GPU、免 PyTorch 的 Indra OCR 實測：數位 PDF 0.30 秒／頁（比 PP-OCR 快 30 倍以上）、"
