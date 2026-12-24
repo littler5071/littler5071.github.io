@@ -1,0 +1,28 @@
+美股晨報（2026/12/25｜上一個美股交易日 12/24）
+
+① 四大指數收盤（12/24，耶誕前夕美東 13:00 提前收市）
+道瓊 50,539.15 ▲0.86%（+432.69 點）
+S&P 500 7,430.93 ▲0.71%（+52.49 點）
+那斯達克 25,187.15 ▲0.63%（+158.19 點）
+費城半導體 9,743.25 ▼0.90%（−88.02 點）
+原因：美中貿易休戰延長六個月與大型科技股走強推升三大指數收高，但川普證實將簽署晶片出口管制法案，尾盤壓低半導體，費半逆勢收黑；當日成交量約 104.2 億股，明顯低於 20 日均量 186 億股。[來源](https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-edge-higher-104241217.html?fr=sycsrp_catchall)｜[來源](https://theboombust.com/post/end-of-day-briefing-thursday-december-24-2026)
+
+② 最強與最弱族群
+最強：通訊服務（XLC +1.2%），Meta 與 Alphabet 領漲；不動產同為 +1.2%，金融與醫療各 +1.0%。
+最弱：資訊科技（XLK +0.4%）漲幅墊底，半導體是主要拖累，Marvell −2.4%、ASML −1.5%、美光 −1.41%、AMD −1.33%，輝達 +0.72% 罕見獨強。S&P 500 的 11 類股全數收紅，並無下跌類股。[來源](https://unusualwhales.com/news/stock-market-close-christmas-eve-trade-truce-2026-12-24)｜[來源](https://asymmetry.news/into-the-close-december-24-2026)
+
+③ 三件會影響後續的消息
+Fed／通膨：11 月核心 PCE 年增 3.4% 創三年新高，10 年期美債殖利率升至 5.03%，市場定價明年 1 月升息機率約 85%。[來源](https://www.cnbc.com/2026/12/24/us-china-trade-truce-lends-christmas-lift-to-stocks.html)｜[來源](https://fxstreet.com/analysis/us-q4-growth-slows-to-08-on-atlanta-fed-estimates-202612241049)
+經濟數據：第三季 GDP 年增 4.3% 符合預期，但亞特蘭大聯邦估計第四季增速放緩至 0.8%，成長韌性與通膨壓力拉鋸。[來源](https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-014356256.html?.tsrc=rss)｜[來源](https://fxstreet.com/analysis/us-q4-growth-slows-to-08-on-atlanta-fed-estimates-202612241049)
+重要事件：美中貿易休戰延長六個月至 2027/7/10；川普表示將簽署《出口管制現代化法案》，北京正評估擴大稀土出口限制作為反制。[來源](https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html?fr=sycsrp_catchall)｜[來源](https://thehill.com/homenews/administration/6301568-trump-to-sign-chip-export-legislation)
+
+④ 台指期夜盤
+台指期夜盤資料未取得
+
+⑤ 對台股的影響
+費半下跌 0.90%、台積電 ADR 跌 0.50% 收 348.11 美元、美光跌 1.41%、博通與 AMD 收黑，電子權值與 AI 供應鏈情緒可能偏謹慎、族群內部仍有分歧；美中休戰延長則對整體風險偏好可能偏多，兩股力量或互相抵銷。籌碼與匯率方面，12/24 外資買超 252.99 億元、連二日回補，新台幣收 33.043 元、升值 5.3 分，外資匯入與出口商拋匯是主要支撐，但美元指數位於 106 上方仍讓亞幣承壓。台股 12/25 因行憲紀念日休市，下一個交易日 12/28 開盤要盯兩個變數：一是川普正式簽署晶片法案的時點與中方稀土反制，可能牽動台積電與 AI 硬體；二是外資買超能否延續、新台幣能否維持 33 元附近整理。以上為公開資料推論，不涉及投資建議。[來源](https://ec.ltn.com.tw/article/breakingnews/5683280)｜[來源](https://cna.com.tw/news/afe/202612240292.aspx)｜[來源](https://wantrich.chinatimes.com/news/20261224900414-420101)
+
+⑥ 今天要盯的一件事
+美股 12/25 耶誕節休市、12/28 恢復交易；假期流動性偏薄，留意川普是否正式簽署晶片出口管制法案，以及北京的稀土回應，可能牽動節後台股電子權值與外資部位調整。
+
+資料來源：Reuters、CNBC、FXStreet、Unusual Whales、Asymmetry News、The Hill、The Boom Bust、自由時報、中央社、工商時報、Trading Economics、臺灣證券交易所。
