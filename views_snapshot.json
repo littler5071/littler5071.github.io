@@ -1,5 +1,5 @@
 {
- "snapshot_at": "2026-12-24 12:36:07",
+ "snapshot_at": "2026-12-24 18:52:17",
  "service": "abacus.jasoncameron.dev",
  "pages": {
   "3d/compare": 3,
@@ -227,6 +227,7 @@
   "stock/20261223-jia": null,
   "stock/20261223": null,
   "stock/20261224-intraday": null,
+  "stock/20261224": null,
   "stock/backtest": 17,
   "stock/backtest16": 6,
   "stock": 282,
@@ -310,7 +311,7 @@
   "toeic/2026-11": 11,
   "toeic/2026-12": 7,
   "toeic/guide": 34,
-  "toeic": 92,
+  "toeic": 93,
   "toeic/p1-full": 18,
   "toeic/p2-sample": 21,
   "toeic/p3-full": 27,
