@@ -72,6 +72,11 @@ HEAD = """<!DOCTYPE html>
 
 
 ARTICLES = [
+    dict(tag="新上線", title="最近很紅的免費字型：34 檔全可商用，標籤卻出 11 個方框、PIL 再炸 1 個錯",
+         date="2026/12/25", length="完整實測＋3 張成果圖", url="font-guide-2026-12/",
+         desc="一次裝完 34 檔 SIL OFL 1.1 免費字型（現代編輯、台灣繁中手寫、英文手寫藝術、歐洲浪漫花體）："
+              "中文標籤交給英文 Inter 直接掉 11 個方框，改 Noto Sans TC 後歸零；辰宇落雁體在 PIL 報 too many function definitions 但 Chrome 正常；"
+              "法西義重音 ç ñ ü ù ò 全通過。附 34 檔明細與選字對照。"),
     dict(tag="新上線", title="最近很紅的 Loop Engineering：5+1 對上 18 支常駐排程，小R 卡住的卻是 99% 記憶體",
          date="2026/12/22", length="完整對照報告＋3 張成果圖", url="loop-engineering-5plus1/",
          desc="讀完 Wisely Chen 的 5+1 實作指南，拿小R自己的 29 支排程、201 份 SKILL.md、666 份 cron 輸出逐項對照："

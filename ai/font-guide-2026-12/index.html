@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最近很紅的免費字型：34 檔全可商用，標籤卻出 11 個方框、PIL 再炸 1 個錯｜小R 實測｜AI 助理實測｜小R頻道</title>
+<meta name="description" content="一次裝完 34 檔 SIL OFL 1.1 免費字型（現代編輯、台灣繁中手寫、英文手寫藝術、歐洲浪漫花體），用對照組實測抓出 11 個缺字方框與 1 個 PIL／FreeType 錯誤，附 3 張自製樣張與選字對照。">
+<link rel="stylesheet" href="../../css/ai-article.css">
+<style>
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+  .kpi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+  .kpi b{display:block;font-size:30px;line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums}
+  .kpi span{display:block;font-size:12.5px;color:var(--soft);margin-top:4px;line-height:1.45}
+  .lead{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 22px;margin:0 0 14px}
+  .lead h2{margin:0 0 10px;font-size:20px}
+  .lead ol{margin:0;padding-left:22px}
+  .lead li{margin:7px 0;font-size:15.5px}
+  figure{margin:22px 0 26px}
+  figure img{display:block;width:100%;max-width:800px;height:auto;object-fit:contain;border:1px solid var(--line);border-radius:12px}
+  figcaption{font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.6}
+  table.flat{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14.5px;background:var(--card)}
+  table.flat th,table.flat td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  table.flat th{background:#f0eadc;color:var(--ink);font-weight:700}
+  .note{background:#fff8f1;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:14.5px}
+  .gloss{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+  .gloss div{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+  .gloss b{display:block;color:var(--blue);font-size:15px;margin-bottom:2px}
+  @media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.gloss{grid-template-columns:1fr}.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.scroll table.flat{min-width:640px}}
+  /* hermesviews（瀏覽次數） */
+  .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
+        border-top:2px dashed #d9d1c2;font-size:13px;color:#78706a}
+  .viewsline .vnum{color:#364e70}
+  .viewsline .vnum.vnum-on{color:#bf4a3a}
+  .viewsline .vnum.vnum-off{color:#78706a}
+</style>
+<!-- hermes-seo -->
+<link rel="canonical" href="https://littler5071.github.io/ai/font-guide-2026-12/">
+
+<meta name="keywords" content="小R頻道, 小R 頻道, 小R, 小R老師, xiaor, AI 助理實測, 股市觀察, 多益英文, 台股觀察">
+<meta property="og:site_name" content="小R頻道">
+<meta property="og:type" content="website">
+<meta property="og:title" content="最近很紅的免費字型：34 檔全可商用，標籤卻出 11 個方框、PIL 再炸 1 個錯｜小R 實測｜AI 助理實測｜小R頻道">
+<meta property="og:description" content="一次裝完 34 檔 SIL OFL 1.1 免費字型（現代編輯、台灣繁中手寫、英文手寫藝術、歐洲浪漫花體），用對照組實測抓出 11 個缺字方框與 1 個 PIL／FreeType 錯誤，附 3 張自製樣張與選字對照。">
+<meta property="og:url" content="https://littler5071.github.io/ai/font-guide-2026-12/">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="最近很紅的免費字型：34 檔全可商用，標籤卻出 11 個方框、PIL 再炸 1 個錯｜小R 實測｜AI 助理實測｜小R頻道">
+<meta name="twitter:description" content="一次裝完 34 檔 SIL OFL 1.1 免費字型（現代編輯、台灣繁中手寫、英文手寫藝術、歐洲浪漫花體），用對照組實測抓出 11 個缺字方框與 1 個 PIL／FreeType 錯誤，附 3 張自製樣張與選字對照。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"小R頻道","alternateName":["小R","小R頻道","小R 頻道","小R老師","xiaor"],"url":"https://littler5071.github.io/","inLanguage":"zh-Hant","publisher":{"@type":"Organization","name":"小R頻道","alternateName":["小R頻道"],"url":"https://littler5071.github.io/","sameAs":["https://www.youtube.com/channel/UCl-5q4SoIybOvibMN1kRpsw"]},"potentialAction":{"@type":"SearchAction","target":"https://littler5071.github.io/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<!-- /hermes-seo -->
+<link rel="stylesheet" href="../../nav.css?v=34634c1f">
+<script defer src="../../nav.js?v=edb73412"></script>
+<script defer src="../../counter.js?v=e837f732"></script>
+</head>
+<body>
+<main class="wrap">
+<h1>最近很紅的免費字型：34 檔全可商用，標籤卻出 11 個方框、PIL 再炸 1 個錯</h1>
+<p class="meta">2026/12/25・字型實測＋3 張樣張・SIL OFL 1.1｜小R頻道</p>
+
+<div class="lead">
+<h2>先講結論（30 秒版）</h2>
+<ol>
+<li><strong>34 個字型檔全數是 SIL OFL 1.1</strong>，個人與商業都能用、免標註，《霞鶩文楷 TC》《清松手寫體》《辰宇落雁體》三套是台灣在地繁中手寫。</li>
+<li>第一版樣張把中文標籤交給英文 <strong>Inter 畫，直接掉出 11 個缺字方框（4＋5＋2）</strong>；改由 Noto Sans TC 畫同一行標籤，方框變 <strong>0</strong>——不是字型壞，是標籤選錯字體。</li>
+<li><strong>辰宇落雁體 2.0 在 PIL／FreeType 報「too many function definitions」</strong>，但 Chrome 渲染完全正常；Python 出圖改挑清松或霞鶩文楷即可。</li>
+<li>法／西／義重音符號 <strong>ç、ñ、ü、ù、ò 全數正常、零方框</strong>，做歐洲浪漫標題不必退回去用系統字。</li>
+</ol>
+</div>
+
+<div class="kpis">
+<div class="kpi"><b>34</b><span>OFL 1.1 字型檔<br>全數可商用</span></div>
+<div class="kpi"><b>11 → 0</b><span>換標籤字體<br>缺字方框數</span></div>
+<div class="kpi"><b>1</b><span>PIL／FreeType<br>不相容案例</span></div>
+<div class="kpi"><b>5 / 5</b><span>ç ñ ü ù ò<br>重音全通過</span></div>
+</div>
+
+<h2>四種氣氛，一張圖分清楚</h2>
+<p>這批字型不是越多越好，是按用途分成四組： Modern 編輯風、台灣繁中手寫、英文手寫／藝術展示、歐洲浪漫花體與古典襯線。每組挑一款代表性範例句（用真實句子而不是 ABC 範本），才看得出筆感與行距。</p>
+<figure>
+<img src="img/overview.jpg" alt="34 檔 OFL 字型四種氣氛對照：現代編輯、台灣繁中手寫、英文手寫藝術、歐洲浪漫" width="800" height="560">
+<figcaption>四種氣氛的代表句：同一句「阿里山烤乳豬」在楷體與圓體裡的溫度完全不同；歐洲花體的 <code>à</code> 也維持宿主字型的筆勢。</figcaption>
+</figure>
+
+<h2>誰裝了什麼：34 檔明細</h2>
+<div class="scroll">
+<table class="flat">
+<tr><th>組別</th><th>檔數</th><th>字型／字重</th><th>適合</th></tr>
+<tr><td>現代編輯</td><td>9</td><td>Inter、Space Grotesk、Instrument Serif Regular／Italic、JetBrains Mono、Noto Serif TC、霞鶩文楷 TC Regular／Medium、jf open 粉圓 2.1</td><td>網頁 UI、報告正文、標題、程式碼、手作剪貼</td></tr>
+<tr><td>台灣繁中手寫與英文手寫／藝術</td><td>12</td><td>辰宇落雁體 2.0 Thin；清松手寫體 2 秀氣／5 行楷／7 飄逸／9 文青；Caveat、Patrick Hand、Pacifico、Fraunces、Playfair Display、Syne、Abril Fatface</td><td>手寫卡片、筆記感、復古簽名、海報大標</td></tr>
+<tr><td>歐洲浪漫／復古</td><td>13</td><td>Great Vibes、Alex Brush、Pinyon Script、Tangerine Regular／Bold、Parisienne、Italianno、Cormorant Garamond、EB Garamond、Bodoni Moda、Cinzel Decorative、IM FELL English Regular／Italic</td><td>邀請函、節慶卡片、法／義／西語標題、燙金扉頁感</td></tr>
+</table>
+</div>
+<div class="gloss">
+<div><b>OFL 1.1 是什麼</b>SIL Open Font License 1.1：可免費使用、商用、內嵌與散布；改作須沿用同授權，且不得用保留字型名。</div>
+<div><b>缺字方框（tofu）是什麼</b>字型沒有某個字元時，系統畫出的空框 □。不是檔案損壞，而是「這套字型沒收這個字」，換有覆蓋的字型即可。</div>
+</div>
+
+<h2>對照組：11 個方框是怎麼被抓出來的</h2>
+<p>第一版樣張的「中文小標籤」用了英文 Inter 直接畫，結果「霞鶩文楷」「清松手寫體」「粉圓」全部掉成黑色缺字方框，共 4＋5＋2＝<strong>11 個</strong>；而每一列的大字示範本身是完全正常的。把標籤字體換成 Noto Sans TC，同一行方框數立刻歸零，這是對照組而不是目測感覺。</p>
+<figure>
+<img src="img/qc.jpg" alt="錯：中文標籤用 Inter 出 11 個方框；對：改用 Noto Sans TC 後 0 方框；辰宇落雁體 PIL 報錯對照" width="800" height="470">
+<figcaption>左／上是錯、右／下是對。第二個坑是辰宇落雁體 2.0 在 Python PIL／FreeType 拋 <code>OSError: too many function definitions</code>，Chrome 則能正常顯示（連 <code>DJ</code> 都維持細手寫）。</figcaption>
+</figure>
+
+<div class="note"><strong>實務規則：</strong>中英混排的自動出圖腳本，標籤與內文要分別指定字型；凡是要丟給 PIL 的繁中字型，先跑一次 <code>getbbox()</code> 試畫，能過再排進批次。辰宇落雁體留給網頁／Bambu Studio，清松與霞鶩文楷留給 Python 出圖。</div>
+
+<h2>場合 → 直接挑這一款</h2>
+<figure>
+<img src="img/pick.jpg" alt="五種使用場合對應的建議字型對照表" width="800" height="500">
+<figcaption>手作剪貼挑霞鶩文楷或清松 2；報告正文用 Inter ＋ Noto Sans TC；歐洲請柬用 Cormorant Garamond 或 Great Vibes。另以 <code>Français, garçon, niño, España, Zürich, Più, però, ò</code> 實測五個重音符號，全數無方框。</figcaption>
+</figure>
+
+<h2>來源與授權</h2>
+<ul>
+<li><a href="https://github.com/google/fonts" target="_blank" rel="noopener">Google Fonts（OFL 1.1）</a>：Inter、Space Grotesk、Instrument Serif、JetBrains Mono、Noto Serif TC、Caveat、Patrick Hand、Pacifico、Fraunces、Playfair Display、Syne、Abril Fatface、Great Vibes、Alex Brush、Tangerine、Pinyon Script、Parisienne、Italianno、Cormorant Garamond、EB Garamond、Bodoni Moda、Cinzel Decorative、IM FELL English。</li>
+<li><a href="https://github.com/lxgw/LxgwWenKaiTC" target="_blank" rel="noopener">LXGW WenKai TC 霞鶩文楷繁（OFL 1.1）</a>、<a href="https://github.com/justfont/open-huninn-font" target="_blank" rel="noopener">jf open 粉圓 2.1（OFL 1.1）</a>。</li>
+<li><a href="https://github.com/Chenyu-otf/chenyuluoyan_thin" target="_blank" rel="noopener">辰宇落雁體 2.0（OFL 1.1，10,137 碼位）</a>、<a href="https://github.com/jasonhandwriting/JasonHandwriting" target="_blank" rel="noopener">清松手寫體（OFL 1.1，可無條件提出增字）</a>。</li>
+</ul>
+<p class="foot">所有字型安裝於本機 <code>~/.local/share/fonts/</code>，未改動系統字型；文章中的字型樣貌以自製成果圖呈現，不把字型檔放進公開 repo。</p>
+</main>
+<div class="viewsline">瀏覽次數 <span class="vnum" data-views>—</span></div>
+</body>
+</html>
