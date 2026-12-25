@@ -1,0 +1,28 @@
+美股晨報（2026/12/26｜上一個美股交易日 12/24；12/25 耶誕節休市、12/26 週末）
+
+① 四大指數收盤（12/24，美東 13:00 提前收市）
+道瓊 50,539.15 ▲0.86%（+432.69 點）
+S&P 500 7,430.93 ▲0.71%（+52.49 點）
+那斯達克 25,187.15 ▲0.63%（+158.19 點）
+費城半導體 9,743.25 ▼0.90%（−88.02 點）
+原因：美中貿易休戰延長六個月推升三大指數，但川普證實將簽署晶片出口管制法案，尾盤壓低半導體。[來源](https://ceoeconomy.com/article/nyse-market-close-2026-12-24)｜[來源](https://www.bbntimes.com/technology/nasdaq-closed-for-christmas-at-25-187-15-after-1-2-weekly-gain-when-us-markets-reopen)
+
+② 最強／最弱族群
+最強：軟體與通訊服務，資金由晶片輪動至軟體，Atlassian、ServiceNow、Workday 皆漲逾 2%，甲骨文 +1.88%、微軟 +1.40%，S&P 500 的 11 類股全數收紅。
+最弱：半導體，Marvell 跌逾 2%，英特爾 −1.60%、應用材料 −1.52%、艾司摩爾 −1.50%、美光 −1.41%、AMD −1.34%，輝達 +0.72% 為少數例外。[來源](https://www.barchart.com/story/news/9431660/stocks-settle-higher-in-a-holiday-shortened-session)
+
+③ 三件會影響後續的消息
+Fed：10 年期美債殖利率 5.04%、2 年期 4.85%，市場定價 1/26–27 FOMC 升 1 碼機率約 85%，12/30 公布 12/8–9 會議紀錄。[來源](https://www.barchart.com/story/news/9431660/stocks-settle-higher-in-a-holiday-shortened-session)｜[來源](https://admiralmarkets.com/analytics/traders-blog/week-ahead-28-december-2026)
+財報與油價：Q3 S&P 500 盈餘年增 31%、84% 優於預期；2 月 WTI 原油收跌近 1%，中東局勢降溫有助紓解通膨疑慮。[來源](https://www.barchart.com/story/news/9431660/stocks-settle-higher-in-a-holiday-shortened-session)
+重要事件：美中貿易休戰延長至 2027/7/10；川普表明將簽署《出口管制現代化法案》，中國外交部警告反制，外界關注稀土出口限制。[來源](https://finance.biggo.com/news/669fafc7-f8d5-4a3f-926d-d5dc8c370ce8)
+
+④ 台指期夜盤
+台指期夜盤資料未取得
+
+⑤【對台股的影響】
+費半小跌，台積電 ADR 收 348.11 美元、跌 0.50%，以新台幣 33.043 元換算折台股 2,300.52 元，對現貨 2,120 元仍有約 8.5% 溢價；美光 −1.41%、日月光 ADR −1.78%、聯電 ADR −2.49%，電子權值與 AI 供應鏈情緒可能偏謹慎，美中休戰延長則對整體風險偏好可能偏多，兩股力量或互相抵銷。籌碼面偏拉扯：12/24 外資及陸資買超 252.99 億元、連二日回補，台指期外資淨空單卻升至 99,484 口；新台幣升值 5.3 分收 33.043 元，匯價相對穩定有利外資留住。台股 12/25 行憲紀念日休市，12/28 開盤要盯兩個變數：一是川普簽署法案的時點與北京稀土反制，可能牽動台積電與 AI 硬體；二是外資現貨買超能否延續、期貨空單有沒有收斂，以及量能能否高於 12/24 的 5,732 億元。以上為公開資料推論，不涉及投資建議。[來源](https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BBadr24%E6%97%A5%E4%B8%8B%E8%B7%8C1-74%E7%BE%8E%E5%85%83%E8%B7%8C%E5%B9%850-50-%E6%8A%98%E5%8F%B0%E8%82%A12300-52%E5%85%83-225607481.html)｜[來源](https://tw.news.yahoo.com/%E8%81%96%E8%AA%95%E5%A4%9C%E5%8D%8A%E6%97%A5%E7%9B%A4-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%BA%A2%E5%83%B98-5-233000610.html)｜[來源](https://hao.cnyes.com/post/284174)
+
+⑥ 今天要盯的一件事
+美股 12/25 休市、12/28 恢復交易；假期流動性偏薄，留意川普是否正式簽署晶片出口管制法案及北京的稀土回應，可能牽動節後台股電子權值與外資部位調整。
+
+資料來源：CEO Economy、Barchart、BBN Times、BigGo、Admiral Markets、中央社、Yahoo 奇摩股市、鉅亨網。公開資訊整理，非投資建議。
