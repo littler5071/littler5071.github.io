@@ -55,6 +55,23 @@
  a{color:var(--accent);font-weight:700;text-decoration:none}
  .badge{display:inline-block;font-size:12.5px;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;vertical-align:middle}
  .note{font-size:12.5px;color:var(--sub);margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+ .rs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff}
+ .rs-tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+ .rs-tbl th,.rs-tbl td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+ .rs-tbl th{background:#f3eee4;font-weight:700;white-space:nowrap}
+ .rs-tbl td.num2{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .rs-tbl tbody tr:last-child td{border-bottom:0}
+ .rs-note{font-size:12.5px;color:var(--sub);line-height:1.65;margin:8px 0 0}
+ @media(max-width:560px){
+  .rs-tbl thead{display:none}
+  .rs-tbl,.rs-tbl tbody,.rs-tbl tr,.rs-tbl td{display:block;width:100%}
+  .rs-tbl{border:0;background:none}
+  .rs-tbl tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:0 0 8px}
+  .rs-tbl td{border:0;padding:2px 0;text-align:left;white-space:normal}
+  .rs-tbl td.num2{text-align:left}
+  .rs-tbl td.rs-h{font-weight:700;padding-bottom:4px}
+  .rs-tbl td[data-label]::before{content:attr(data-label) "　";color:var(--sub);font-size:12px;font-weight:400}
+ }
  .report-date{font-size:13px;color:var(--sub);margin:-2px 0 10px;font-variant-numeric:tabular-nums}
  .abc-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
  .lead-conclusion{font-size:15px;line-height:1.7;margin:0 0 10px}
@@ -522,6 +539,18 @@
    <span class="pill">B 警示 <b>0</b> 檔</span>
    <span class="pill">C 跳空 <b>4</b> 檔</span>
  </div></details>
+
+ 
+ <h2 id="sec-research">條件回測研究紀錄 <span>10 個假設全未達門檻・選股口徑未改</span></h2>
+ <details class="tape-detail" id="res-detail">
+ <summary>點開看 10 個測過的條件與數字（n／20 日超額／t 值）</summary>
+ <div class="rs-scroll"><table class="rs-tbl">
+ <thead><tr><th>假設</th><th>樣本 n</th><th>20 日超額</th><th>t 值</th><th>結論</th></tr></thead>
+ <tbody><tr><td class="rs-h">A 基線（過前高＋量比≥1.2，成交≥5億）</td><td class="num2" data-label="樣本">251</td><td class="num2" data-label="20 日超額">+1.25%</td><td class="num2" data-label="t 值">1.13</td><td data-label="結論">未達顯著（同頁說明）</td></tr><tr><td class="rs-h">A ＋ 站上季線（收盤>60MA）</td><td class="num2" data-label="樣本">250</td><td class="num2" data-label="20 日超額">+1.29%</td><td class="num2" data-label="t 值">1.16</td><td data-label="結論">無區別力（251 筆中 250 筆本來就站上季線）</td></tr><tr><td class="rs-h">A ＋ 季線向上（60MA 5 日走高）</td><td class="num2" data-label="樣本">206</td><td class="num2" data-label="20 日超額">+2.32%</td><td class="num2" data-label="t 值">1.83</td><td data-label="結論">否決（未達 t≥2）</td></tr><tr><td class="rs-h">A ＋ 量比≥2.0（放大取量）</td><td class="num2" data-label="樣本">226</td><td class="num2" data-label="20 日超額">+0.88%</td><td class="num2" data-label="t 值">0.74</td><td data-label="結論">否決</td></tr><tr><td class="rs-h">A ＋ 剛過頸線 ≤5%（貼著頸線）</td><td class="num2" data-label="樣本">162</td><td class="num2" data-label="20 日超額">−1.08%</td><td class="num2" data-label="t 值">−0.97</td><td data-label="結論">否決（方向相反）</td></tr><tr><td class="rs-h">A ＋ 離季線 ≤10%（貼近季線）</td><td class="num2" data-label="樣本">53</td><td class="num2" data-label="20 日超額">−2.28%</td><td class="num2" data-label="t 值">−1.73</td><td data-label="結論">否決（方向相反）</td></tr><tr><td class="rs-h">A ＋ 離季線 >10%（排除貼近季線）</td><td class="num2" data-label="樣本">208</td><td class="num2" data-label="20 日超額">+1.80%</td><td class="num2" data-label="t 值">1.39</td><td data-label="結論">否決（未達 t≥2）</td></tr><tr><td class="rs-h">A ＋ 近 3 日法人買超合計 >0</td><td class="num2" data-label="樣本">65</td><td class="num2" data-label="20 日超額">+1.68%</td><td class="num2" data-label="t 值">0.63</td><td data-label="結論">否決（法人資料僅 2024-10 起）</td></tr><tr><td class="rs-h">第二隻腳 基線（第一次底底高、未過前高）</td><td class="num2" data-label="樣本">1,410</td><td class="num2" data-label="20 日超額">−0.76%</td><td class="num2" data-label="t 值">−2.11</td><td data-label="結論">顯著落後對照組（僅供觀察）</td></tr><tr><td class="rs-h">第二隻腳 ＋ 站上季線且季線向上</td><td class="num2" data-label="樣本">500</td><td class="num2" data-label="20 日超額">+0.95%</td><td class="num2" data-label="t 值">1.29</td><td data-label="結論">否決（未達 t≥2）</td></tr></tbody>
+ </table></div>
+ <p class="rs-note">門檻：樣本 n≥100、20 日超額報酬 |t|≥2、前後半年同向；三者同時成立才改選股口徑，未達門檻一律否決。期間 2018-01～2026-12（法人欄位資料自 2024-10 起）。樣本去重（同檔 20 個交易日內只計第一次）。超額＝個股 20 日報酬 − 當日對照組平均；對照組＝同日成交值≥5 億、且不是 A 也不是第二隻腳的所有個股等權平均。同一批資料測過多個變體，多重比較會讓「看起來有效」更容易出現，所以門檻不寬鬆。研究紀錄，不構成投資建議；選股條件以本頁上方區塊與 Rich 說明為準。</p>
+ </details>
+
 
  <p class="note">資料來源：證交所／櫃買中心收盤資料。本頁為技術面整理，不是投資建議。<br>
  清單連結會開 Rich 趨勢觀察家同一頁，可切「簡易／詳細」。收盤定稿，數字以正式收盤資料為準。</p>
