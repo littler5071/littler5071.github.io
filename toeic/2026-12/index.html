@@ -38,6 +38,14 @@
   th{background:#f3eee4}
   code{background:#f3eee4;border-radius:3px;padding:0 3px;font-size:13.5px}
   @media(max-width:520px){table{font-size:13px}}
+  .swipe{display:none}
+  @media(max-width:640px){.swipe{display:block;margin:-10px 0 16px;font-size:12.5px;
+        color:#8a2f1d;font-weight:700}}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 18px}
+  .tw table{margin:0}
+  pre{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;background:#f3eee4;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6}
+  pre code{background:none;padding:0;font-size:13px}
+  @media(max-width:520px){pre,pre code{font-size:12.5px}}
   .video-embed{background:#fffdf7;border:2px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin:0 0 18px}
   .video-embed .ve-title{display:block;font-size:14px;color:#5c5347;margin-bottom:10px}
   .video-embed .ve-frame{position:relative;padding-bottom:56.25%;height:0;border-radius:10px;overflow:hidden;background:#141210}
@@ -107,9 +115,11 @@
 <p>小R 頻道「多益英文」系列・每月一份全新原創題組。本份涵蓋 Part 1–7 各一輪：照片描述 2 題、應答問題 4 題、簡短對話 3 題（1 組）、簡短獨白 3 題（1 組）、單句填空 6 題、短文填空 4 題（1 篇）、多篇閱讀 5 題（1 組 3 份文件），合計 <strong>27 題</strong>。</p>
 <p><strong>原創聲明</strong>：題目、對話、選項與詳解<strong>全部自行撰寫</strong>，語音由<strong>語音合成</strong>產生（非真人錄音、非官方音檔），<strong>沒有使用任何 ETS 的試題或音檔</strong>。真正 TOEIC 試題與音檔的著作權屬於 ETS；「TOEIC／多益」是 ETS 的註冊商標，這裡僅為描述性使用（指相同題型結構），不代表 ETS 授權、合作或認可。</p>
 <p><strong>製作方式</strong>：題目由小R 撰寫；語音以 edge-tts 神經語音逐句合成（美、加、英、澳四種口音，rate −5%），再用 ffmpeg 依題型插入作答空白後拼接；照片為 CC0 素材（StockSnap），四個敘述仍為原創。</p>
-<p><strong>音檔</strong>
-- <code>audio/toeic_2026-12_listening.mp3</code>（6 分 55 秒）考場節奏版：Part 1–4 一次做完
-- <code>audio/toeic_2026-12_explain_zh.mp3</code>（7 分 14 秒）中文詳解通勤版：英文原音 → 中文解說 → 1.5 秒空白</p>
+<p><strong>音檔</strong></p>
+<ul>
+  <li><code>audio/toeic_2026-12_listening.mp3</code>（6 分 55 秒）考場節奏版：Part 1–4 一次做完</li>
+  <li><code>audio/toeic_2026-12_explain_zh.mp3</code>（7 分 14 秒）中文詳解通勤版：英文原音 → 中文解說 → 1.5 秒空白</li>
+</ul>
 <p><strong>節奏設定</strong>：Part 1 每個敘述唸完留約 5 秒；Part 2 題目→選項約 2 秒、選項之間約 1 秒、作答約 5 秒；Part 3／4 每題作答約 8 秒。實測值見文末「停頓實測」。</p>
 <hr />
 <h2>Part 1　照片描述（第 1–2 題）</h2>
@@ -125,14 +135,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(B)** Flowers are displayed in metal buckets.
+<p>✅ <strong>正解：(B)</strong> Flowers are displayed in metal buckets.</p>
 
-- ❌ **(A)** 照片裡一個人都沒有，也沒有正在綁花的動作——「有人在做某事」是沒有人物的照片最常見的錯項。
-- ✅ **(B)** 正解。黃色與白色的水仙、橘色菊花都插在灰色的金屬桶裡，桶子擺在木箱上。
-- ❌ **(C)** 逆轉陷阱：手寫價牌就插在花前面（3 for £10、CORNISH DOUBLE DAFFODILS），正是「還掛著」而不是「被拿下」。
-- ❌ **(D)** 畫面裡沒有貨車，也完全沒有搬運的動作；being loaded 是被動進行式，等於憑空生出一個動作。
+<ul>
+  <li>❌ <strong>(A)</strong> 照片裡一個人都沒有，也沒有正在綁花的動作——「有人在做某事」是沒有人物的照片最常見的錯項。</li>
+  <li>✅ <strong>(B)</strong> 正解。黃色與白色的水仙、橘色菊花都插在灰色的金屬桶裡，桶子擺在木箱上。</li>
+  <li>❌ <strong>(C)</strong> 逆轉陷阱：手寫價牌就插在花前面（3 for £10、CORNISH DOUBLE DAFFODILS），正是「還掛著」而不是「被拿下」。</li>
+  <li>❌ <strong>(D)</strong> 畫面裡沒有貨車，也完全沒有搬運的動作；being loaded 是被動進行式，等於憑空生出一個動作。</li>
+</ul>
 
-🔑 沒有人物的照片，答案幾乎都是「東西在哪裡、是什麼狀態」；出現「某人正在做某事」的選項先打個問號。
+<p>🔑 沒有人物的照片，答案幾乎都是「東西在哪裡、是什麼狀態」；出現「某人正在做某事」的選項先打個問號。</p>
 </details>
 
 <h3>照片 2（<code>part1_q2.jpg</code>）</h3><figure class="pic"><img src="photos/part1_q2.jpg" alt="Part 1 照片 2：手作工作檯" decoding="async"></figure>
@@ -146,14 +158,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(C)** A man is working with his hands at a workbench.
+<p>✅ <strong>正解：(C)</strong> A man is working with his hands at a workbench.</p>
 
-- ❌ **(A)** 鎚子只是平放在桌面上，沒有人握著它，畫面裡也沒有椅子——把「工具在旁邊」講成「正在用」是動作錯位。
-- ❌ **(B)** 正好相反：剪刀、鉗子、美工刀全攤在工作檯上，抽屜裡什麼都沒有。
-- ✅ **(C)** 正解。工匠低著頭、雙手正在捏合與對齊那塊紅色材料，桌面就是他的工作檯。
-- ❌ **(D)** 畫面裡只有一個人（只拍到軀幹與雙手），several workers 的人數與事實不符。
+<ul>
+  <li>❌ <strong>(A)</strong> 鎚子只是平放在桌面上，沒有人握著它，畫面裡也沒有椅子——把「工具在旁邊」講成「正在用」是動作錯位。</li>
+  <li>❌ <strong>(B)</strong> 正好相反：剪刀、鉗子、美工刀全攤在工作檯上，抽屜裡什麼都沒有。</li>
+  <li>✅ <strong>(C)</strong> 正解。工匠低著頭、雙手正在捏合與對齊那塊紅色材料，桌面就是他的工作檯。</li>
+  <li>❌ <strong>(D)</strong> 畫面裡只有一個人（只拍到軀幹與雙手），several workers 的人數與事實不符。</li>
+</ul>
 
-🔑 先看「動作有沒有真的在發生」，再看「是誰在做」；工具擺著不等於工具正在被使用。
+<p>🔑 先看「動作有沒有真的在發生」，再看「是誰在做」；工具擺著不等於工具正在被使用。</p>
 </details>
 
 <hr />
@@ -168,13 +182,15 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(B)** It's about a ten-minute walk.
+<p>✅ <strong>正解：(B)</strong> It's about a ten-minute walk.</p>
 
-- ❌ **(A)** Wh- 問句不能用 Yes 回答；而且 fare（車資）與 far 發音相近，是刻意安排的相似音陷阱。
-- ✅ **(B)** 正解。How far 問距離，用「走路十分鐘」回答距離最自然。
-- ❌ **(C)** 第六點在大廳見面是時間與地點，完全沒回答「多遠」。
+<ul>
+  <li>❌ <strong>(A)</strong> Wh- 問句不能用 Yes 回答；而且 fare（車資）與 far 發音相近，是刻意安排的相似音陷阱。</li>
+  <li>✅ <strong>(B)</strong> 正解。How far 問距離，用「走路十分鐘」回答距離最自然。</li>
+  <li>❌ <strong>(C)</strong> 第六點在大廳見面是時間與地點，完全沒回答「多遠」。</li>
+</ul>
 
-🔑 Wh- 問句一開口，就先刪掉所有 Yes／No 開頭的選項。
+<p>🔑 Wh- 問句一開口，就先刪掉所有 Yes／No 開頭的選項。</p>
 </details>
 
 <p><strong>第 4 題</strong>　（陳述句（問題回報））</p>
@@ -186,13 +202,15 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(C)** I'll ask maintenance to restock it this afternoon.
+<p>✅ <strong>正解：(C)</strong> I'll ask maintenance to restock it this afternoon.</p>
 
-- ❌ **(A)** 這是印表機的位置，不是「沒紙了怎麼辦」；只抓到 printer 就選會掉進相關字陷阱。
-- ❌ **(B)** 敘述句不是問句，用 No 回應很突兀；而且把 paper（紙）聽成 print（列印）是相似音設計。
-- ✅ **(C)** 正解。對方回報問題，回應一個「處理動作」（請維修補紙）最合理。
+<ul>
+  <li>❌ <strong>(A)</strong> 這是印表機的位置，不是「沒紙了怎麼辦」；只抓到 printer 就選會掉進相關字陷阱。</li>
+  <li>❌ <strong>(B)</strong> 敘述句不是問句，用 No 回應很突兀；而且把 paper（紙）聽成 print（列印）是相似音設計。</li>
+  <li>✅ <strong>(C)</strong> 正解。對方回報問題，回應一個「處理動作」（請維修補紙）最合理。</li>
+</ul>
 
-🔑 聽到敘述句（不是問句）時，答案通常是「我來處理」或「補充相關資訊」。
+<p>🔑 聽到敘述句（不是問句）時，答案通常是「我來處理」或「補充相關資訊」。</p>
 </details>
 
 <p><strong>第 5 題</strong>　（提議（Shall I…））</p>
@@ -204,13 +222,15 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(A)** Yes, please — one for each director.
+<p>✅ <strong>正解：(A)</strong> Yes, please — one for each director.</p>
 
-- ✅ **(A)** 正解。Shall I… 是「要不要我幫你做」，接受提議就說 Yes, please 並補上需要幾份。
-- ❌ **(B)** 只說明會議在週四，沒有回答「要不要多印」——相關資訊不等於答案。
-- ❌ **(C)** 重複了 print，但講的是影印地點，是同字陷阱；而且對方問的是「額外多印幾份」。
+<ul>
+  <li>✅ <strong>(A)</strong> 正解。Shall I… 是「要不要我幫你做」，接受提議就說 Yes, please 並補上需要幾份。</li>
+  <li>❌ <strong>(B)</strong> 只說明會議在週四，沒有回答「要不要多印」——相關資訊不等於答案。</li>
+  <li>❌ <strong>(C)</strong> 重複了 print，但講的是影印地點，是同字陷阱；而且對方問的是「額外多印幾份」。</li>
+</ul>
 
-🔑 Shall I／Would you like me to 要用「接受」或「婉拒＋理由」回答，不是回答時間地點。
+<p>🔑 Shall I／Would you like me to 要用「接受」或「婉拒＋理由」回答，不是回答時間地點。</p>
 </details>
 
 <p><strong>第 6 題</strong>　（否定敘述句（提出解決））</p>
@@ -222,13 +242,15 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(C)** Let's ask the night shift to help.
+<p>✅ <strong>正解：(C)</strong> Let's ask the night shift to help.</p>
 
-- ❌ **(A)** 否定句用 Yes 回應，語意會變成「對，五點前做不完」卻又接「我數了兩次」，前後矛盾。
-- ❌ **(B)** 時態錯位：對方講的是今天五點前，這個選項拉回上個月，答非所問。
-- ✅ **(C)** 正解。對方說做不完，回應「請夜班來幫忙」是解決方法，最符合對話邏輯。
+<ul>
+  <li>❌ <strong>(A)</strong> 否定句用 Yes 回應，語意會變成「對，五點前做不完」卻又接「我數了兩次」，前後矛盾。</li>
+  <li>❌ <strong>(B)</strong> 時態錯位：對方講的是今天五點前，這個選項拉回上個月，答非所問。</li>
+  <li>✅ <strong>(C)</strong> 正解。對方說做不完，回應「請夜班來幫忙」是解決方法，最符合對話邏輯。</li>
+</ul>
 
-🔑 否定句（don't think）要順著否定走：解法、替代方案，而不是 Yes／No。
+<p>🔑 否定句（don't think）要順著否定走：解法、替代方案，而不是 Yes／No。</p>
 </details>
 
 <hr />
@@ -266,14 +288,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(A)** To report a problem with a print job
+<p>✅ <strong>正解：(A)</strong> To report a problem with a print job</p>
 
-- ✅ **(A)** 正解。他說 navy 印出來 almost black，也就是回報印刷顏色不對。
-- ❌ **(B)** 週四只是客戶自己說的交貨期限，不是他打來的目的。
-- ❌ **(C)** 價錢是客戶問「能不能換紙」之後才提到的，不是他打電話的原因。
-- ❌ **(D)** 亮面紙是既有選項，他只是報價，並沒有「推出新紙張」。
+<ul>
+  <li>✅ <strong>(A)</strong> 正解。他說 navy 印出來 almost black，也就是回報印刷顏色不對。</li>
+  <li>❌ <strong>(B)</strong> 週四只是客戶自己說的交貨期限，不是他打來的目的。</li>
+  <li>❌ <strong>(C)</strong> 價錢是客戶問「能不能換紙」之後才提到的，不是他打電話的原因。</li>
+  <li>❌ <strong>(D)</strong> 亮面紙是既有選項，他只是報價，並沒有「推出新紙張」。</li>
+</ul>
 
-🔑 I'm calling about／I wanted to check with you 後面就是主旨。
+<p>🔑 I'm calling about／I wanted to check with you 後面就是主旨。</p>
 </details>
 
 <p><strong>第 8 題</strong>　What does the man say about the gloss stock?</p>
@@ -285,14 +309,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(B)** It costs slightly more per sheet.
+<p>✅ <strong>正解：(B)</strong> It costs slightly more per sheet.</p>
 
-- ❌ **(A)** 他說 we can（可以做），可見紙有貨，不是缺貨。
-- ✅ **(B)** 正解。gloss costs about forty cents more per sheet。
-- ❌ **(C)** 時間反而更短：中午前確認、週三早上就好，不是多一週。
-- ❌ **(D)** 數量限制完全沒提到；三百張這種小量他照樣接。
+<ul>
+  <li>❌ <strong>(A)</strong> 他說 we can（可以做），可見紙有貨，不是缺貨。</li>
+  <li>✅ <strong>(B)</strong> 正解。gloss costs about forty cents more per sheet。</li>
+  <li>❌ <strong>(C)</strong> 時間反而更短：中午前確認、週三早上就好，不是多一週。</li>
+  <li>❌ <strong>(D)</strong> 數量限制完全沒提到；三百張這種小量他照樣接。</li>
+</ul>
 
-🔑 數字（forty cents）一出現就要記住；選項最愛偷換金額與時間。
+<p>🔑 數字（forty cents）一出現就要記住；選項最愛偷換金額與時間。</p>
 </details>
 
 <p><strong>第 9 題</strong>　What will the man do this afternoon?</p>
@@ -304,14 +330,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(D)** Send two samples by courier
+<p>✅ <strong>正解：(D)</strong> Send two samples by courier</p>
 
-- ❌ **(A)** 重印要等客戶中午前確認，不是他下午自己要做的第一件事。
-- ❌ **(B)** 紙廠完全沒提到，是憑空生出的角色。
-- ❌ **(C)** 確認稿件是客戶（女士）的事，不是他。
-- ✅ **(D)** 正解。客戶要求 courier two samples，他回 I'll send them this afternoon。
+<ul>
+  <li>❌ <strong>(A)</strong> 重印要等客戶中午前確認，不是他下午自己要做的第一件事。</li>
+  <li>❌ <strong>(B)</strong> 紙廠完全沒提到，是憑空生出的角色。</li>
+  <li>❌ <strong>(C)</strong> 確認稿件是客戶（女士）的事，不是他。</li>
+  <li>✅ <strong>(D)</strong> 正解。客戶要求 courier two samples，他回 I'll send them this afternoon。</li>
+</ul>
 
-🔑 問「接下來做什麼」時，最後一兩句的 I'll… 幾乎就是答案，也要分清是誰要做。
+<p>🔑 問「接下來做什麼」時，最後一兩句的 I'll… 幾乎就是答案，也要分清是誰要做。</p>
 </details>
 
 <hr />
@@ -331,14 +359,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(C)** To give guests information about check-out and services
+<p>✅ <strong>正解：(C)</strong> To give guests information about check-out and services</p>
 
-- ❌ **(A)** 接駁車只是其中一項提醒，廣播沒有在推銷或報價。
-- ❌ **(B)** 整段沒有介紹任何員工。
-- ✅ **(C)** 正解。開頭 A few reminders 之後，依序講退房、接駁車、行李與早餐，都是住宿服務資訊。
-- ❌ **(D)** 完全沒有逃生路線、集合地點這類內容。
+<ul>
+  <li>❌ <strong>(A)</strong> 接駁車只是其中一項提醒，廣播沒有在推銷或報價。</li>
+  <li>❌ <strong>(B)</strong> 整段沒有介紹任何員工。</li>
+  <li>✅ <strong>(C)</strong> 正解。開頭 A few reminders 之後，依序講退房、接駁車、行李與早餐，都是住宿服務資訊。</li>
+  <li>❌ <strong>(D)</strong> 完全沒有逃生路線、集合地點這類內容。</li>
+</ul>
 
-🔑 獨白的第一句（A few reminders…）就交代場合與目的。
+<p>🔑 獨白的第一句（A few reminders…）就交代場合與目的。</p>
 </details>
 
 <p><strong>第 11 題</strong>　What should guests do if they need a later check-out?</p>
@@ -350,14 +380,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(B)** Call the front desk before nine
+<p>✅ <strong>正解：(B)</strong> Call the front desk before nine</p>
 
-- ❌ **(A)** noon 是咖啡與糕點的供應終點，不是還鑰匙的時間。
-- ✅ **(B)** 正解。please call the front desk before nine。
-- ❌ **(C)** 沒有換房這回事，只是房間可以多用兩小時。
-- ❌ **(D)** 相反：at no extra charge，是免費延後，選項把免費說成要付費。
+<ul>
+  <li>❌ <strong>(A)</strong> noon 是咖啡與糕點的供應終點，不是還鑰匙的時間。</li>
+  <li>✅ <strong>(B)</strong> 正解。please call the front desk before nine。</li>
+  <li>❌ <strong>(C)</strong> 沒有換房這回事，只是房間可以多用兩小時。</li>
+  <li>❌ <strong>(D)</strong> 相反：at no extra charge，是免費延後，選項把免費說成要付費。</li>
+</ul>
 
-🔑 聽到 at no charge／free 要記下來，選項常反過來寫成要收費。
+<p>🔑 聽到 at no charge／free 要記下來，選項常反過來寫成要收費。</p>
 </details>
 
 <p><strong>第 12 題</strong>　Why should guests allow extra time for the shuttle?</p>
@@ -369,14 +401,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(D)** There is road work near the terminal
+<p>✅ <strong>正解：(D)</strong> There is road work near the terminal</p>
 
-- ❌ **(A)** 班次沒變：every thirty minutes，仍是每半小時一班。
-- ❌ **(B)** 司機沒提到。
-- ❌ **(C)** 上車地點一直是側門（side entrance），沒有改。
-- ✅ **(D)** 正解。Because of road work near the terminal, the journey now takes about forty minutes。
+<ul>
+  <li>❌ <strong>(A)</strong> 班次沒變：every thirty minutes，仍是每半小時一班。</li>
+  <li>❌ <strong>(B)</strong> 司機沒提到。</li>
+  <li>❌ <strong>(C)</strong> 上車地點一直是側門（side entrance），沒有改。</li>
+  <li>✅ <strong>(D)</strong> 正解。Because of road work near the terminal, the journey now takes about forty minutes。</li>
+</ul>
 
-🔑 because of／due to 後面直接接原因，聽到就抄下來。
+<p>🔑 because of／due to 後面直接接原因，聽到就抄下來。</p>
 </details>
 
 <hr />
@@ -390,14 +424,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(C)** remarkably
+<p>✅ <strong>正解：(C)</strong> remarkably</p>
 
-- ❌ **(A)** remarkable 是形容詞，形容詞不能修飾另一個形容詞（clearer）。
-- ❌ **(B)** remark 是動詞／名詞（評論），詞性完全不合。
-- ✅ **(C)** 正解。空格後面是比較級形容詞 clearer，要用副詞來修飾「清楚到什麼程度」。
-- ❌ **(D)** remarked 是過去分詞（被評論），語意與詞性都不通。
+<ul>
+  <li>❌ <strong>(A)</strong> remarkable 是形容詞，形容詞不能修飾另一個形容詞（clearer）。</li>
+  <li>❌ <strong>(B)</strong> remark 是動詞／名詞（評論），詞性完全不合。</li>
+  <li>✅ <strong>(C)</strong> 正解。空格後面是比較級形容詞 clearer，要用副詞來修飾「清楚到什麼程度」。</li>
+  <li>❌ <strong>(D)</strong> remarked 是過去分詞（被評論），語意與詞性都不通。</li>
+</ul>
 
-🔑 空格後面若已經是形容詞，空格就要放副詞：remarkably clear、slightly higher、far better。
+<p>🔑 空格後面若已經是形容詞，空格就要放副詞：remarkably clear、slightly higher、far better。</p>
 </details>
 
 <p><strong>第 14 題</strong>　Anyone ______ a damaged item should contact the service desk within seven days of delivery.</p>
@@ -409,14 +445,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(D)** receiving
+<p>✅ <strong>正解：(D)</strong> receiving</p>
 
-- ❌ **(A)** received 是過去分詞，語意變成「被收到的任何人」，而且被動少了 be 動詞。
-- ❌ **(B)** receives 是有限動詞，前面沒有關係代名詞 who，兩個動詞會打架。
-- ❌ **(C)** to receive 是不定詞，通常表目的或未來，不能這樣直接修飾 Anyone。
-- ✅ **(D)** 正解。receiving＝who receives，現在分詞簡化了關係子句，表示主動「收到的人」。
+<ul>
+  <li>❌ <strong>(A)</strong> received 是過去分詞，語意變成「被收到的任何人」，而且被動少了 be 動詞。</li>
+  <li>❌ <strong>(B)</strong> receives 是有限動詞，前面沒有關係代名詞 who，兩個動詞會打架。</li>
+  <li>❌ <strong>(C)</strong> to receive 是不定詞，通常表目的或未來，不能這樣直接修飾 Anyone。</li>
+  <li>✅ <strong>(D)</strong> 正解。receiving＝who receives，現在分詞簡化了關係子句，表示主動「收到的人」。</li>
+</ul>
 
-🔑 Anyone／Those／People 後面直接接 V-ing＝who＋動詞，是最常見的分詞簡化考法。
+<p>🔑 Anyone／Those／People 後面直接接 V-ing＝who＋動詞，是最常見的分詞簡化考法。</p>
 </details>
 
 <p><strong>第 15 題</strong>　We look forward to ______ your comments on the draft proposal.</p>
@@ -428,14 +466,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(B)** receiving
+<p>✅ <strong>正解：(B)</strong> receiving</p>
 
-- ❌ **(A)** receive 是原形動詞，但 to 在這裡是介系詞，後面不能接原形。
-- ✅ **(B)** 正解。look forward to 的 to 是介系詞，後面接動名詞 receiving。
-- ❌ **(C)** received 是過去分詞，不能當介系詞的受詞。
-- ❌ **(D)** having received 是完成式動名詞，表示「已經收到」，與「期待收到」的未來語意矛盾。
+<ul>
+  <li>❌ <strong>(A)</strong> receive 是原形動詞，但 to 在這裡是介系詞，後面不能接原形。</li>
+  <li>✅ <strong>(B)</strong> 正解。look forward to 的 to 是介系詞，後面接動名詞 receiving。</li>
+  <li>❌ <strong>(C)</strong> received 是過去分詞，不能當介系詞的受詞。</li>
+  <li>❌ <strong>(D)</strong> having received 是完成式動名詞，表示「已經收到」，與「期待收到」的未來語意矛盾。</li>
+</ul>
 
-🔑 look forward to／be used to／object to／in addition to 的 to 都是介系詞，後面一律 V-ing。
+<p>🔑 look forward to／be used to／object to／in addition to 的 to 都是介系詞，後面一律 V-ing。</p>
 </details>
 
 <p><strong>第 16 題</strong>　The new distribution centre is almost twice as ______ as the one it replaced.</p>
@@ -447,14 +487,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(A)** large
+<p>✅ <strong>正解：(A)</strong> large</p>
 
-- ✅ **(A)** 正解。as … as 的中間要用原級形容詞：twice as large as。
-- ❌ **(B)** larger 是比較級，只能搭配 than，不能放進 as … as 的框裡。
-- ❌ **(C)** largely 是副詞（大致上、主要地），不能放在 as … as 中間。
-- ❌ **(D)** largest 是最高級，需要 the，也和 as … as 的結構衝突。
+<ul>
+  <li>✅ <strong>(A)</strong> 正解。as … as 的中間要用原級形容詞：twice as large as。</li>
+  <li>❌ <strong>(B)</strong> larger 是比較級，只能搭配 than，不能放進 as … as 的框裡。</li>
+  <li>❌ <strong>(C)</strong> largely 是副詞（大致上、主要地），不能放在 as … as 中間。</li>
+  <li>❌ <strong>(D)</strong> largest 是最高級，需要 the，也和 as … as 的結構衝突。</li>
+</ul>
 
-🔑 倍數比較的公式是「倍數 ＋ as ＋ 原級 ＋ as」：twice as large as、three times as expensive as。
+<p>🔑 倍數比較的公式是「倍數 ＋ as ＋ 原級 ＋ as」：twice as large as、three times as expensive as。</p>
 </details>
 
 <p><strong>第 17 題</strong>　All quotations are ______ to change without prior notice.</p>
@@ -466,14 +508,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(C)** subject
+<p>✅ <strong>正解：(C)</strong> subject</p>
 
-- ❌ **(A)** be subjected to 是「被施加（某種對待）」，主詞通常是人，且語意為被別人加諸，不適合報價單。
-- ❌ **(B)** subjective 是「主觀的」，和「可能變動」無關。
-- ✅ **(C)** 正解。be subject to＋名詞＝「可能受…影響、以…為準」，是商務文件固定用法。
-- ❌ **(D)** subjecting 是分詞，後面要接受詞，句構不完整。
+<ul>
+  <li>❌ <strong>(A)</strong> be subjected to 是「被施加（某種對待）」，主詞通常是人，且語意為被別人加諸，不適合報價單。</li>
+  <li>❌ <strong>(B)</strong> subjective 是「主觀的」，和「可能變動」無關。</li>
+  <li>✅ <strong>(C)</strong> 正解。be subject to＋名詞＝「可能受…影響、以…為準」，是商務文件固定用法。</li>
+  <li>❌ <strong>(D)</strong> subjecting 是分詞，後面要接受詞，句構不完整。</li>
+</ul>
 
-🔑 be subject to change／be subject to approval 是合約與報價單的固定句；別和 be subjected to（被施加）搞混。
+<p>🔑 be subject to change／be subject to approval 是合約與報價單的固定句；別和 be subjected to（被施加）搞混。</p>
 </details>
 
 <p><strong>第 18 題</strong>　The hotel ______ the conference will be held has reserved forty rooms for our group.</p>
@@ -485,14 +529,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(D)** where
+<p>✅ <strong>正解：(D)</strong> where</p>
 
-- ❌ **(A)** which 是關係代名詞，子句裡 the conference will be held 缺的是「地點」，要寫成 in which 才行。
-- ❌ **(B)** that 同樣是關係代名詞，也不能單獨代替「在該飯店」這個地點副詞。
-- ❌ **(C)** when 指時間，但先行詞 the hotel 是地點。
-- ✅ **(D)** 正解。先行詞是地點、子句缺地點副詞 → where（＝at which）。
+<ul>
+  <li>❌ <strong>(A)</strong> which 是關係代名詞，子句裡 the conference will be held 缺的是「地點」，要寫成 in which 才行。</li>
+  <li>❌ <strong>(B)</strong> that 同樣是關係代名詞，也不能單獨代替「在該飯店」這個地點副詞。</li>
+  <li>❌ <strong>(C)</strong> when 指時間，但先行詞 the hotel 是地點。</li>
+  <li>✅ <strong>(D)</strong> 正解。先行詞是地點、子句缺地點副詞 → where（＝at which）。</li>
+</ul>
 
-🔑 先行詞是地方、後面子句「不缺主詞也不缺受詞」時，用 where；缺受詞才用 which／that。
+<p>🔑 先行詞是地方、後面子句「不缺主詞也不缺受詞」時，用 where；缺受詞才用 which／that。</p>
 </details>
 
 <hr />
@@ -517,14 +563,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(A)** Because
+<p>✅ <strong>正解：(A)</strong> Because</p>
 
-- ✅ **(A)** 正解。後半句是「請先存檔並關閉郵件程式」，前面正是它的原因（系統將無法使用），用 Because 表原因。
-- ❌ **(B)** Although 表讓步（雖然），會變成「雖然系統不能用，還是請你存檔」，邏輯不通。
-- ❌ **(C)** Unless＝if not（除非），語意變成「除非系統不能用」，與事實相反。
-- ❌ **(D)** Meanwhile 是副詞「同時」，不能引導從屬子句，也不能放在句首接一個完整子句再接逗號。
+<ul>
+  <li>✅ <strong>(A)</strong> 正解。後半句是「請先存檔並關閉郵件程式」，前面正是它的原因（系統將無法使用），用 Because 表原因。</li>
+  <li>❌ <strong>(B)</strong> Although 表讓步（雖然），會變成「雖然系統不能用，還是請你存檔」，邏輯不通。</li>
+  <li>❌ <strong>(C)</strong> Unless＝if not（除非），語意變成「除非系統不能用」，與事實相反。</li>
+  <li>❌ <strong>(D)</strong> Meanwhile 是副詞「同時」，不能引導從屬子句，也不能放在句首接一個完整子句再接逗號。</li>
+</ul>
 
-🔑 先判斷兩個子句是因果、讓步還是條件；這裡「系統不能用 → 請先存檔」是因果。
+<p>🔑 先判斷兩個子句是因果、讓步還是條件；這裡「系統不能用 → 請先存檔」是因果。</p>
 </details>
 
 <p><strong>第 20 題</strong>　（語態與否定）填入第 20 格</p>
@@ -536,14 +584,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(C)** will not be moved
+<p>✅ <strong>正解：(C)</strong> will not be moved</p>
 
-- ❌ **(A)** will not move 是主動：信件自己不會搬，主詞 messages 是「被搬」的。
-- ❌ **(B)** do not move 是現在簡單式主動，時態與語態都不對。
-- ✅ **(C)** 正解。messages 是動作的接受者（被搬到新伺服器）→ 被動 will not be moved；後面的 you will need to copy them yourself 也證明它們「不會自動被搬」。
-- ❌ **(D)** are not moving 是現在進行式，講「此刻正在搬」，與週五才要進行的作業不符。
+<ul>
+  <li>❌ <strong>(A)</strong> will not move 是主動：信件自己不會搬，主詞 messages 是「被搬」的。</li>
+  <li>❌ <strong>(B)</strong> do not move 是現在簡單式主動，時態與語態都不對。</li>
+  <li>✅ <strong>(C)</strong> 正解。messages 是動作的接受者（被搬到新伺服器）→ 被動 will not be moved；後面的 you will need to copy them yourself 也證明它們「不會自動被搬」。</li>
+  <li>❌ <strong>(D)</strong> are not moving 是現在進行式，講「此刻正在搬」，與週五才要進行的作業不符。</li>
+</ul>
 
-🔑 先問主詞是「自己做」還是「被做」；被做就要 be＋p.p.，再用後一句的線索確認肯定或否定。
+<p>🔑 先問主詞是「自己做」還是「被做」；被做就要 be＋p.p.，再用後一句的線索確認肯定或否定。</p>
 </details>
 
 <p><strong>第 21 題</strong>　（整句填入）填入第 21 格</p>
@@ -555,14 +605,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(B)** The change affects anyone who reads e-mail on a mobile device.
+<p>✅ <strong>正解：(B)</strong> The change affects anyone who reads e-mail on a mobile device.</p>
 
-- ❌ **(A)** 新伺服器也會放共用資料夾：與下一句「手機、平板要重輸密碼」毫無承接。
-- ✅ **(B)** 正解。下一句正是「如果你用手機或平板收信…」，這句先點出「會影響行動裝置使用者」，語意才連得起來。
-- ❌ **(C)** 列印中斷是另一個話題，下文完全沒提列印。
-- ❌ **(D)** 要求回覆確認與下文（密碼、舊伺服器備援）無關，也不是這段的主題。
+<ul>
+  <li>❌ <strong>(A)</strong> 新伺服器也會放共用資料夾：與下一句「手機、平板要重輸密碼」毫無承接。</li>
+  <li>✅ <strong>(B)</strong> 正解。下一句正是「如果你用手機或平板收信…」，這句先點出「會影響行動裝置使用者」，語意才連得起來。</li>
+  <li>❌ <strong>(C)</strong> 列印中斷是另一個話題，下文完全沒提列印。</li>
+  <li>❌ <strong>(D)</strong> 要求回覆確認與下文（密碼、舊伺服器備援）無關，也不是這段的主題。</li>
+</ul>
 
-🔑 整句填入要看「下一句」：下一句若在講某個族群，答案就是先點出那個族群的那一句。
+<p>🔑 整句填入要看「下一句」：下一句若在講某個族群，答案就是先點出那個族群的那一句。</p>
 </details>
 
 <p><strong>第 22 題</strong>　（介系詞片語）填入第 22 格</p>
@@ -574,14 +626,16 @@
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(D)** prior to
+<p>✅ <strong>正解：(D)</strong> prior to</p>
 
-- ❌ **(A)** in place of＝代替，語意變成「代替週五下午」，不通。
-- ❌ **(B)** instead of＝而不是，後面要接被取代的事物，這裡沒有對比。
-- ❌ **(C)** according to＝根據（某來源），後面通常接文件或人。
-- ✅ **(D)** 正解。prior to＝before，prior to Friday afternoon＝週五下午之前，符合「有問題要趁搬遷前問」。
+<ul>
+  <li>❌ <strong>(A)</strong> in place of＝代替，語意變成「代替週五下午」，不通。</li>
+  <li>❌ <strong>(B)</strong> instead of＝而不是，後面要接被取代的事物，這裡沒有對比。</li>
+  <li>❌ <strong>(C)</strong> according to＝根據（某來源），後面通常接文件或人。</li>
+  <li>✅ <strong>(D)</strong> 正解。prior to＝before，prior to Friday afternoon＝週五下午之前，符合「有問題要趁搬遷前問」。</li>
+</ul>
 
-🔑 prior to／previous to 都是正式文件的 before；空格後面接時間名詞時先想這組。
+<p>🔑 prior to／previous to 都是正式文件的 before；空格後面接時間名詞時先想這組。</p>
 </details>
 
 <hr />
@@ -607,6 +661,7 @@ Registered nonprofit organizations receive 10% off
 the plan fee.
 Cancellation: 30 days' written notice. Deposit: one month.
 </code></pre>
+<p class="swipe">← 左右滑動看完整文件</p>
 <h3>文件 B｜帳單　HARBOUR LANE WORKS — Invoice 2026-0912</h3>
 <pre><code>Member: Northline Design (account 4471)      September 2026
 
@@ -619,6 +674,7 @@ TOTAL DUE .................................   809.00
 
 Payment due by 15 September.
 </code></pre>
+<p class="swipe">← 左右滑動看完整文件</p>
 <h3>文件 C｜電子郵件　To: hello@harbourlaneworks.com　From: Grace Lin, Office Manager, Northline Design　Date: 2 October</h3>
 <pre><code>Subject: Account 4471 - a few questions
 
@@ -642,6 +698,7 @@ costs, we would also like to know the exact figure.
 Best regards,
 Grace Lin
 </code></pre>
+<p class="swipe">← 左右滑動看完整文件</p>
 <p><strong>中文大意</strong>：A 是共享辦公空間的方案網頁：熱桌 180、固定桌 320、私人辦公室 780（2–4 人，含每月 6 小時會議室、100 頁列印；超印每頁 0.05 元、會議室超過每小時 25 元）；一次付清 12 個月可免 50 元註冊費，非營利組織方案費打九折。B 是 Northline Design 九月帳單：辦公室 780＋超印 140 頁 7 元＋超出 4 小時會議室 100 元－非營利折扣 78 元＝809 元，9/15 前付款。C 是該公司辦公室經理 Grace Lin 的來信：想從 11 月起加第四位設計師、問會議室包月十小時有沒有較低費率、要一份把折扣單獨列出的九月帳單 PDF，並問預付一整年的實際金額。</p>
 <p><strong>第 23 題</strong>　What is the purpose of the invoice?</p>
 <ul>
@@ -652,14 +709,16 @@ Grace Lin
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(D)** To request payment for September services
+<p>✅ <strong>正解：(D)</strong> To request payment for September services</p>
 
-- ❌ **(A)** 帳單沒有任何換辦公室或搬遷的內容，換方案是文件 C 才在問。
-- ❌ **(B)** 方案介紹在文件 A，不在帳單裡。
-- ❌ **(C)** 帳單沒有提漲價，也沒有前後期比較。
-- ✅ **(D)** 正解。文件 B 列出九月的辦公室、列印與會議室費用，最後是 TOTAL DUE 809.00，就是請款單。
+<ul>
+  <li>❌ <strong>(A)</strong> 帳單沒有任何換辦公室或搬遷的內容，換方案是文件 C 才在問。</li>
+  <li>❌ <strong>(B)</strong> 方案介紹在文件 A，不在帳單裡。</li>
+  <li>❌ <strong>(C)</strong> 帳單沒有提漲價，也沒有前後期比較。</li>
+  <li>✅ <strong>(D)</strong> 正解。文件 B 列出九月的辦公室、列印與會議室費用，最後是 TOTAL DUE 809.00，就是請款單。</li>
+</ul>
 
-🔑 問「這份文件的目的是什麼」，先找總金額、Due、Please pay 這類字。
+<p>🔑 問「這份文件的目的是什麼」，先找總金額、Due、Please pay 這類字。</p>
 </details>
 
 <p><strong>第 24 題</strong>　How many pages did Northline Design print in September?</p>
@@ -671,14 +730,16 @@ Grace Lin
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(C)** 240
+<p>✅ <strong>正解：(C)</strong> 240</p>
 
-- ❌ **(A)** 100 是方案內含的免費頁數（來自文件 A），不是實際印量。
-- ❌ **(B)** 140 是「超出內含額度」而收費的頁數，只是實際印量的一部分。
-- ✅ **(C)** 正解。方案內含 100 頁（文件 A）＋超印收費 140 頁（文件 B）＝240 頁。
-- ❌ **(D)** 780 是私人辦公室的月費，與列印無關。
+<ul>
+  <li>❌ <strong>(A)</strong> 100 是方案內含的免費頁數（來自文件 A），不是實際印量。</li>
+  <li>❌ <strong>(B)</strong> 140 是「超出內含額度」而收費的頁數，只是實際印量的一部分。</li>
+  <li>✅ <strong>(C)</strong> 正解。方案內含 100 頁（文件 A）＋超印收費 140 頁（文件 B）＝240 頁。</li>
+  <li>❌ <strong>(D)</strong> 780 是私人辦公室的月費，與列印無關。</li>
+</ul>
 
-🔑 帳單只寫「超額」，總量要回方案頁把「內含」加回來——這就是多篇閱讀的交叉計算。
+<p>🔑 帳單只寫「超額」，總量要回方案頁把「內含」加回來——這就是多篇閱讀的交叉計算。</p>
 </details>
 
 <p><strong>第 25 題</strong>　What does the invoice show about the nonprofit discount?</p>
@@ -690,14 +751,16 @@ Grace Lin
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(A)** It was applied to the plan fee only.
+<p>✅ <strong>正解：(A)</strong> It was applied to the plan fee only.</p>
 
-- ✅ **(A)** 正解。帳單明細寫 Nonprofit discount, 10% of plan fee only，金額 78.00 正好是 780 的 10%。
-- ❌ **(B)** 若套用到總額，折扣會是 88.70（887 的 10%），與帳單上的 78.00 不符。
-- ❌ **(C)** 折扣已經列在明細裡並扣掉了，不是沒套用。
-- ❌ **(D)** 本期已扣，不是留到下期。
+<ul>
+  <li>✅ <strong>(A)</strong> 正解。帳單明細寫 Nonprofit discount, 10% of plan fee only，金額 78.00 正好是 780 的 10%。</li>
+  <li>❌ <strong>(B)</strong> 若套用到總額，折扣會是 88.70（887 的 10%），與帳單上的 78.00 不符。</li>
+  <li>❌ <strong>(C)</strong> 折扣已經列在明細裡並扣掉了，不是沒套用。</li>
+  <li>❌ <strong>(D)</strong> 本期已扣，不是留到下期。</li>
+</ul>
 
-🔑 折扣題一定要拿計算機驗算：780 的 10% 是 78，總額的 10% 會是 88.7。
+<p>🔑 折扣題一定要拿計算機驗算：780 的 10% 是 78，總額的 10% 會是 88.7。</p>
 </details>
 
 <p><strong>第 26 題</strong>　According to the e-mail, which of the following does Ms. Lin NOT ask about?</p>
@@ -709,14 +772,16 @@ Grace Lin
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(D)** Changing the building's opening hours
+<p>✅ <strong>正解：(D)</strong> Changing the building's opening hours</p>
 
-- ❌ **(A)** 她有問：想從 11 月起加第四位設計師。
-- ❌ **(B)** 她有問：包月十小時有沒有較低的每小時費率。
-- ❌ **(C)** 她有問：要一份把折扣單獨列出的九月帳單 PDF。
-- ✅ **(D)** 正解。信裡完全沒有提到大樓開放時間；開放時間（8 a.m.–8 p.m.／24 小時）是文件 A 的方案條件，不是她問的問題。
+<ul>
+  <li>❌ <strong>(A)</strong> 她有問：想從 11 月起加第四位設計師。</li>
+  <li>❌ <strong>(B)</strong> 她有問：包月十小時有沒有較低的每小時費率。</li>
+  <li>❌ <strong>(C)</strong> 她有問：要一份把折扣單獨列出的九月帳單 PDF。</li>
+  <li>✅ <strong>(D)</strong> 正解。信裡完全沒有提到大樓開放時間；開放時間（8 a.m.–8 p.m.／24 小時）是文件 A 的方案條件，不是她問的問題。</li>
+</ul>
 
-🔑 NOT 題先把三個「有問到」的選項在信裡畫線，剩下的就是答案。
+<p>🔑 NOT 題先把三個「有問到」的選項在信裡畫線，剩下的就是答案。</p>
 </details>
 
 <p><strong>第 27 題</strong>　What will Ms. Lin most likely do next?</p>
@@ -728,19 +793,21 @@ Grace Lin
 </ul>
 <details><summary>看詳解</summary>
 
-✅ **正解：(A)** Request the annual price
+<p>✅ <strong>正解：(A)</strong> Request the annual price</p>
 
-- ✅ **(A)** 正解。她說若預付一整年能降低成本，想知道「確切金額」，下一步自然是向館方索取年繳報價。
-- ❌ **(B)** 她說辦公室坐得下四個人、想留在同一個方案，沒有要降級到熱桌。
-- ❌ **(C)** 她是要擴編，不是退租。
-- ❌ **(D)** 她要加的是「第四位」設計師，不是第二位；而且那是她自己的招募，不是對館方的下一步。
+<ul>
+  <li>✅ <strong>(A)</strong> 正解。她說若預付一整年能降低成本，想知道「確切金額」，下一步自然是向館方索取年繳報價。</li>
+  <li>❌ <strong>(B)</strong> 她說辦公室坐得下四個人、想留在同一個方案，沒有要降級到熱桌。</li>
+  <li>❌ <strong>(C)</strong> 她是要擴編，不是退租。</li>
+  <li>❌ <strong>(D)</strong> 她要加的是「第四位」設計師，不是第二位；而且那是她自己的招募，不是對館方的下一步。</li>
+</ul>
 
-🔑 問「接下來最可能做什麼」，答案通常是最後一段的條件句（If … would …）所指的行動。
+<p>🔑 問「接下來最可能做什麼」，答案通常是最後一段的條件句（If … would …）所指的行動。</p>
 </details>
 
 <hr />
 <h2>答案表（27 題）</h2>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>題號</th>
@@ -913,12 +980,12 @@ Grace Lin
 <td>她說若預付一整年能降低成本，想知道「確切金額」，下一步自然是向館方索取年繳報價</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>答案分布：A 6／B 6／C 8／D 7。</p>
 <hr />
 <h2>停頓實測（ffmpeg silencedetect, -45dB / 0.45s）</h2>
 <p>合併檔 125 段（71 段語音＋54 段空白），總長 6:55。以下為每一段空白在合併檔裡的實測秒數（不是腳本常數）。</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>空白位置</th>
@@ -1198,11 +1265,12 @@ Grace Lin
 <td>7.82s</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>摘要</strong>：Part 2 題目→選項 2.00–2.06 秒（4 題）、作答 5.01–5.06 秒（4 題）；Part 1 作答 4.99／5.05 秒；Part 3／4 作答 7.82–8.04 秒。</p>
 <hr />
 <h2>圖片來源（CC0／公眾領域）</h2>
-<table>
+<p class="swipe">← 左右滑動看完整欄位</p>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>題</th>
@@ -1225,7 +1293,7 @@ Grace Lin
 <td>StockSnap（stocksnap.io/photo/tools-people-ERNYCFP8I）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>照片僅為練習情境，與 ETS 無關；題目敘述為原創。</p>
 </main>
 <div class="viewsline">瀏覽次數 <span class="vnum" data-views-fallback="7" data-views>—</span></div>
