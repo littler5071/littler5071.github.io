@@ -240,7 +240,7 @@ def build_toeic():
         t = txt(re.search(r"<title>(.*?)</title>", h, re.S).group(1)).split("｜")[0]
         sub = re.search(r'<div class="sub">([^<]+)</div>', h)
         sub_txt = txt(sub.group(1)) if sub else ""
-        nq = len(re.findall(r'class="q" data-q=', h))
+        nq = len(re.findall(r'data-q="[0-9]+"', h))   # 別依賴屬性順序（p6-full 是 data-q 在前）
         has_audio = "audio/" in h
         btn = "題目與詳解（可作答計分）→" if not has_audio else "題目、詳解與音檔 →"
         rows.append((t, sub_txt, nq, d))
@@ -252,7 +252,7 @@ def build_toeic():
     <a class="btn" href="{d}/">{btn}</a>
   </div>""")
     table = "\n".join(
-        f'    <tr><td class="d">{r[0]}</td><td>{r[1]}</td><td>{r[2]} 題</td>'
+        f'    <tr><td class="d">{r[0]}</td><td>{r[1]}</td><td data-label="題數">{r[2]} 題</td>'
         f'<td><a href="{r[3]}/">進入 →</a></td></tr>' for r in rows)
     body = HEAD.format(title="多益英文｜小R頻道",
                        desc="小R頻道的多益英文練習：題目自行撰寫、聲音為語音合成，未使用 ETS 的試題或音檔；附中文詳解與音檔。")
@@ -283,7 +283,7 @@ def build_toeic():
 """ + "\n".join(month_cards) + "\n".join(cards) + f"""
   <h2><span class="dot"></span>每月題組（{len(months)}）</h2>
   <div class="scroll">
-  <table>
+  <table class="tcards">
     <tr><th>月份</th><th>內容</th><th></th></tr>
 """ + "\n".join(
         f'    <tr><td class="d">{d}</td><td>{txt(re.search(r"<title>(.*?)</title>", open(os.path.join(SITE, "toeic", d, "index.html"), encoding="utf-8").read(), re.S).group(1)).split("｜")[0]}</td><td><a href="{d}/">進入 →</a></td></tr>'
@@ -292,7 +292,7 @@ def build_toeic():
   </div>
   <h2><span class="dot"></span>全部題組（{len(rows)}）</h2>
   <div class="scroll">
-  <table>
+  <table class="tcards">
     <tr><th>題組</th><th>內容</th><th>題數</th><th></th></tr>
 {table}
   </table>

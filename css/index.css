@@ -137,3 +137,17 @@ th,td{
   text-align:left;
   vertical-align:top;
 }
+
+@media (min-width:641px){table.tcards td[data-label="題數"]{white-space:nowrap}}
+
+/* 手機：分類頁「全部…」表格轉卡片（td.d＝卡片標題，data-label＝欄位名） */
+@media (max-width:640px){
+  table.tcards,table.tcards tbody{display:block}
+  table.tcards tr{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;background:rgba(255,253,246,.55)}
+  table.tcards tr:first-child{display:none}
+  table.tcards td{display:block;border:0;padding:2px 0;white-space:normal;font-size:14px;line-height:1.6;text-align:left}
+  table.tcards td.d{white-space:normal;color:var(--ink);font-size:15.5px;font-weight:600;line-height:1.5;padding-bottom:4px}
+  table.tcards td[data-label]::before{content:attr(data-label) "：";color:var(--soft);font-size:13px}
+  table.tcards td:last-child{padding-top:9px}
+  table.tcards td a{display:inline-block;border:1px solid rgba(54,78,112,.35);border-radius:8px;padding:12px 14px;margin:0;line-height:1.35}
+}
