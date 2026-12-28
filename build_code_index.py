@@ -11,6 +11,12 @@ import sys
 SITE = sys.argv[1] if len(sys.argv) > 1 else "/home/littler5071/opencode/圖片生成/小R頻道_網站"
 
 ARTICLES = [
+    dict(title="沒登入、沒 OTP，錢卻被轉走：永豐銀 4,176 萬盜轉事件",
+         date="2026/11", length="事件分析", btn="看完整拆解 →",
+         url="sinopac-2026-11/",
+         desc="418 人、427 筆、4,176 萬元。受害客戶沒有登入、沒有收到簡訊驗證碼，錢就被轉走。"
+              "整理時間軸（09:29 第一通電話到 13:47 止住）、三個設計缺陷（可列舉帳號、每筆剛好 10 萬、"
+              "P 開頭集中）、原因分層，以及為什麼專家懷疑這更像測試失控。"),
     dict(title="我故意寫了 20 個弱點，讓 11 個免費資安工具來抓：誰抓到、誰漏掉、涵蓋率多少",
          date="2026/10/30", length="Shorts 1:06＋長片 3:13＋完整對照表",
          url="vulnlab-coverage-2026-10/", video="https://youtu.be/M3CFFc2aHUU",
@@ -129,15 +135,16 @@ def build():
     <span class="tag">{tag}</span><span class="tag" style="color:var(--soft)">{a['length']}</span>
     <h3>{a['title']}</h3>
     <p>{a['desc']}</p>
-    <a class="btn" href="{a['url']}">看文章 →</a>
+    <a class="btn" href="{a['url']}">{a.get('btn', '看文章 →')}</a>
   </div>""")
-        rows.append(f'    <tr><td class="d">{a["date"]}</td><td>{a["title"]}</td>'
-                    f'<td class="d">{a["length"]}</td>'
-                    f'<td><a href="{a["url"]}">看文章 →</a></td></tr>')
+        rows.append(f'    <tr><td class="t-lb" data-label="日期">{a["date"]}</td>'
+                    f'<td class="t-tt">{a["title"]}</td>'
+                    f'<td class="t-lb" data-label="類型">{a["length"]}</td>'
+                    f'<td><a href="{a["url"]}">{a.get("btn", "看文章 →")}</a></td></tr>')
     body = HEAD + "\n".join(cards) + f"""
   <h2><span class="dot"></span>全部文章（{len(ARTICLES)}）</h2>
   <div class="scroll">
-  <table>
+  <table class="tcards">
     <tr><th>日期</th><th>標題</th><th>類型</th><th></th></tr>
 {chr(10).join(rows)}
   </table>

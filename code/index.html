@@ -47,14 +47,14 @@
       四類動作的文章都內嵌了示範影片，照著做就能重現。
     </p>
 </header>
-    <div class="card">
-    <span class="tag">資安</span><span class="meta">2026/11・事件分析</span>
+  <div class="card">
+    <span class="tag">最新</span><span class="tag" style="color:var(--soft)">事件分析</span>
     <h3>沒登入、沒 OTP，錢卻被轉走：永豐銀 4,176 萬盜轉事件</h3>
     <p>418 人、427 筆、4,176 萬元。受害客戶沒有登入、沒有收到簡訊驗證碼，錢就被轉走。整理時間軸（09:29 第一通電話到 13:47 止住）、三個設計缺陷（可列舉帳號、每筆剛好 10 萬、P 開頭集中）、原因分層，以及為什麼專家懷疑這更像測試失控。</p>
     <a class="btn" href="sinopac-2026-11/">看完整拆解 →</a>
   </div>
-<div class="card">
-    <span class="tag">最新</span><span class="tag" style="color:var(--soft)">Shorts 1:06＋長片 3:13＋完整對照表</span>
+  <div class="card">
+    <span class="tag">已上線</span><span class="tag" style="color:var(--soft)">Shorts 1:06＋長片 3:13＋完整對照表</span>
     <h3>我故意寫了 20 個弱點，讓 11 個免費資安工具來抓：誰抓到、誰漏掉、涵蓋率多少</h3>
     <p>CWE 對照實驗：Rust／C#／Python 各植入 SQL 注入、指令注入、路徑穿越、硬編碼憑證、MD5、TLS 驗證關閉，加一個已知漏洞相依，共 20 個弱點。用 syft、grype、trivy、OSV、sbomqs、Semgrep、Bandit、gitleaks、.NET 分析器、Clippy 全跑一輪，並編出 Windows／Linux／ARM64（含 Apple M 系列 Mach-O）。結果：Python 100%、C# 71%、Rust 17%；另有一段「掃描範圍實驗」：C# 只掃原始碼 0 個元件、全目錄 400 個。</p>
     <a class="btn" href="vulnlab-coverage-2026-10/">看文章 →</a>
@@ -119,21 +119,22 @@
     <p>依星星數抓下前 20 名並實際分類：12 個是「清單／學習資源」、5 個是 2025 年之後才出現的 AI 助理專案、只有 2 個是真正會被執行的軟體。結論是星星數量的不是使用量，而是「有多少人想收藏」——所以不要用星星數挑工具。</p>
     <a class="btn" href="github-top20/">看文章 →</a>
   </div>
-  <h2><span class="dot"></span>全部文章（11）</h2>
+  <h2><span class="dot"></span>全部文章（12）</h2>
   <div class="scroll">
-  <table>
+  <table class="tcards">
     <tr><th>日期</th><th>標題</th><th>類型</th><th></th></tr>
-    <tr><td class="d">2026/10/30</td><td>我故意寫了 20 個弱點，讓 11 個免費資安工具來抓：誰抓到、誰漏掉、涵蓋率多少</td><td class="d">Shorts 1:06＋長片 3:13＋完整對照表</td><td><a href="vulnlab-coverage-2026-10/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/10/13</td><td>有哪些公司在用 Rust？公司清單＋熱門專案排行</td><td class="d">清單</td><td><a href="rust/projects/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/10/13</td><td>Rust 最擅長什麼？9 個場景與該用／不該用對照</td><td class="d">整理</td><td><a href="rust/best-for/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/10/12</td><td>Rust：最受推崇的語言，卻只有 14.8% 的人在用——我把數據攤開看</td><td class="d">分析</td><td><a href="rust/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/10/01</td><td>把重複的電腦操作，變成自己會跑的流程</td><td class="d">功能總覽</td><td><a href="rpa-overview/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/10/05</td><td>讓電腦自己開程式、打字，還會「看畫面」找按鈕點下去</td><td class="d">系列 2／5：基本操作</td><td><a href="rpa-basic/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/10/01</td><td>會重複做事的流程，才叫做自動化｜RPAHelper 變數與迴圈實測</td><td class="d">系列 3／5：變數與流程</td><td><a href="rpa-flow/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/10/01</td><td>讓電腦自己執行別的程式、讀寫檔案、擷取畫面｜RPAHelper 實測</td><td class="d">系列 4／5：系統與檔案</td><td><a href="rpa-system/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/10/01</td><td>出錯會自己處理、成功會回報｜RPAHelper 等待與訊息實測</td><td class="d">系列 5／5：等待與訊息</td><td><a href="rpa-wait/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/09/28</td><td>不用寫程式，讓電腦自己批次輸入多筆資料</td><td class="d">示範＋解析</td><td><a href="rpa-demo/">看文章 →</a></td></tr>
-    <tr><td class="d">2026/09/26</td><td>GitHub 星星數最高的 20 個專案：我在它們身上看到的三件事</td><td class="d">分析</td><td><a href="github-top20/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/11</td><td class="t-tt">沒登入、沒 OTP，錢卻被轉走：永豐銀 4,176 萬盜轉事件</td><td class="t-lb" data-label="類型">事件分析</td><td><a href="sinopac-2026-11/">看完整拆解 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/30</td><td class="t-tt">我故意寫了 20 個弱點，讓 11 個免費資安工具來抓：誰抓到、誰漏掉、涵蓋率多少</td><td class="t-lb" data-label="類型">Shorts 1:06＋長片 3:13＋完整對照表</td><td><a href="vulnlab-coverage-2026-10/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/13</td><td class="t-tt">有哪些公司在用 Rust？公司清單＋熱門專案排行</td><td class="t-lb" data-label="類型">清單</td><td><a href="rust/projects/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/13</td><td class="t-tt">Rust 最擅長什麼？9 個場景與該用／不該用對照</td><td class="t-lb" data-label="類型">整理</td><td><a href="rust/best-for/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/12</td><td class="t-tt">Rust：最受推崇的語言，卻只有 14.8% 的人在用——我把數據攤開看</td><td class="t-lb" data-label="類型">分析</td><td><a href="rust/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/01</td><td class="t-tt">把重複的電腦操作，變成自己會跑的流程</td><td class="t-lb" data-label="類型">功能總覽</td><td><a href="rpa-overview/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/05</td><td class="t-tt">讓電腦自己開程式、打字，還會「看畫面」找按鈕點下去</td><td class="t-lb" data-label="類型">系列 2／5：基本操作</td><td><a href="rpa-basic/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/01</td><td class="t-tt">會重複做事的流程，才叫做自動化｜RPAHelper 變數與迴圈實測</td><td class="t-lb" data-label="類型">系列 3／5：變數與流程</td><td><a href="rpa-flow/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/01</td><td class="t-tt">讓電腦自己執行別的程式、讀寫檔案、擷取畫面｜RPAHelper 實測</td><td class="t-lb" data-label="類型">系列 4／5：系統與檔案</td><td><a href="rpa-system/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/10/01</td><td class="t-tt">出錯會自己處理、成功會回報｜RPAHelper 等待與訊息實測</td><td class="t-lb" data-label="類型">系列 5／5：等待與訊息</td><td><a href="rpa-wait/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/09/28</td><td class="t-tt">不用寫程式，讓電腦自己批次輸入多筆資料</td><td class="t-lb" data-label="類型">示範＋解析</td><td><a href="rpa-demo/">看文章 →</a></td></tr>
+    <tr><td class="t-lb" data-label="日期">2026/09/26</td><td class="t-tt">GitHub 星星數最高的 20 個專案：我在它們身上看到的三件事</td><td class="t-lb" data-label="類型">分析</td><td><a href="github-top20/">看文章 →</a></td></tr>
   </table>
   </div>
   <div class="note">
