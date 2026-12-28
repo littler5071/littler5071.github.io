@@ -62,6 +62,11 @@
   }
   a.btn:hover{color:var(--red);border-color:var(--red)}
   a.btn.big{font-size:19px;border-bottom-width:3px}
+  /* 手機：卡片 CTA 改成 44px 高的圓角外框（原本 30px 只靠一條底線、點擊區太小）；桌機維持底線樣式 */
+  @media (max-width:640px){
+    a.btn{padding:11px 15px;border:1.5px solid rgba(54,78,112,.45);border-radius:10px;line-height:1.35;margin:2px 0}
+    a.btn.big{padding:12px 18px}
+  }
   .note{
     margin-top:56px;padding:16px 20px;border:2px dashed var(--line);border-radius:14px;
     color:var(--soft);font-size:14px;background:rgba(255,253,246,.6);

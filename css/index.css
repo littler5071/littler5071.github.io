@@ -84,6 +84,11 @@ a.btn{
   font-size:15.5px;
 }
 a.btn:hover{color:var(--red);border-color:var(--red)}
+/* 手機：卡片 CTA 改成 44px 高的圓角外框（原本 30px 只靠一條底線、點擊區太小）；桌機維持底線樣式 */
+@media (max-width:640px){
+  a.btn{padding:11px 15px;border:1.5px solid rgba(54,78,112,.45);border-radius:10px;line-height:1.35;margin:2px 0}
+  a.btn.big{padding:12px 18px}
+}
 body{
   margin:0;
   background:var(--paper);
