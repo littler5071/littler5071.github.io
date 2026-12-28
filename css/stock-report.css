@@ -131,11 +131,11 @@
 :root{
   --paper:#f6f1e6;
   --ink:#4a4640;
-  --soft:#78706a;
+  --soft:#6d665f;
   --line:#d9d1c2;
   --red:#bf4a3a;
   --blue:#364e70;
-  --leaf:#2f8f63;
+  --leaf:#1f6e4b;
 }
 @media (max-width:430px){.anconcl{font-size:17.9px} .anpts{font-size:16.2px}}
 a.chartlink{display:block;line-height:0}
