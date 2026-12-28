@@ -59,7 +59,7 @@
   vertical-align:2px;
 }
 .mk-l{color:var(--blue)}
-.mk-o{color:#8a6d1f}
+.mk-o{color:#7a5e12}
 .nl{
   display:flex;
   flex-wrap:wrap;
@@ -80,10 +80,9 @@
   border:1.2px solid currentColor;
   border-radius:999px;
   padding:0 5px;
-  opacity:.85;
 }
 .nl a i.mk-l{color:var(--blue)}
-.nl a i.mk-o{color:#8a6d1f}
+.nl a i.mk-o{color:#7a5e12}
 .nl a:hover{color:var(--red);border-color:var(--red)}
 .note{
   border:2px dashed var(--line);
