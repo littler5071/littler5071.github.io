@@ -44,6 +44,6 @@
   padding:10px 12px;border-radius:9px;color:#26221e;text-decoration:none;
   font-size:15.5px;white-space:nowrap}
 .hdrop a:hover,.hdrop a:focus{background:#f1ece1}
-.hdrop a em{font-style:normal;font-size:11.5px;color:#8a8279}
+.hdrop a em{font-style:normal;font-size:11.5px;color:#6d665f}
 .hdrop a.ext span::after{content:"↗";margin-left:5px;font-size:11px;opacity:.6}
 @media(max-width:640px){.hdrop a{font-size:15px;padding:11px 13px}}

@@ -53,16 +53,20 @@ def asset_ver(name):
 
 VIEWS_CSS = """  /* hermesviews（瀏覽次數） */
   .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
-        border-top:2px dashed #d9d1c2;font-size:13px;color:#78706a}
+        border-top:2px dashed #d9d1c2;font-size:13px;color:#6d665f}
   .viewsline .vnum{color:#364e70}
-  .viewsline .vnum.vnum-on{color:#bf4a3a}
-  .viewsline .vnum.vnum-off{color:#78706a}
+  .viewsline .vnum.vnum-on{color:#b03a2e}
+  .viewsline .vnum.vnum-off{color:#6d665f}
 """
 # 清掉先前注入的樣式（含舊版寫死的 nav CSS）。只刪到注入區塊自己的最後一行，
 # 不能寫成「刪到 </style> 之前」——產生器會在注入樣式之後追加自己的 CSS，那樣會把頁面樣式全刪掉。
 # 尾端的 \n? 一定要吃：否則每次執行都會多留一個空行（不冪等）。
 _TAIL = re.escape(VIEWS_CSS.rstrip().splitlines()[-1].strip())
-OLD_CSS_RE = re.compile(r"[ \t]*/\* hermes(?:nav|views)[^\n]*\n?.*?" + _TAIL + r"\n?", re.S)
+# 色值也算雜湊的一部分會讓「改了顏色卻清不掉舊區塊」：舊頁的尾巴還是舊色，_TAIL 比對不到
+# → n_css=0、`.viewsline{` 還在 → 新樣式不注入（只換了 nav.css?v=，頁面顏色沒變）。
+# 所以尾巴用「哪一列」認，不用字面值認。
+_TAIL_RE = re.compile(r"\.viewsline \.vnum\.vnum-off\{color:#[0-9a-fA-F]{3,6}\}").pattern
+OLD_CSS_RE = re.compile(r"[ \t]*/\* hermes(?:nav|views)[^\n]*\n?.*?" + _TAIL_RE + r"\n?", re.S)
 
 SNAP = {}
 _snapfile = os.path.join(SITE, "views_snapshot.json")

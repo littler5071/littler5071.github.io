@@ -46,10 +46,10 @@ HEAD = """<!DOCTYPE html>
   .meta{{color:var(--soft);font-size:13.5px}}
 /* hermesviews（瀏覽次數） */
   .viewsline{{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
-        border-top:2px dashed #d9d1c2;font-size:13px;color:#78706a}}
+        border-top:2px dashed #d9d1c2;font-size:13px;color:#6d665f}}
   .viewsline .vnum{{color:#364e70}}
-  .viewsline .vnum.vnum-on{{color:#bf4a3a}}
-  .viewsline .vnum.vnum-off{{color:#78706a}}
+  .viewsline .vnum.vnum-on{{color:#b03a2e}}
+  .viewsline .vnum.vnum-off{{color:#6d665f}}
 </style>
 <link rel="stylesheet" href="../nav.css?v=73b4d013">
 <script defer src="../nav.js?v=4b28034a"></script>
