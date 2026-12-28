@@ -127,9 +127,9 @@ def build_stock():
             '<strong>盤中是快照、不是收盤定案。</strong></p>'
             '<a class="btn" href="' + d + '/">盤中逐檔快照 →</a></div>')
         irows_by_day.setdefault(day, []).append(
-            '    <tr><td class="d" style="padding-left:26px">↳ 盤中快照</td>'
-            '<td>' + idx + '　' + chg + '（' + snap_t + '）</td>'
-            '<td>候選池 ' + breadth + '</td>'
+            '    <tr><td class="d subd">↳ 盤中快照<span class="monly">（' + label + '）</span></td>'
+            '<td data-label="加權指數">' + idx + '　' + chg + '（' + snap_t + '）</td>'
+            '<td data-label="候選池"><span class="dword">候選池 </span>' + breadth + '</td>'
             '<td><a href="' + d + '/">盤中逐檔快照 →</a></td></tr>')
 
     # 建立「日期 → 卡片」對應（同一天：收盤卡在前、盤中快照在後），再依日期「新 → 舊」排出，
@@ -145,7 +145,8 @@ def build_stock():
         cards_ordered.extend(by_day[day])
 
     def _drow(r):
-        return (f'    <tr><td class="d">{r[0]}</td><td>{r[1]}</td><td>{r[3] or "—"}</td>'
+        return (f'    <tr><td class="d">{r[0]}</td><td data-label="加權指數">{r[1]}</td>'
+                f'<td data-label="五項全滿足">{r[3] or "—"}</td>'
                 f'<td><a href="{r[4]}/">逐檔分析 →</a></td></tr>')
 
     table = chr(10).join([x for r in rows for x in ([_drow(r)] + irows_by_day.get(r[4], []))])
@@ -197,7 +198,7 @@ def build_stock():
 """ + "\n".join(cards_ordered) + f"""
   <h2><span class="dot"></span>全部觀察紀錄（{len(rows)} 個交易日）</h2>
   <div class="scroll">
-  <table>
+  <table class="tcards">
     <tr><th>資料日</th><th>加權指數</th><th>五項全滿足</th><th></th></tr>
 {table}
   </table>

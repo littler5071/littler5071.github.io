@@ -125,6 +125,11 @@ td a{
   white-space:nowrap;
 }
 td.d{white-space:nowrap;color:var(--soft)}
+td.subd{padding-left:26px}
+td.t-lb{white-space:nowrap;color:var(--soft)}
+td.t-tt{color:var(--ink)}
+/* 只在手機卡片版出現的字（盤中快照的日期）；桌機表格不需要重複日期 */
+.monly{display:none}
 th{
   background:rgba(255,253,246,.9);
   font-weight:400;
@@ -147,6 +152,12 @@ th,td{
   table.tcards tr:first-child{display:none}
   table.tcards td{display:block;border:0;padding:2px 0;white-space:normal;font-size:14px;line-height:1.6;text-align:left}
   table.tcards td.d{white-space:normal;color:var(--ink);font-size:15.5px;font-weight:600;line-height:1.5;padding-bottom:4px}
+  /* td.t-tt＝卡片標題（長標題欄）、td.t-lb＝欄位值（配 data-label 前綴）、td.subd＝同日盤中快照子列 */
+  table.tcards td.t-tt{color:var(--ink);font-size:15.5px;font-weight:600;line-height:1.5;padding-bottom:4px}
+  table.tcards td.t-lb{white-space:normal;color:var(--ink)}
+  table.tcards td.subd{padding-left:0;font-size:14px;font-weight:600}
+  table.tcards .monly{display:inline}
+  table.tcards .dword{display:none}
   table.tcards td[data-label]::before{content:attr(data-label) "：";color:var(--soft);font-size:13px}
   table.tcards td:last-child{padding-top:9px}
   table.tcards td a{display:inline-block;border:1px solid rgba(54,78,112,.35);border-radius:8px;padding:12px 14px;margin:0;line-height:1.35}

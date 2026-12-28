@@ -259,8 +259,8 @@ def build():
     <p>{html.escape(a['desc'])}</p>
     <a class="btn" href="{a['url']}">看報告 →</a>
   </div>""")
-        rows.append(f'    <tr><td class="d">{a["date"]}</td><td>{html.escape(a["title"])}</td>'
-                    f'<td class="d">{a["length"]}</td><td><a href="{a["url"]}">看報告 →</a></td></tr>')
+        rows.append(f'    <tr><td class="t-lb" data-label="上線日">{a["date"]}</td><td class="t-tt">{html.escape(a["title"])}</td>'
+                    f'<td class="t-lb" data-label="長度">{a["length"]}</td><td><a href="{a["url"]}">看報告 →</a></td></tr>')
     for i, v in enumerate(VIDEOS):
         tag = "最新" if (i == 0 and not ARTICLES) else "已上線"
         cards.append(f"""  <div class="card">
@@ -269,12 +269,12 @@ def build():
     <p>{html.escape(v['desc'])}</p>
     <a class="btn" href="{v['url']}">看影片 →</a>
   </div>""")
-        rows.append(f'    <tr><td class="d">{v["date"]}</td><td>{html.escape(v["title"])}</td>'
-                    f'<td class="d">{v["length"]}</td><td><a href="{v["url"]}">看影片 →</a></td></tr>')
+        rows.append(f'    <tr><td class="t-lb" data-label="上線日">{v["date"]}</td><td class="t-tt">{html.escape(v["title"])}</td>'
+                    f'<td class="t-lb" data-label="長度">{v["length"]}</td><td><a href="{v["url"]}">看影片 →</a></td></tr>')
     body = HEAD.format() + "\n".join(cards) + f"""
   <h2><span class="dot"></span>全部影片與報告（{len(ARTICLES) + len(VIDEOS)}）</h2>
   <div class="scroll">
-  <table>
+  <table class="tcards">
     <tr><th>上線日</th><th>影片／報告</th><th>長度</th><th></th></tr>
 {chr(10).join(rows)}
   </table>
