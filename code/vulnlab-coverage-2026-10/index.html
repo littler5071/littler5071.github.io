@@ -9,10 +9,10 @@
 <style>
   .grid{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
   .grid th,.grid td{border-bottom:1px dashed var(--line);padding:8px 6px;text-align:left}
-  .grid th{color:#78706a;font-weight:600;white-space:nowrap}
-  .grid td.c{text-align:center;font-weight:800;color:#c2452d}
+  .grid th{color:#6d665f;font-weight:600;white-space:nowrap}
+  .grid td.c{text-align:center;font-weight:800;color:#b03a2e}
   .grid td.num,.grid td.tool{white-space:nowrap;font-variant-numeric:tabular-nums}
-  .grid td.note{font-size:12.5px;color:#78706a}
+  .grid td.note{font-size:12.5px;color:#6d665f}
   .grid.wide{font-size:12.5px;width:100%;table-layout:fixed}
   .grid.wide th,.grid.wide td{white-space:normal;word-break:break-word;padding:6px 4px}
   .grid.wide th:nth-child(1),.grid.wide td:nth-child(1){width:28px}
@@ -25,11 +25,11 @@
   ol.wlist{list-style:none;padding:0;margin:16px 0;counter-reset:w}
   ol.wlist li{counter-increment:w;background:#fff;border:1px solid var(--line);border-radius:14px;
         padding:12px 14px;margin:0 0 10px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;
-        border-left:6px solid #c2452d}
+        border-left:6px solid #b03a2e}
   ol.wlist li.hit{border-left-color:#2e7d5b}
   ol.wlist li.part{border-left-color:#b8860b}
   ol.wlist .top{font-size:15px;font-weight:800;color:#1e1e1e}
-  ol.wlist .top .idx{display:inline-block;min-width:26px;color:#c2452d}
+  ol.wlist .top .idx{display:inline-block;min-width:26px;color:#b03a2e}
   ol.wlist .top .chip{font-size:11.5px;font-weight:700;background:#efece3;color:#5f5a52;
         border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
   ol.wlist .name{font-size:14.5px;color:#2b2b2b;margin-top:2px}
@@ -44,7 +44,7 @@
   }
   .nums{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
   .nums th,.nums td{border-bottom:1px dashed var(--line);padding:9px 8px;text-align:left}
-  .nums th{color:#78706a;font-weight:600;white-space:nowrap}
+  .nums th{color:#6d665f;font-weight:600;white-space:nowrap}
   @media (max-width:560px){
     .nums{font-size:13.5px}
     .nums th,.nums td{padding:7px 6px;white-space:nowrap}
@@ -53,12 +53,13 @@
   }
   .nums td.num{font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
   .video-slot{background:#1c1f24;color:#c9d3e0;border-radius:18px;padding:22px;text-align:center;margin:18px 0 26px}
+  .video-slot a{color:#9fc7ff;text-decoration:underline}
   .video-slot b{color:#fff;font-size:18px;display:block;margin:0 0 12px}
   .video-slot .frame{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;margin:0 auto}
   .video-slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-  .quote{border-left:5px solid #c2452d;padding:6px 0 6px 18px;color:#4a4640;font-size:17px;line-height:1.9;margin:22px 0}
+  .quote{border-left:5px solid #b03a2e;padding:6px 0 6px 18px;color:#4a4640;font-size:17px;line-height:1.9;margin:22px 0}
   .tldr{background:#fffdf7;border:2px solid var(--line);border-radius:18px;padding:18px 22px;margin:18px 0}
-  .tldr b{color:#c2452d}
+  .tldr b{color:#b03a2e}
   .src{font-size:14px;color:#5f5a52;line-height:2}
   .src a{color:#364e70}
   .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
@@ -254,7 +255,7 @@
     <tr><td>flawfinder 2.0.20</td><td>—</td><td>—</td><td>—</td><td><b>50%</b></td><td><b>67%</b></td><td>1</td></tr>
     <tr><td>ASan／UBSan（執行期）</td><td>—</td><td>—</td><td>—</td><td>17%</td><td>17%</td><td>0</td></tr>
     <tr><td>SCA（grype／trivy／OSV）</td><td>17%</td><td>14%</td><td>14%</td><td>0%</td><td>0%</td><td>0</td></tr>
-  </table></div><p class="muted" style="font-size:12.5px;color:#78706a;margin:-6px 0 10px">← 表格可左右滑動 →</p>
+  </table></div><p class="muted" style="font-size:12.5px;color:#6d665f;margin:-6px 0 10px">← 表格可左右滑動 →</p>
   <p class="quote">唯一每個語言都能命中的類型，是「相依套件漏洞」——但 C／C++ 例外，它們沒有套件管理器，syft 對執行檔回傳 0 元件。這也是為什麼 CRA 把 SBOM 寫成硬性要求——它是目前唯一可靠的自動化防線。</p>
 
   <h2>十一、結論：CRA 要的是三件套，不是一個神器</h2>
