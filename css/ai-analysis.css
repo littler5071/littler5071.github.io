@@ -49,6 +49,9 @@ a.back{
   border-bottom:1.5px solid currentColor;
   color:var(--blue);
 }
+/* 返回連結：擴大命中框到 ≥44px（視覺與版位不變） */
+a.back{position:relative}
+a.back::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}
 body{
   margin:0;
   background:var(--paper);

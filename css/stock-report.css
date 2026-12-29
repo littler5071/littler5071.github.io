@@ -28,6 +28,9 @@
   border-bottom:1.5px solid currentColor;
   color:var(--blue);
 }
+/* 返回連結：擴大命中框到 ≥44px（視覺與版位不變） */
+.back{position:relative}
+.back::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}
 .big.dn{color:var(--leaf)}
 .big.up{color:var(--red)}
 .box{

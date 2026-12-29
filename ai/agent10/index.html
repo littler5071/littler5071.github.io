@@ -15,6 +15,9 @@
   .wrap{max-width:900px;margin:0 auto;padding:38px 20px 80px}
   a.back{display:inline-block;margin-bottom:8px;font-size:14.5px;text-decoration:none;
          border-bottom:1.5px solid currentColor;color:var(--blue)}
+/* 返回連結：擴大命中框到 ≥44px（視覺與版位不變） */
+a.back{position:relative}
+a.back::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}
   h1{font-size:clamp(25px,4.6vw,36px);margin:8px 0 6px;text-align:center;line-height:1.4}
   .sub{text-align:center;color:var(--blue);margin-bottom:6px}
   .meta{text-align:center;color:var(--soft);font-size:13.5px;margin-bottom:20px}
