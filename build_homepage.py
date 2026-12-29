@@ -205,6 +205,11 @@ EXTRA_CSS = """  /* 首頁：每個分類放最新 2 則 */
   .mktline{font-size:14.5px;color:var(--blue);margin:2px 0 12px;line-height:1.6}
   .mktline .dim{color:var(--soft);font-size:13px}
   .foot{text-align:center;color:var(--soft);font-size:14px;margin-top:34px}
+  /* 手機：首頁「全部…→」、同日盤中快照、頻道連結的點擊區（視覺不變，命中框 16～19px → 44px+） */
+  @media (max-width:640px){
+    h2 .more a, .same-day a, .foot a{position:relative}
+    h2 .more a::after, .same-day a::after, .foot a::after{content:"";position:absolute;left:-6px;right:-6px;top:-14px;bottom:-14px}
+  }
 """
 
 
