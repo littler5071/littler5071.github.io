@@ -33,6 +33,13 @@
   .viewsline .vnum{color:#364e70}
   .viewsline .vnum.vnum-on{color:#b03a2e}
   .viewsline .vnum.vnum-off{color:#6d665f}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:640px){
+    .nums{font-size:13.5px}
+    .nums th,.nums td{padding:7px 5px}
+    .nums th,.nums td:first-child{white-space:normal}
+    .nums td:first-child{overflow-wrap:anywhere;min-width:7em}
+    .nums code{overflow-wrap:anywhere}}
 </style>
 <!-- hermes-seo -->
 <link rel="canonical" href="https://littler5071.github.io/ai/host-self-check/">
@@ -85,6 +92,7 @@
   </p>
 
   <h2>先說結論：五個檢查，五個都中</h2>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>檢查</th><th>一行指令</th><th>我這台實測</th></tr>
     <tr><td>防火牆假開啟</td><td><code>grep ENABLED /etc/ufw/ufw.conf</code></td><td><code>ENABLED=no</code>，服務 active 但規則是空的</td></tr>
@@ -93,6 +101,7 @@
     <tr><td>桌面被砍</td><td><code>systemctl is-active systemd-oomd</code></td><td>active，18:56 整個 session 被砍</td></tr>
     <tr><td>重開機就消失</td><td><code>systemctl --user is-enabled &lt;name&gt;</code></td><td>面板重啟 135 次（搶同一個埠）</td></tr>
   </table>
+  </div>
 
   <h2>檢查 1：防火牆「假開啟」</h2>
   <div class="step">
@@ -179,6 +188,7 @@ $ systemctl --user show hermes-dashboard -p NRestarts --value
   </div>
 
   <h2>五個數字（影片與這篇文章共用）</h2>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>數字</th><th>意義</th></tr>
     <tr><td>0.36 秒 / 135 秒</td><td>假陽性 vs 真實跨機 timeout</td></tr>
@@ -187,6 +197,7 @@ $ systemctl --user show hermes-dashboard -p NRestarts --value
     <tr><td>135 次</td><td>面板 systemd 重啟次數（搶埠造成）</td></tr>
     <tr><td>7.8 GB</td><td>swap 加倍後的總量；swappiness 20</td></tr>
   </table>
+  </div>
 
   <h2>這台機器現在的狀態</h2>
   <div class="step">

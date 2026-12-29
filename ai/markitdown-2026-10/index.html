@@ -37,6 +37,13 @@
   .viewsline .vnum{color:#364e70}
   .viewsline .vnum.vnum-on{color:#b03a2e}
   .viewsline .vnum.vnum-off{color:#6d665f}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:640px){
+    .nums{font-size:13.5px}
+    .nums th,.nums td{padding:7px 5px}
+    .nums th,.nums td:first-child{white-space:normal}
+    .nums td:first-child{overflow-wrap:anywhere;min-width:7em}
+    .nums code{overflow-wrap:anywhere}}
 </style>
 <!-- hermes-seo -->
 <link rel="canonical" href="https://littler5071.github.io/ai/markitdown-2026-10/">
@@ -69,6 +76,7 @@
   <h2>一、它是什麼</h2>
   <p>MarkItDown 由微軟 AutoGen 團隊開源，目前版本 <b>0.1.9</b>。它的工作很單純：讀檔、抽出文字、整理成 Markdown，輸出的內容可以直接餵給語言模型，或放進 Obsidian 這類筆記軟體。它<b>不做 OCR、不做排版還原、也不描述圖片內容</b>，定位是「批次轉檔工具」，不是「閱讀器」。</p>
 
+  <div class="tscroll">
   <table class="nums">
     <tr><th>項目</th><th>內容</th></tr>
     <tr><td>版本</td><td>0.1.9（測試環境：Python 3.12 虛擬環境）</td></tr>
@@ -76,8 +84,10 @@
     <tr><td>主要依賴</td><td>pdfminer.six、mammoth、openpyxl、pandas、python-pptx、magika</td></tr>
     <tr><td>安裝</td><td><code>uv pip install 'markitdown[all]'</code></td></tr>
   </table>
+  </div>
 
   <h2>二、實測結果：哪些真的好用</h2>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>格式</th><th>結果</th><th>轉出內容</th></tr>
     <tr><td>DOCX</td><td>可用</td><td>標題層級、段落、表格都正確</td></tr>
@@ -92,6 +102,7 @@
     <tr><td>圖片</td><td><b>空</b></td><td>輸出 0 字元，沒有 OCR</td></tr>
     <tr><td>YouTube</td><td><b>失敗</b></td><td>只回傳頁面導覽文字，抓不到逐字稿</td></tr>
   </table>
+  </div>
 
   <h2>三、三個坑</h2>
 
@@ -99,12 +110,14 @@
     <h3><span class="no">坑 1</span>中文 PDF：字變成康熙部首</h3>
     <p class="sym">斗 U+6597 → U+2F43</p>
     <p>我拿自己做的中文 PDF（Chrome 產生、標題「北斗二日遊・大字版」）去轉，輸出變成「北⽃⼆⽇遊・⼤字版」——畫面上幾乎看不出差別，但那幾個字其實是<b>康熙部首區</b>的碼位，不是一般漢字。</p>
+    <div class="tscroll">
     <table class="nums">
       <tr><th>原本的字</th><th>轉出變成</th></tr>
       <tr><td>斗（U+6597）</td><td>U+2F43</td></tr>
       <tr><td>大（U+5927）</td><td>U+2F24</td></tr>
       <tr><td>日（U+65E5）</td><td>U+2F47</td></tr>
     </table>
+    </div>
     <div class="warn">影響：中文搜尋完全搜不到、AI 讀到的是部首不是那個字、比對與翻譯都會歪。</div>
     <div class="fix"><b>原因不是檔案壞掉。</b> Chrome 產生 PDF 時只嵌入用到的字型子集，而把字形對應回 Unicode 的對照表（ToUnicode）並不完整；工具遇到對不上的字，只好退回部首碼位。同一份內容的原始 HTML 轉起來完全正常。</div>
     <pre><span class="c"># 一招驗證：轉出的檔案裡有沒有部首字</span>
@@ -129,15 +142,18 @@ pdftotext -layout 檔案.pdf -   <span class="c"># 中文正常</span></pre>
   </div>
 
   <h2>四、速度實測</h2>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>項目</th><th>結果</th></tr>
     <tr><td>2.2 MB 英文 PDF</td><td>3.5 秒</td></tr>
     <tr><td>4 個檔案批次（PDF／DOCX／XLSX／CSV）</td><td>6.7 秒</td></tr>
     <tr><td>中文 PDF 的副作用</td><td>stderr 會噴上百行 <code>Could not get FontBBox</code> 警告</td></tr>
   </table>
+  </div>
   <p class="quote">速度沒問題——但中文 PDF 轉得再快，轉出來是錯的字，快也沒有意義。</p>
 
   <h2>五、怎麼選（決策表）</h2>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>情境</th><th>用什麼</th><th>為什麼</th></tr>
     <tr><td>中文 PDF</td><td><code>pdftotext</code> 或系統內建讀取</td><td>沒有異體字問題，實測正常</td></tr>
@@ -145,6 +161,7 @@ pdftotext -layout 檔案.pdf -   <span class="c"># 中文正常</span></pre>
     <tr><td>Office 檔、EPUB、ZIP、HTML</td><td>MarkItDown</td><td>批次最省事，格式保留最好</td></tr>
     <tr><td>一般網頁</td><td>直接抓取工具（如 web_extract）</td><td>不需要多繞一層轉檔</td></tr>
   </table>
+  </div>
 
   <h2>六、我做的包裝指令：mdit</h2>
   <p>原生 CLI 一次只能轉一個檔案，批次很麻煩，所以我寫了一個包裝指令：</p>
@@ -162,6 +179,7 @@ mdit ~/Documents/報告
   <p>批次輸出會<b>保留原始副檔名</b>（<code>報表.xlsx.md</code>），避免同名不同格式互相覆蓋；轉換過程的警告一律導到 <code>/dev/null</code>，畫面只留結果。</p>
 
   <h2>七、檢查清單</h2>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>#</th><th>動作</th></tr>
     <tr><td>1</td><td>中文 PDF：改用 <code>pdftotext</code>，或轉完先 <code>grep -P '\x{2F43}'</code> 驗一下</td></tr>
@@ -170,6 +188,7 @@ mdit ~/Documents/報告
     <tr><td>4</td><td>Office 檔批次：用 MarkItDown，記得保留原副檔名</td></tr>
     <tr><td>5</td><td>要餵 AI 之前：先抽 3～5 行唸得出來，確認文字沒被換掉</td></tr>
   </table>
+  </div>
 
   <div class="video-slot">
     <b>影片解說：長片版</b>

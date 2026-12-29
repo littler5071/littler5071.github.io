@@ -31,6 +31,13 @@
   .viewsline .vnum{color:#364e70}
   .viewsline .vnum.vnum-on{color:#b03a2e}
   .viewsline .vnum.vnum-off{color:#6d665f}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:640px){
+    .nums{font-size:13.5px}
+    .nums th,.nums td{padding:7px 5px}
+    .nums th,.nums td:first-child{white-space:normal}
+    .nums td:first-child{overflow-wrap:anywhere;min-width:7em}
+    .nums code{overflow-wrap:anywhere}}
 </style>
 <!-- hermes-seo -->
 <link rel="canonical" href="https://littler5071.github.io/ai/rust-ai-2026-10/">
@@ -89,6 +96,7 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
 <span class="c"># 再自行換算成百分比</span></pre>
 
   <h2>三、六個硬證據（實測佔比）</h2>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>專案</th><th>Rust 佔比</th><th>這是什麼</th></tr>
     <tr><td>openai/codex</td><td class="num">97.2%</td><td>OpenAI 的 Codex CLI 代理工具（Python 只剩 2.1%）</td></tr>
@@ -98,6 +106,7 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
     <tr><td>huggingface/candle</td><td class="num">75.3%</td><td>Hugging Face 的 Rust 機器學習框架（另有 CUDA 9.1%、Metal 6.1%）</td></tr>
     <tr><td>pola-rs/polars</td><td class="num">62.0%</td><td>Rust 核心的 DataFrame，常被拿來取代 pandas</td></tr>
   </table>
+  </div>
   <p>再加上兩個「不是程式碼佔比、但更關鍵」的事實：</p>
   <ul>
     <li><b>OpenAI 在 2026 年 3 月宣布收購 Astral</b>（uv、Ruff、ty 的開發團隊），官方新聞稿寫明要把這些工具整合進 Codex 生態。</li>
@@ -106,6 +115,7 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
 
   <h2>四、反向驗證：如果「都在轉」，龍頭不會是 0%</h2>
   <p>只列對自己有利的數據不算證明，所以我又查了對照組——<b>PyTorch</b>，AI 模型訓練的事實標準：</p>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>語言</th><th>佔比</th><th>說明</th></tr>
     <tr><td>Python</td><td class="num">66.3%</td><td>模型定義、訓練腳本、整個研究生態</td></tr>
@@ -113,19 +123,23 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
     <tr><td>CUDA</td><td class="num">2.5%</td><td>GPU kernel</td></tr>
     <tr><td>Rust</td><td class="num zero">0%</td><td>完全沒有</td></tr>
   </table>
+  </div>
   <p class="quote">PyTorch 的 repo 裡，Rust 一行都沒有。如果「AI 公司都在轉 Rust」講的是模型本身，這個數字不會長這樣。</p>
 
   <h2>五、那為什麼大家一直說 Rust？</h2>
   <p>因為 Rust 解決的是 AI 產品<b>上線之後</b>才會痛的三件事：</p>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>痛點</th><th>Python 的問題</th><th>Rust 的做法</th></tr>
     <tr><td>延遲</td><td>垃圾回收（GC）造成偶發停頓</td><td>沒有 GC，延遲曲線平穩</td></tr>
     <tr><td>記憶體</td><td>長時間執行的服務容易漏</td><td>編譯期就擋掉記憶體錯誤</td></tr>
     <tr><td>成本</td><td>同樣流量需要更多機器</td><td>常駐記憶體小、CPU 用得省</td></tr>
   </table>
+  </div>
   <p>這些正好是<b>推論服務、分詞、資料前處理、CLI 工具</b>最在意的事——也就是「模型外面那一圈」。模型訓練反過來：研究要的是生態、實驗速度、現成的套件，Python 完勝，而且短期不會變。</p>
 
   <h2>六、什麼轉了、什麼沒轉</h2>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>層</th><th>現在的主流</th><th>有沒有轉 Rust</th></tr>
     <tr><td>模型訓練／研究</td><td>Python ＋ CUDA／C++</td><td>沒有（PyTorch 0%）</td></tr>
@@ -134,11 +148,13 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
     <tr><td>資料處理</td><td>Rust 核心 ＋ Python 介面（Polars 62%）</td><td>轉一半，介面留 Python</td></tr>
     <tr><td>作業系統／驅動</td><td>C 為主，Rust 快速增加</td><td>進行中（核心 Rust 一年 5 倍）</td></tr>
   </table>
+  </div>
 
   <h2>七、更多 Rust 專案（同一支 API、同一天實測）</h2>
   <p>「AI 公司轉 Rust」只是冰山一角。同一個方法查下去，GitHub 上一批你每天都在用的專案，本體都是 Rust：</p>
 
   <h3>AI 與資料</h3>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>專案</th><th>Rust</th><th>★</th><th>用途</th></tr>
     <tr><td>qdrant/qdrant</td><td class="num">89.5%</td><td class="num">35.3k</td><td>向量資料庫（RAG 檢索的標準選擇之一）</td></tr>
@@ -150,8 +166,10 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
     <tr><td>huggingface/candle</td><td class="num">75.3%</td><td class="num">—</td><td>Rust 的機器學習框架</td></tr>
     <tr><td>pola-rs/polars</td><td class="num">62.0%</td><td class="num">—</td><td>DataFrame，常被拿來取代 pandas</td></tr>
   </table>
+  </div>
 
   <h3>開發工具</h3>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>專案</th><th>Rust</th><th>★</th><th>用途</th></tr>
     <tr><td>zed-industries/zed</td><td class="num">97.8%</td><td class="num">92.3k</td><td>主打效能的協作編輯器（內建 AI）</td></tr>
@@ -162,8 +180,10 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
     <tr><td>astral-sh/uv</td><td class="num">98.0%</td><td class="num">—</td><td>Python 套件管理器</td></tr>
     <tr><td>astral-sh/ruff</td><td class="num">96.8%</td><td class="num">—</td><td>Python 檢查／格式化</td></tr>
   </table>
+  </div>
 
   <h3>桌面、基礎設施與資料庫</h3>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>專案</th><th>Rust</th><th>★</th><th>用途</th></tr>
     <tr><td>tauri-apps/tauri</td><td class="num">81.4%</td><td class="num">112.2k</td><td>用網頁技術做桌面 App（Electron 的輕量替代）</td></tr>
@@ -174,9 +194,11 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
     <tr><td>tikv/tikv</td><td class="num">97.4%</td><td class="num">16.9k</td><td>分散式 Key-Value 儲存（TiDB 的引擎）</td></tr>
     <tr><td>tokio-rs/tokio</td><td class="num">100.0%</td><td class="num">33.5k</td><td>Rust 非同步執行環境，幾乎所有服務都靠它</td></tr>
   </table>
+  </div>
 
   <h3>反向對照：不是什麼都轉了</h3>
   <p>同樣方法查「AI 推論」這一圈，結論立刻變得不一樣：</p>
+  <div class="tscroll">
   <table class="nums">
     <tr><th>專案</th><th>主語言</th><th>Rust</th><th>說明</th></tr>
     <tr><td>ggml-org/llama.cpp</td><td>C++ 56.3%</td><td class="num zero">0%</td><td>本機跑 LLM 的事實標準，完全沒轉</td></tr>
@@ -184,6 +206,7 @@ curl -s https://api.github.com/repos/pytorch/pytorch/languages
     <tr><td>ollama/ollama</td><td>Go 72.4%</td><td class="num zero">0%</td><td>最多人用的本機 LLM 工具，選了 Go 不是 Rust</td></tr>
     <tr><td>langchain-ai/langchain</td><td>Python 99.3%</td><td class="num zero">0%</td><td>AI 應用框架，純 Python</td></tr>
   </table>
+  </div>
   <p class="quote">同一支 API、同一天查詢：<b>工具鏈幾乎全 Rust，推論引擎一半一半，AI 框架與模型生態仍是 Python</b>。這才是完整的圖像。</p>
 
   <h2>八、對不同人的意義</h2>
