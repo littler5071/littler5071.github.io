@@ -38,7 +38,10 @@ DESC_RE = re.compile(r'<meta\s+name="description"\s+content="(.*?)"\s*/?>', re.S
 
 def pages(root: str):
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules", "__pycache__")]
+        # 點開頭的目錄（.git／.autonomy_backup 等本機備份）一律略過：
+        # 否則備份裡的 index.html 會被寫進 sitemap（線上 404）。
+        dirnames[:] = [d for d in dirnames
+                       if not d.startswith(".") and d not in ("node_modules", "__pycache__")]
         if "index.html" in filenames:
             yield os.path.join(dirpath, "index.html")
 
