@@ -1,0 +1,28 @@
+美股晨報（2026/12/31｜上一個美股交易日 12/30 週三）
+
+① 四大指數收盤（12/30）
+道瓊 49,962.51　▼0.98%（−493.43 點）
+S&P 500 7,331.44　▼0.84%（−61.96 點）
+那斯達克 24,729.82　▼0.83%（−206.51 點）
+費城半導體 9,491.35　▼1.49%（−143.45 點）
+一句話原因：12 月 FOMC 會議紀錄偏鷹、輝達等 AI 權值與晶片股領跌，三大指數連三黑，S&P 500 十一大類股全數收黑。[來源](https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html?link_source=ta_bluesky_link)｜[來源](https://ec.ltn.com.tw/article/breakingnews/5688528)
+
+② 最強／最弱族群
+最強：資安股逆勢走強，Global X 資安 ETF（BUG）盤中創高、收漲逾 4%，Okta +4.76%、CrowdStrike +3.41%、Palo Alto +3.00%；以十一大類股計，醫療最抗跌（−0.56%）。[來源](https://briefing.com/GeneralContent/Active/InvDisplayArticle/InvArticle.aspx?vurl=/stock-market-update/2026/12/30/broad-selloff-and-hawkish-fomc-minutes-deepen-yearend-losses)｜[來源](https://swingfolio.com/daily/us/2026-12-30/afternoon)
+最弱：原物料 −1.70% 墊底，公用事業 −1.35%、通訊服務 −1.31%；費半、AI 雲端與記憶體同步走弱。[來源](https://wiseview.ai/news/stock-market-close-2026-12-30)
+
+③ 三件會影響後續的消息
+Fed：12/8–9 會議紀錄顯示「幾乎所有與會者」認為進一步升息合適，少數官員甚至認為 50bp 有其道理；CME FedWatch 定價 1 月升息機率約 85%。[來源](https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html)
+經濟數據：12 月芝加哥 PMI 53.9，低於預期 56.6 與前值 57.4；EIA 原油庫存增加 496 萬桶，WTI 挫 3.2% 收 76.38 美元；12/31 初領失業金預估 18.5 萬人。[來源](https://wiseview.ai/news/stock-market-close-2026-12-30)
+事件：路透報導輝達客戶愈願意採用替代 AI 處理器，加上美國 AI 晶片出口管制新法 1/1 生效，NVDA 跌 2.53%；Alphabet 資安入侵與 Microsoft AI 主管對 2027 年網攻警告，反推資安支出預期。[來源](https://briefing.com/GeneralContent/Active/InvDisplayArticle/InvArticle.aspx?vurl=/stock-market-update/2026/12/30/broad-selloff-and-hawkish-fomc-minutes-deepen-yearend-losses)
+
+④【台指期夜盤】
+台指期夜盤（近月）38,470　−1.84%　成交量 28,447 口；夜盤相對日盤收盤偏空。
+
+⑤【對台股的影響】
+費半跌 1.49%、台積電 ADR 連四跌收 341.38 美元（−0.35%，對台股溢價收斂至 3.8%），美光跌近 2%，電子權值與 AI 供應鏈今天開盤情緒可能偏空；但 ADR 跌幅明顯小於費半，衝擊會否收斂仍看現貨承接。籌碼面：台股 12/30 大漲 301.47 點收 39,075.91 點，外資轉為賣超 164.4 億元且午後匯出，新台幣貶 2.5 分收 33.05 元，外資賣股匯出與匯價走弱是主要觀察點。今天台股開盤要盯兩個變數：一是夜盤 −1.84% 加上 ADR 連跌，台積電能否延續 12/30 逆勢上漲、撐住權值；二是封關日外資現貨買賣超與新台幣 33 元關卡，是否延續午後偏空流向。以上為公開資料推論，不給點位預測。[來源](https://udn.com/news/story/6811/9972217)｜[來源](https://money.udn.com/money/story/5616/9971929)
+
+⑥ 今天要盯的一件事
+美東 12/31 上午初領失業金（預估 18.5 萬人）與 2026 年最後一個美股交易日收盤；元旦美股休市，1/1 出口管制新法生效後 AI 晶片供應鏈的消息變化。
+
+公開資訊整理，非投資建議。
