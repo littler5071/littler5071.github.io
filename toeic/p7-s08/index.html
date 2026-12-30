@@ -55,6 +55,15 @@ footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:26px;bord
 .viewsline .vnum{color:#364e70;font-weight:700}
 .viewsline .vnum.vnum-on{color:#b03a2e}
 .viewsline .vnum.vnum-off{color:#6d665f}
+
+/* hermes tapit 20261230：手機：詳解切換鈕、<details> 標題、題庫返回連結、對答案鈕的命中框（版位不變；命中高度 19～37px → 44px+） */
+@media (max-width:640px){
+  .toggle, details>summary, a.backlink, button.main, button.ghost{position:relative}
+  .toggle::after{content:"";position:absolute;left:-10px;right:-10px;top:-5px;bottom:-19px}
+  details>summary::after{content:"";position:absolute;left:-6px;right:-6px;top:-12px;bottom:-12px}
+  a.backlink::after{content:"";position:absolute;left:-8px;right:-8px;top:-12px;bottom:-14px}
+  button.main::after, button.ghost::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-8px}
+}
 </style>
 <!-- hermes-seo -->
 <link rel="canonical" href="https://littler5071.github.io/toeic/p7-s08/">
