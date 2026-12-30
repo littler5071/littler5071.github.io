@@ -72,7 +72,7 @@ HEAD = """<!DOCTYPE html>
 
 
 ARTICLES = [
-    dict(tag="新上線", title="最近很紅的 Myriakin：Hao0321 讓 AI 直接進引擎改遊戲，兩天五版背後的三個但書",
+    dict(tag="新上線", title="作者親口說「完全免費、永久商用」：最近很紅的 Myriakin 讓 AI 直接進引擎改遊戲，兩天五版背後的三個但書",
          date="2026/12/30", length="長片 1:11＋8 筆查證", url="myriakin-2026-12/",
          desc="Windows x64 公測、v0.1.87 安裝檔 75,828,469 bytes（約 76 MB）、21 星／10 forks／0 issues／309 次下載、兩天五版；"
               "AI 直接進引擎的三件事（16 範本 F1 開局、本機 MCP、60fps／960×540 自動試玩）與三個但書（無 LICENSE／EULA、安裝檔未簽章、"
