@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最近很紅的 Myriakin：Hao0321 讓 AI 直接進引擎改遊戲，兩天五版背後的三個但書｜小R頻道</title>
+<meta name="description" content="Myriakin v0.1.87 官方文件與社群資料盤點：Windows x64 公測、76 MB、21 星／10 forks／0 issues／309 次下載、兩天五版；AI 直接進引擎的三件事與授權、安裝檔未簽章、PBR 驅動重設三個但書。附 70 秒長片與 8 筆查證來源。">
+<link rel="stylesheet" href="../../css/ai-article.css">
+<style>
+  /* 本文配置：延用 ai-article 家族色票，不掛站台選單與計數器 */
+  h1{font-size:clamp(21px,3.4vw,29px);line-height:1.45;margin:10px 0 18px;text-wrap:balance}
+  h1 .nw, blockquote .nw{white-space:nowrap}
+  .back{position:relative}
+  .back::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}
+  blockquote{margin:0 0 18px;padding:11px 16px;background:rgba(54,78,112,.05);
+             border-left:4px solid var(--blue);border-radius:0 10px 10px 0;color:var(--soft);font-size:14.5px}
+  blockquote p{margin:4px 0;text-wrap:balance}
+  a{color:var(--blue)}
+  a:focus-visible,summary:focus-visible{outline:3px solid #b03a2e;outline-offset:2px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;
+       background:rgba(54,78,112,.07);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+  pre{background:#f2ece0;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;
+      overflow-x:auto;font-size:14px;line-height:1.65}
+  pre code{background:none;padding:0}
+  .cite{font-size:12px;font-weight:600;color:var(--blue);text-decoration:none;margin-left:1px;white-space:nowrap}
+  .cite:hover{text-decoration:underline}
+  .tscroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;margin:0 0 18px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;background:var(--card)}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#efe9dc;color:var(--ink);font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .vidbox{max-width:420px;margin:0 auto 8px;background:#1c1f24;border-radius:16px;
+          padding:10px;border:1.5px solid var(--line)}
+  .vidbox video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:78vh;
+                object-fit:contain;background:#1c1f24;border-radius:9px}
+  .vidnote{text-align:center;color:var(--soft);font-size:13.5px;margin:0 0 24px}
+  .fig{max-width:560px;margin:0 auto 28px;background:var(--card);border:1.5px solid var(--line);
+       border-radius:14px;padding:12px;text-align:center}
+  .fig img{display:block;width:100%;height:auto;border-radius:8px}
+  .fig figcaption{color:var(--soft);font-size:13.5px;line-height:1.7;text-align:left;margin-top:10px}
+  .srclist{padding-left:22px;margin:0}
+  .srclist li{margin:12px 0;color:var(--soft);font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
+  .srclist a{overflow-wrap:anywhere}
+  .cite-num{color:var(--ink);font-weight:700;margin-right:4px}
+  .evq{margin:4px 0 0;padding:6px 10px;background:#f2ece0;border-left:3px solid var(--leaf);
+       border-radius:0 8px 8px 0;color:var(--soft);font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+  footer{margin-top:32px}
+  footer a{position:relative}
+  footer a::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}
+  @media (max-width:640px){
+    .wrap{padding:24px 18px 64px}
+    table{font-size:13.5px;min-width:520px}
+    th,td{padding:8px 10px}
+    .vidbox{max-width:100%}
+    blockquote{font-size:14px}
+  }
+</style>
+<!-- hermes-seo -->
+<link rel="canonical" href="https://littler5071.github.io/ai/myriakin-2026-12/">
+
+<meta name="keywords" content="小R頻道, 小R 頻道, 小R, 小R老師, xiaor, AI 助理實測, 股市觀察, 多益英文, 台股觀察">
+<meta property="og:site_name" content="小R頻道">
+<meta property="og:type" content="website">
+<meta property="og:title" content="最近很紅的 Myriakin：Hao0321 讓 AI 直接進引擎改遊戲，兩天五版背後的三個但書｜小R頻道">
+<meta property="og:description" content="Myriakin v0.1.87 官方文件與社群資料盤點：Windows x64 公測、76 MB、21 星／10 forks／0 issues／309 次下載、兩天五版；AI 直接進引擎的三件事與授權、安裝檔未簽章、PBR 驅動重設三個但書。附 70 秒長片與 8 筆查證來源。">
+<meta property="og:url" content="https://littler5071.github.io/ai/myriakin-2026-12/">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="最近很紅的 Myriakin：Hao0321 讓 AI 直接進引擎改遊戲，兩天五版背後的三個但書｜小R頻道">
+<meta name="twitter:description" content="Myriakin v0.1.87 官方文件與社群資料盤點：Windows x64 公測、76 MB、21 星／10 forks／0 issues／309 次下載、兩天五版；AI 直接進引擎的三件事與授權、安裝檔未簽章、PBR 驅動重設三個但書。附 70 秒長片與 8 筆查證來源。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"小R頻道","alternateName":["小R","小R頻道","小R 頻道","小R老師","xiaor"],"url":"https://littler5071.github.io/","inLanguage":"zh-Hant","publisher":{"@type":"Organization","name":"小R頻道","alternateName":["小R頻道"],"url":"https://littler5071.github.io/","sameAs":["https://www.youtube.com/channel/UCl-5q4SoIybOvibMN1kRpsw"]},"potentialAction":{"@type":"SearchAction","target":"https://littler5071.github.io/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<!-- /hermes-seo -->
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 回 AI 助理實測</a>
+  <a class="back" style="margin-left:14px" href="../../">← 回影片索引</a>
+<h1>最近很紅的 Myriakin：Hao0321 <span class="nw">讓 AI 直接進引擎改遊戲，</span>兩天五版背後的三個但書</h1>
+<blockquote>
+<p>研究日期：2026-12-30　｜　版本基準：Myriakin <code>v0.1.87</code><span class="nw">（2026-12-29 04:58 UTC）</span>　｜　屬性：官方文件＋社群資料盤點，<strong>未安裝實測</strong></p>
+<p>本文與 70 秒長片使用同一組 <code>v0.1.87</code> 基準數字；官方後續版本可能已更新，請以官方 releases 為準。<a class="cite" href="#s1">[1]</a><a class="cite" href="#s2">[2]</a></p>
+</blockquote>
+
+  <div class="vidbox">
+    <video controls preload="metadata" playsinline poster="poster.jpg"
+           src="MyRiakin_全片_20261230.mp4" aria-label="MyRiakin 70 秒完整長片"></video>
+  </div>
+  <p class="vidnote">70 秒完整長片（9:16 直式・object-fit: contain 不裁切）｜本文所有數字與影片同一套 <code>v0.1.87</code> 基準</p>
+
+  <h2>30 秒先搞懂：它到底是什麼</h2>
+<p>先講上位概念，再講主角。<strong>遊戲引擎</strong>不是「畫面特效包」，而是「你說要什麼玩法，它幫你把底層管起來」的東西。<a class="cite" href="#s3">[3]</a></p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>你說</th>
+<th>引擎幫你做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我要一間房子、加一層樓</td>
+<td>管 3D 場景、物件位置、規則與存檔</td>
+</tr>
+<tr>
+<td>我要角色能跑、能跳、能閃避</td>
+<td>管輸入、碰撞、體力、動畫狀態</td>
+</tr>
+<tr>
+<td>我要按一個鍵就試玩</td>
+<td>管執行、除錯、回編輯器</td>
+</tr>
+<tr>
+<td>我要 AI 幫我改玩法</td>
+<td>把「改場景／改規則／跑測試」開成工具給 AI 呼叫</td>
+</tr>
+</tbody>
+</table></div>
+<p>Myriakin 的與眾不同，是把最後一列做進了編輯器：它是一款 <strong>Windows x64 的遊戲引擎社群公開測試版</strong>，最新版 <code>0.1.87</code> 安裝檔 75,828,469 位元組（約 76 MB），2026 年 12 月 29 日 04:58 UTC 發布。<a class="cite" href="#s2">[2]</a><a class="cite" href="#s4">[4]</a></p>
+<p>三個立刻會遇到的名詞：</p>
+<ul>
+<li><strong>MCP（Model Context Protocol）</strong>：讓 Claude Code、Codex 這類 AI 程式能呼叫編輯器功能的通用接頭；Myriakin 要你「F1 → 連上 AI → 選支援本機 MCP 的 AI 程式」才啟用。<a class="cite" href="#s3">[3]</a><a class="cite" href="#s4">[4]</a></li>
+<li><strong>NPR／PBR</strong>：NPR 是手繪／卡通渲染，PBR 是寫實光照。本版<strong>鎖定手繪 NPR</strong>，因為開發期快速切換 PBR 曾讓 Windows 顯示卡驅動重設。<a class="cite" href="#s4">[4]</a></li>
+<li><strong>自動試玩</strong>：不是錄影，是讓測試案例模擬點擊、拖曳、按鍵與狀態等待，再逐格截圖給人或 AI 回讀。<a class="cite" href="#s5">[5]</a></li>
+</ul>
+<p><strong>同名釐清</strong>：本文只談 <code>Hao0321/Myriakin</code>。相近但不是同一個東西的有：Odin 寫成、Apache-2.0／MIT 雙授權、人與 AI 同場景協作的 <strong>Mirai</strong><a class="cite" href="#s6">[6]</a>，以及 Dynamics Lab 主打「AI 原生即時生成」的 <strong>Mirage</strong><a class="cite" href="#s7">[7]</a>。三者定位不同，別把功能與授權混在一起看。</p>
+<h2>先看官方硬數字：兩天五版、21 星、309 次下載</h2>
+<p><strong>先抓數字，不先轉述心情。</strong> 下列全部來自 GitHub API 與官方發行頁的 <code>v0.1.87</code> 研究快照。<a class="cite" href="#s1">[1]</a><a class="cite" href="#s2">[2]</a></p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>指標</th>
+<th>官方數字</th>
+<th>判讀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>repo 建立時間</td>
+<td><code>2026-12-28T11:06:15Z</code></td>
+<td>至研究日約 2 天</td>
+</tr>
+<tr>
+<td>最後推送</td>
+<td><code>2026-12-29T04:59:28Z</code></td>
+<td>與最新版幾乎同步</td>
+</tr>
+<tr>
+<td>Stars／Forks／Open issues</td>
+<td><code>21</code>／<code>10</code>／<code>0</code></td>
+<td>熱度剛起步；0 issue 代表還沒累積社群回報，<strong>不是</strong>沒問題</td>
+</tr>
+<tr>
+<td>repo 體積／LICENSE</td>
+<td><code>10 KB</code>／<code>None</code></td>
+<td>研究基準時只有 README，引擎以安裝檔發布；<strong>沒有授權文件</strong></td>
+</tr>
+<tr>
+<td>版本數</td>
+<td><code>5</code> 版（<code>0.1.70</code>→<code>0.1.87</code>），約 18 小時內</td>
+<td>迭代很快，也代表還在劇烈變動</td>
+</tr>
+<tr>
+<td>安裝檔大小</td>
+<td><code>66,044,257</code>→<code>75,828,469</code> bytes</td>
+<td>不到一天內從 66 MB 長到 76 MB</td>
+</tr>
+<tr>
+<td>五版總下載</td>
+<td><code>309</code> 次（169＋64＋26＋24＋26）</td>
+<td>公測初期規模，別當作口碑</td>
+</tr>
+<tr>
+<td>自動試玩錄影</td>
+<td>每秒 <code>60</code> 格、<code>960 × 540</code> 無聲 PNG 序列</td>
+<td>會吃磁碟空間，別在 SSD 剩餘空間很少時長跑</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>五版時間軸（官方發行說明）</strong><a class="cite" href="#s2">[2]</a><a class="cite" href="#s5">[5]</a></p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>發布（UTC）</th>
+<th>關鍵新增／修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.1.70</code></td>
+<td>12-28 11:53</td>
+<td>16 種範本建專案、修改後試玩存檔；每日自行查新版</td>
+</tr>
+<tr>
+<td><code>0.1.71</code></td>
+<td>12-28 13:16</td>
+<td>五種鏡頭模式（classic／Unreal／Unity／Blender，Maya 下一版）；修 Claude Code 連不上</td>
+</tr>
+<tr>
+<td><code>0.1.72</code></td>
+<td>12-28 13:53</td>
+<td>預覽視窗直接 WASD；加入 Maya 模式；新工作區預設關閉「讓 AI 連進來」</td>
+</tr>
+<tr>
+<td><code>0.1.73</code></td>
+<td>12-28 15:48</td>
+<td>自動試玩＋MCP <code>test</code> 工具；60fps／960×540 PNG；修骰子重跑落差</td>
+</tr>
+<tr>
+<td><code>0.1.87</code></td>
+<td>12-29 04:58</td>
+<td><code>Shift</code> 跑步與 <code>Alt</code> 閃避拆開；本版鎖定 NPR；未簽章、需核 SHA-256</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>操作與更新細節</strong><a class="cite" href="#s3">[3]</a><a class="cite" href="#s4">[4]</a></p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>官方做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>場景鏡頭</td>
+<td>經典／Unreal／Unity／Blender／Maya 五種，工作區記住選擇</td>
+</tr>
+<tr>
+<td>更新機制</td>
+<td>每天向 GitHub 查一次版本號，可「前往下載／稍後再說／略過」；<strong>不會自動下載或安裝</strong></td>
+</tr>
+<tr>
+<td>畫風</td>
+<td>本版手繪 NPR；舊專案的寫實比例保留，但暫停即時切 PBR</td>
+</tr>
+<tr>
+<td>選項卡</td>
+<td><code>Ctrl+K</code> 搜尋 <code>PBR</code>／<code>NPR</code>／「畫風」進色調設定</td>
+</tr>
+<tr>
+<td>隱私</td>
+<td>AI 讀取的專案內容可能傳給服務商；回報問題前須遮蔽個人資料與未公開作品</td>
+</tr>
+</tbody>
+</table></div>
+<h2>AI 直接進引擎，實際做得到三件事</h2>
+<p><strong>第一件：16 種範本，按 F1 三分鐘走到可玩。</strong> 官方 <code>v0.1.87</code> 說明寫得很具體：啟動後按 <code>F1 → 做第一個遊戲 → 建立練習遊戲</code>，會另建「我的第一場冒險」；點「跳高到 3 公尺」→「存檔並試玩」，<code>WASD</code> 移動、按住 <code>Shift</code> 跑步、空白鍵跳、<code>Alt</code> 閃避、<code>F5</code> 回編輯器。<a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a> 外部評析轉述作者的規則建模示範：拖牆角加窗格、往上拉加樓層，而不是把模型拉大連窗門一起變形。<a class="cite" href="#s5">[5]</a></p>
+<p><strong>第二件：本機 MCP，讓 Claude Code／Codex 直接改專案。</strong> 在練習專案按 <code>F1 → 連上 AI → 開啟連線設定</code>，選支援本機 MCP 的 AI 程式，依提示連線並重開程式，就能讓 AI 讀取專案內容、依描述修改場景與規則。<a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></p>
+<p><strong>第三件：0.1.73 起的自動試玩，把「改完有沒有壞」交給截圖回答。</strong> 測試案例可模擬點擊、拖曳、按鍵與狀態等待，AI 透過 MCP <code>test</code> 工具跑案例、取回 60fps／960×540 PNG 序列，給人或 AI 逐格驗收。<a class="cite" href="#s2">[2]</a><a class="cite" href="#s5">[5]</a> 最小案例放在 <code>project.txt</code> 旁的 <code>tests/smoke/steps.txt</code>（UTF-8），四行就能跑起來：<a class="cite" href="#s5">[5]</a></p>
+<pre><code class="language-text">timeout 360
+frames 60
+dump
+shot preview
+</code></pre>
+<p>在「自動試玩」輸入 <code>smoke</code> →「執行測試」，再到「打開測試結果」看 <code>preview.png</code>。<a class="cite" href="#s5">[5]</a></p>
+<h2>三個但書：授權、安裝檔、畫面切換</h2>
+<p><strong>但書一：研究基準時沒有 LICENSE／EULA。</strong> GitHub API 明確回傳 <code>license: None</code>，repo 只有 README 一個檔案。<a class="cite" href="#s1">[1]</a><a class="cite" href="#s3">[3]</a> 「完全免費、永久商用」出現在作者的公開貼文與外部評析轉述，<strong>不是 repo 裡的白紙黑字條款</strong>。<a class="cite" href="#s5">[5]</a></p>
+<p>對照作者前作 Editkin：<code>0.16.0</code> 起是「免費、永久商用、但已非開源」的專有軟體，並有 EULA 明寫授權；這證明作者有把商用承諾寫成文件的前例，但<strong>不能把 Editkin 的 EULA 直接套到 Myriakin 的 <code>v0.1.87</code></strong>。<a class="cite" href="#s8">[8]</a>
+想拿 Myriakin 做的遊戲上架販售，先等 LICENSE／EULA 出現，並確認內建素材、匯出平台、是否須標示出處。<a class="cite" href="#s5">[5]</a></p>
+<p><strong>但書二：安裝檔未簽章，下載前先核 SHA-256。</strong> 官方 <code>v0.1.87</code> 發行說明直接寫「Windows 安裝檔未簽章」，要求核對發佈帳號、檔名與 SHA-256，不符就不要執行。<a class="cite" href="#s4">[4]</a> <code>MyriakinSetup-0.1.87.exe</code> 的完整值為 <code>e74883f40976cf2edfade098de823a1e545c2a6db87904152443a4e90ed06c8d</code>，與 API 的 <code>digest</code> 欄位一致。<a class="cite" href="#s2">[2]</a><a class="cite" href="#s4">[4]</a></p>
+<p><strong>但書三：切 PBR 曾讓 Windows 驅動重設，本版鎖定手繪 NPR。</strong> 開發版快速切換畫風的測試中，Windows 曾重設顯示卡驅動；<code>v0.1.87</code> 使用手繪 NPR、暫停即時切換寫實 PBR，打開舊專案仍保留原本的寫實比例。<a class="cite" href="#s4">[4]</a> 官方也明說不同顯示卡、驅動程式與 AI 軟體的搭配仍需更多實測，並請先備份專案。<a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></p>
+<p><strong>還有一個隱私提醒</strong>：AI 讀取的專案內容可能傳給服務商；回報問題前要遮蔽個人資料、私人路徑與未公開作品，別拿含個資或未公開作品的專案測試。<a class="cite" href="#s3">[3]</a><a class="cite" href="#s4">[4]</a></p>
+<h2>拿它跟替代品比：比定位，不比跑分</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>定位</th>
+<th>對 Myriakin 的意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Myriakin 0.1.87</strong></td>
+<td>Windows x64 公測、16 範本開局＋本機 MCP 改專案＋自動試玩</td>
+<td>新、輕、AI 流程完整，但授權與穩定性未定<a class="cite" href="#s1">[1]</a><a class="cite" href="#s3">[3]</a><a class="cite" href="#s4">[4]</a></td>
+</tr>
+<tr>
+<td><strong>Mirai</strong></td>
+<td>Odin 寫的原生 3D 引擎，MIT／Apache-2.0，人與 Agent 同場景、MCP＋JSON-RPC<a class="cite" href="#s6">[6]</a></td>
+<td>同樣「AI 原生」，但開源條款清楚、技術棧更重</td>
+</tr>
+<tr>
+<td><strong>Mirage</strong></td>
+<td>Dynamics Lab 的 AI 原生 UGC 遊戲引擎，主打神經網路即時生成可玩世界<a class="cite" href="#s7">[7]</a></td>
+<td>走「AI 即時生成」路線，不是本機範本工作流</td>
+</tr>
+<tr>
+<td><strong>Unity／Unreal／Godot</strong></td>
+<td>成熟通用引擎，跨平台、商用與上架流程完備</td>
+<td>主力專案仍應留在這些工具；Myriakin 目前是「驗證玩法」等級</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>什麼樣的環境適合（用規格級距，不寫機型）</strong><a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>環境</th>
+<th>適合與否</th>
+<th>理由／替代路線</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows x64 桌上型電腦、有獨立顯示卡、磁碟預留數 GB</strong></td>
+<td>適合試玩</td>
+<td>安裝檔約 76 MB；自動試玩 60fps／960×540 PNG 序列會累積檔案<a class="cite" href="#s2">[2]</a><a class="cite" href="#s4">[4]</a></td>
+</tr>
+<tr>
+<td><strong>4 GB 等級小主機、整合顯示卡</strong></td>
+<td>不建議當主力</td>
+<td>官方已記錄 PBR 切換導致驅動重設，且不同顯示卡仍需實測<a class="cite" href="#s4">[4]</a>；改在一般桌機驗證，小主機只讀報告</td>
+</tr>
+<tr>
+<td><strong>已有 Unity／Unreal 主力專案</strong></td>
+<td>先觀望</td>
+<td>等 LICENSE／EULA、匯出平台與效能上限文件</td>
+</tr>
+<tr>
+<td><strong>想用 AI 跑第一個可玩小遊戲</strong></td>
+<td>現在就值得試</td>
+<td>16 範本＋F1 教學＋MCP＋自動試玩閉環已在官方文件<a class="cite" href="#s2">[2]</a><a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>風險清單</strong></p>
+<ol>
+<li><strong>安裝檔未簽章</strong>：請核對發佈帳號、檔名與 SHA-256，不符勿執行。<a class="cite" href="#s4">[4]</a></li>
+<li><strong>顯示卡驅動風險</strong>：開發期快速切 PBR 曾讓 Windows 驅動重設；本版已鎖 NPR。<a class="cite" href="#s4">[4]</a></li>
+<li><strong>AI 資料外傳</strong>：AI 讀取的專案內容可能傳給服務商；勿用含個資或未公開作品的專案測試。<a class="cite" href="#s3">[3]</a><a class="cite" href="#s4">[4]</a></li>
+<li><strong>太新、無上架實績</strong>：repo 兩天、5 版、0 issue、309 次下載；公開資訊裡沒有用 Myriakin 完成並上架販售的遊戲。<a class="cite" href="#s1">[1]</a><a class="cite" href="#s2">[2]</a><a class="cite" href="#s5">[5]</a></li>
+<li><strong>授權未落地</strong>：研究基準的 API 回傳 <code>license: None</code>，商用條款尚待文件。<a class="cite" href="#s1">[1]</a><a class="cite" href="#s5">[5]</a></li>
+</ol>
+<p><strong>落地路線（不花錢、不碰主力）</strong>：<code>備份專案副本</code> → <code>F1 練習遊戲跑通</code> → <code>另開練習專案連本機 MCP AI</code> → <code>寫 smoke 案例自動試玩</code> → <code>等 LICENSE／EULA 與匯出說明</code> → <code>才評估商用上架</code>。<a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></p>
+
+  <figure class="fig">
+    <img src="img/storyboard.jpg" loading="lazy" alt="MyRiakin 70 秒長片 13 格主畫面總覽">
+    <figcaption>這張圖把 70 秒長片的 13 格主畫面排在一起：從五版時間軸、21 星／10 forks／0 issues／309 次下載，到三個但書與 8 筆查證來源，逐一對照本文的官方硬數據，確認文字與影片使用同一組 v0.1.87 數字。</figcaption>
+  </figure>
+
+  <h2>驗証範圍（照實寫）</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>類別</th>
+<th>做了什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>官方數字／公告</strong></td>
+<td>GitHub API <code>repos/Hao0321/Myriakin</code>、<code>releases</code> 五版全文；官方 README；<code>v0.1.87</code> 發行說明<a class="cite" href="#s1">[1]</a><a class="cite" href="#s2">[2]</a><a class="cite" href="#s3">[3]</a><a class="cite" href="#s4">[4]</a></td>
+</tr>
+<tr>
+<td><strong>外部評析</strong></td>
+<td>方格子「小暖」0.1.87 公測分析（規則建模示範、三個但書）<a class="cite" href="#s5">[5]</a>；aiworkhard 對作者前作 Editkin 的授權查證<a class="cite" href="#s8">[8]</a></td>
+</tr>
+<tr>
+<td><strong>對照組</strong></td>
+<td>Mirai README<a class="cite" href="#s6">[6]</a>、Mirage 影片頁<a class="cite" href="#s7">[7]</a></td>
+</tr>
+<tr>
+<td><strong>沒做、為什麼</strong></td>
+<td><strong>未下載、未安裝、未執行</strong> <code>MyriakinSetup-0.1.87.exe</code>：研究環境是 Linux，且該檔僅 Windows x64 又未簽章；因此<strong>未實測</strong> F1 流程、AI 連線、規則建模、PBR／NPR 切換、自動試玩、SHA-256 實際核對、效能與匯出。上述功能均標明為「官方宣稱／外部轉述」，不是本機實測。<a class="cite" href="#s4">[4]</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>對你的用途（小R 頻道）</h2>
+<p><strong>適合做的題材</strong>：「最近很紅的 AI 原生遊戲引擎，小R 先看官方五個版本到底改了什麼」——把「AI 能直接改遊戲」拆成可驗證的三件事（16 範本開局、本機 MCP 改專案、自動試玩截圖），再用「沒有 LICENSE／EULA、安裝檔沒簽章、PBR 曾重置驅動」三個但書收尾，剛好接得上頻道的 AI 助理實測與教學主線。<a class="cite" href="#s2">[2]</a><a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></p>
+<p><strong>不要拿來做什麼</strong>：不要拿它做股市資料或報牌工具；不要在未見 EULA 前對外說「可永久商用」；不要把它放進主力專案或在本機 4 GB 等級小主機上跑 PBR 切換。<a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></p>
+<h2>一句話結論</h2>
+<p>Myriakin 把「AI 改遊戲＋自己試玩驗收」接成一條很新的工作流，但兩天五版、21 星、309 次下載、沒有 LICENSE、沒簽章、還沒有公開上架實績。<a class="cite" href="#s1">[1]</a><a class="cite" href="#s2">[2]</a><a class="cite" href="#s4">[4]</a>
+<strong>現在適合用練習專案看熱鬧，不適合當商用主力</strong>。<a class="cite" href="#s5">[5]</a></p>
+<h2 id="sources"><span class="dot"></span>Sources（8 筆查證來源與逐字引文）</h2>
+  <ol class="srclist">
+    <li id="s1"><span class="cite-num">[1]</span> <a href="https://api.github.com/repos/Hao0321/Myriakin" rel="noopener">https://api.github.com/repos/Hao0321/Myriakin</a> — GitHub API: Hao0321/Myriakin repo metadata
+        <div class="evq">&quot;created_at&quot;: &quot;2026-12-28T11:06:15Z&quot;,<br>  &quot;updated_at&quot;: &quot;2026-12-30T03:53:43Z&quot;,<br>  &quot;pushed_at&quot;: &quot;2026-12-29T04:59:28Z&quot;</div>
+        <div class="evq">&quot;size&quot;: 10,<br>  &quot;stargazers_count&quot;: 21,<br>  &quot;watchers_count&quot;: 21</div>
+        <div class="evq">&quot;open_issues_count&quot;: 0,<br>  &quot;license&quot;: null</div></li>
+    <li id="s2"><span class="cite-num">[2]</span> <a href="https://api.github.com/repos/Hao0321/Myriakin/releases" rel="noopener">https://api.github.com/repos/Hao0321/Myriakin/releases</a> — GitHub API: Myriakin releases
+        <div class="evq">&quot;tag_name&quot;: &quot;v0.1.87&quot;,<br>    &quot;target_commitish&quot;: &quot;main&quot;,<br>    &quot;name&quot;: &quot;Myriakin 0.1.87 ｜ Windows 社群公開測試版&quot;</div>
+        <div class="evq">&quot;size&quot;: 75828469,<br>        &quot;digest&quot;: &quot;sha256:e74883f40976cf2edfade098de823a1e545c2a6db87904152443a4e90ed06c8d&quot;,<br>        &quot;download_count&quot;: 169</div></li>
+    <li id="s3"><span class="cite-num">[3]</span> <a href="https://github.com/Hao0321/Myriakin" rel="noopener">https://github.com/Hao0321/Myriakin</a> — Myriakin GitHub repo README
+        <div class="evq">編輯器預設每天向這個 GitHub 頁面查一次版本號。看到「有新版」時，可以前往下載、稍後再說或略過該版。手動檢查和關閉每日提醒都在「專案」選單的「看看有沒有新版……」。引擎不會自行下載或安裝更新。</div></li>
+    <li id="s4"><span class="cite-num">[4]</span> <a href="https://github.com/Hao0321/Myriakin/releases/tag/v0.1.87" rel="noopener">https://github.com/Hao0321/Myriakin/releases/tag/v0.1.87</a> — Myriakin v0.1.87 release notes
+        <div class="evq">1. 啟動 Myriakin，按 **F1 → 做第一個遊戲 → 建立練習遊戲**。編輯器會用動作冒險範本另建「我的第一場冒險」。</div>
+        <div class="evq">**Windows 安裝檔未簽章。** 請核對發佈帳號、檔名與下方的 SHA-256。</div>
+        <div class="evq">請下載 MyriakinSetup-0.1.87.exe。安裝檔大小為 75,828,469 位元組。SHA-256 為 `e74883f40976cf2edfade098de823a1e545c2a6db87904152443a4e90ed06c8d`。</div>
+        <div class="evq">3. 在練習專案按 **F1 → 連上 AI → 開啟連線設定**，選擇能執行本機 MCP 工具的 AI 程式，依提示連線並重新開啟程式。回到教學，把查詢範例貼進 AI 對話，核對遊戲名稱後再試修改範例。AI 讀取的專案內容可能傳給服務商。</div></li>
+    <li id="s5"><span class="cite-num">[5]</span> <a href="https://vocus.cc/article/6b33bd0efd8978000114564b" rel="noopener">https://vocus.cc/article/6b33bd0efd8978000114564b</a> — 小暖：Myriakin 0.1.87 公測分析
+        <div class="evq">0.1.70 版的說明提到可從 16 種範本建立專案。</div>
+        <div class="evq">一、授權還沒有文件。repo 裡沒有 LICENSE，也沒有商用條款。「完全免費、永久商用」目前是作者貼文與影片的宣稱。</div>
+        <div class="evq">第三，自動試玩。0.1.73 新增：測試案例支援點擊、拖曳、按鍵、狀態等待、逐格截圖，AI 可以呼叫 test 工具跑案例並取回截圖。</div></li>
+    <li id="s6"><span class="cite-num">[6]</span> <a href="https://github.com/mirai-engine/mirai" rel="noopener">https://github.com/mirai-engine/mirai</a> — Mirai engine（同名相近對照）
+        <div class="evq">Mirai is a native 3D engine and editor written in Odin where people and AI</div>
+        <div class="evq">Dual-licensed under MIT or Apache-2.0.</div>
+        <div class="evq">Dual-licensed under MIT or Apache-2.0. Third-party notices live</div></li>
+    <li id="s7"><span class="cite-num">[7]</span> <a href="https://www.youtube.com/watch?v=WmpiI7fmCDM" rel="noopener">https://www.youtube.com/watch?v=WmpiI7fmCDM</a> — Mirage AI game engine（相近對照影片）
+        <div class="evq">It&#x27;s called Mirage. It&#x27;s the world&#x27;s first AI native user generated content game engine.</div></li>
+    <li id="s8"><span class="cite-num">[8]</span> <a href="https://aiworkhard.com/a/173" rel="noopener">https://aiworkhard.com/a/173</a> — Editkin 授權對照（作者前作）
+        <div class="evq">| 免费 | 软件免费、永久商用，不用账号、不用卡；0.16.0 起为免费专有软件（EULA），不再是开源软件 |</div></li>
+  </ol>
+  <footer>小R頻道 · AI 助理實測 ｜ <a href="../">回 AI 助理實測</a> · <a href="../../">回影片索引</a></footer>
+</div>
+</body>
+</html>

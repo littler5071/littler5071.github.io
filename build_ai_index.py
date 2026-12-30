@@ -72,6 +72,11 @@ HEAD = """<!DOCTYPE html>
 
 
 ARTICLES = [
+    dict(tag="新上線", title="最近很紅的 Myriakin：Hao0321 讓 AI 直接進引擎改遊戲，兩天五版背後的三個但書",
+         date="2026/12/30", length="長片 1:11＋8 筆查證", url="myriakin-2026-12/",
+         desc="Windows x64 公測、v0.1.87 安裝檔 75,828,469 bytes（約 76 MB）、21 星／10 forks／0 issues／309 次下載、兩天五版；"
+              "AI 直接進引擎的三件事（16 範本 F1 開局、本機 MCP、60fps／960×540 自動試玩）與三個但書（無 LICENSE／EULA、安裝檔未簽章、"
+              "PBR 曾重置驅動）。內嵌 70 秒長片，全部數字與影片同一基準。"),
     dict(tag="新上線", title="最近很紅的免費字型：34 檔全可商用，標籤卻出 11 個方框、PIL 再炸 1 個錯",
          date="2026/12/25", length="完整實測＋3 張成果圖", url="font-guide-2026-12/",
          desc="一次裝完 34 檔 SIL OFL 1.1 免費字型（現代編輯、台灣繁中手寫、英文手寫藝術、歐洲浪漫花體）："

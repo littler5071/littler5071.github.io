@@ -42,6 +42,7 @@ SKIP = {
     "ai/hdd-ai/index.html", "private/demo/index.html",
     "tarot/index.html", "tarot/cards/index.html",   # 塔羅深色子站：不掛米白站台選單
     "lottery/index.html",   # 抽獎控制台：使用者交付版沒有站台選單，每日全站注入要排除
+    "ai/myriakin-2026-12/index.html",  # 單篇文章：指定不掛站台選單與計數器
 }
 MAX_REMOVED_LINES = 60
 
