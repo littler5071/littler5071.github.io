@@ -39,7 +39,8 @@ if "--only" in sys.argv:
     ONLY = sys.argv[sys.argv.index("--only") + 1].strip("/") + "/"
 SITE = _args[0] if _args else "/home/littler5071/opencode/圖片生成/小R頻道_網站"
 SKIP = {
-    "ai/hdd-ai/index.html", "private/demo/index.html", "tarot/index.html",
+    "ai/hdd-ai/index.html", "private/demo/index.html",
+    "tarot/index.html", "tarot/cards/index.html",   # 塔羅深色子站：不掛米白站台選單
     "lottery/index.html",   # 抽獎控制台：使用者交付版沒有站台選單，每日全站注入要排除
 }
 MAX_REMOVED_LINES = 60

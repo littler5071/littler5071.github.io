@@ -136,7 +136,7 @@ PAGE = f"""<!DOCTYPE html>
   .brand{{font-size:12.5px;letter-spacing:.34em;color:var(--gold);opacity:.85}}
   h1{{font-size:clamp(22px,5vw,32px);margin:8px 0 8px;letter-spacing:.05em}}
   .lead{{color:var(--sub);font-size:14px;line-height:1.8;margin:0}}
-  .backbtn{{position:fixed;left:12px;top:14px;z-index:15;width:34px;height:34px;display:inline-flex;align-items:center;
+  .backbtn{{position:fixed;left:12px;top:14px;z-index:15;width:44px;height:44px;display:inline-flex;align-items:center;
     justify-content:center;border-radius:50%;color:rgba(232,205,121,.62);text-decoration:none;
     border:1px solid rgba(201,162,39,.16);background:rgba(11,16,32,.12);backdrop-filter:blur(6px);
     -webkit-backdrop-filter:blur(6px);transition:color .18s,border-color .18s,background .18s}}
@@ -167,7 +167,7 @@ PAGE = f"""<!DOCTYPE html>
   .card .thumb{{width:84px;align-self:start;border-radius:8px;overflow:hidden;border:1px solid rgba(201,162,39,.4);background:#0d1526;line-height:0}}
   .card .thumb img{{width:100%;height:auto;display:block}}
   .card h3{{margin:0 0 4px;font-size:15.5px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}}
-  .card h3 .tag{{font-size:11.5px;color:var(--sub);font-weight:400;letter-spacing:.02em}}
+  .card h3 .tag{{font-size:12.5px;color:var(--sub);font-weight:400;letter-spacing:.02em}}
   .card .kw{{margin:0 0 6px;font-size:12.5px;color:var(--gold2);letter-spacing:.02em}}
   .card p{{margin:0 0 5px;font-size:14px;line-height:1.82;color:#e6dfcd}}
   .card p b{{display:inline-block;min-width:36px;color:var(--gold2);font-weight:600}}
@@ -175,6 +175,12 @@ PAGE = f"""<!DOCTYPE html>
   footer{{margin-top:34px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);
     color:#7c8399;font-size:12px;line-height:1.9}}
   footer a{{color:var(--gold2);text-decoration:none}}
+  @media(max-width:640px){{
+    footer .lnav{{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}}
+    footer .lnav .sep{{display:none}}
+    footer .lnav a{{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+      border:1px solid var(--line);border-radius:999px;background:rgba(201,162,39,.07)}}
+  }}
   @media(max-width:400px){{.card{{grid-template-columns:72px 1fr;gap:10px}} .card .thumb{{width:72px}}}}
 </style>
 </head>
@@ -243,7 +249,7 @@ PAGE = f"""<!DOCTYPE html>
   <footer>
     <p>牌義整理：小R頻道｜78 張（大阿爾克那 22＋四花色 56）<br>
     牌面：Rider–Waite–Smith 塔羅（1909，Pamela Colman Smith 繪，公版）</p>
-    <p><a href="../">← 回三牌塔羅抽牌</a>　·　<a href="../../">回小R頻道首頁</a></p>
+    <p class="lnav"><a href="../">← 回三牌塔羅抽牌</a><span class="sep">　·　</span><a href="../../">回小R頻道首頁</a></p>
     <p>娛樂用途。塔羅不提供醫療、投資、法律建議；重大決定請找專業人士。</p>
   </footer>
 </div>

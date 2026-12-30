@@ -20,7 +20,7 @@
   .brand{font-size:12.5px;letter-spacing:.34em;color:var(--gold);opacity:.85}
   h1{font-size:clamp(22px,5vw,32px);margin:8px 0 8px;letter-spacing:.05em}
   .lead{color:var(--sub);font-size:14px;line-height:1.8;margin:0}
-  .backbtn{position:fixed;left:12px;top:14px;z-index:15;width:34px;height:34px;display:inline-flex;align-items:center;
+  .backbtn{position:fixed;left:12px;top:14px;z-index:15;width:44px;height:44px;display:inline-flex;align-items:center;
     justify-content:center;border-radius:50%;color:rgba(232,205,121,.62);text-decoration:none;
     border:1px solid rgba(201,162,39,.16);background:rgba(11,16,32,.12);backdrop-filter:blur(6px);
     -webkit-backdrop-filter:blur(6px);transition:color .18s,border-color .18s,background .18s}
@@ -51,7 +51,7 @@
   .card .thumb{width:84px;align-self:start;border-radius:8px;overflow:hidden;border:1px solid rgba(201,162,39,.4);background:#0d1526;line-height:0}
   .card .thumb img{width:100%;height:auto;display:block}
   .card h3{margin:0 0 4px;font-size:15.5px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
-  .card h3 .tag{font-size:11.5px;color:var(--sub);font-weight:400;letter-spacing:.02em}
+  .card h3 .tag{font-size:12.5px;color:var(--sub);font-weight:400;letter-spacing:.02em}
   .card .kw{margin:0 0 6px;font-size:12.5px;color:var(--gold2);letter-spacing:.02em}
   .card p{margin:0 0 5px;font-size:14px;line-height:1.82;color:#e6dfcd}
   .card p b{display:inline-block;min-width:36px;color:var(--gold2);font-weight:600}
@@ -59,13 +59,13 @@
   footer{margin-top:34px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);
     color:#7c8399;font-size:12px;line-height:1.9}
   footer a{color:var(--gold2);text-decoration:none}
+  @media(max-width:640px){
+    footer .lnav{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+    footer .lnav .sep{display:none}
+    footer .lnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+      border:1px solid var(--line);border-radius:999px;background:rgba(201,162,39,.07)}
+  }
   @media(max-width:400px){.card{grid-template-columns:72px 1fr;gap:10px} .card .thumb{width:72px}}
-  /* hermesviews（瀏覽次數） */
-  .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
-        border-top:2px dashed #d9d1c2;font-size:13px;color:#6d665f}
-  .viewsline .vnum{color:#364e70}
-  .viewsline .vnum.vnum-on{color:#b03a2e}
-  .viewsline .vnum.vnum-off{color:#6d665f}
 </style>
 <!-- hermes-seo -->
 <meta name="keywords" content="小R頻道, 小R 頻道, 小R, 小R老師, xiaor, AI 助理實測, 股市觀察, 多益英文, 台股觀察">
@@ -80,9 +80,6 @@
 <meta name="twitter:description" content="完整 78 張塔羅牌義：22 張大阿爾克那與權杖、聖杯、寶劍、錢幣四花色，含象徵故事、正位與逆位解說，以及三牌陣讀法教學。">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"小R頻道","alternateName":["小R","小R頻道","小R 頻道","小R老師","xiaor"],"url":"https://littler5071.github.io/","inLanguage":"zh-Hant","publisher":{"@type":"Organization","name":"小R頻道","alternateName":["小R頻道"],"url":"https://littler5071.github.io/","sameAs":["https://www.youtube.com/channel/UCl-5q4SoIybOvibMN1kRpsw"]},"potentialAction":{"@type":"SearchAction","target":"https://littler5071.github.io/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <!-- /hermes-seo -->
-<link rel="stylesheet" href="../../nav.css?v=5fb2aa7a">
-<script defer src="../../nav.js?v=edb73412"></script>
-<script defer src="../../counter.js?v=e837f732"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1022,7 +1019,7 @@
   <footer>
     <p>牌義整理：小R頻道｜78 張（大阿爾克那 22＋四花色 56）<br>
     牌面：Rider–Waite–Smith 塔羅（1909，Pamela Colman Smith 繪，公版）</p>
-    <p><a href="../">← 回三牌塔羅抽牌</a>　·　<a href="../../">回小R頻道首頁</a></p>
+    <p class="lnav"><a href="../">← 回三牌塔羅抽牌</a><span class="sep">　·　</span><a href="../../">回小R頻道首頁</a></p>
     <p>娛樂用途。塔羅不提供醫療、投資、法律建議；重大決定請找專業人士。</p>
   </footer>
 </div>
@@ -1053,6 +1050,5 @@ q.addEventListener('input', () => {
   });
 });
 </script>
-<div class="viewsline">瀏覽次數 <span class="vnum" data-views-fallback="3" data-views>—</span></div>
 </body>
 </html>
