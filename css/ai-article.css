@@ -137,3 +137,8 @@ ul.plain li{margin:8px 0}
 @media (max-width:640px){
   .article{ padding:26px 24px 72px; }
 }
+/* 頁尾返回連結：手機命中框 16→45px（純 ::after，視覺與版位不變） */
+@media (max-width:640px){
+  footer a{position:relative}
+  footer a::after{content:"";position:absolute;left:-6px;right:-6px;top:-15px;bottom:-15px}
+}
