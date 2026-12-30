@@ -174,6 +174,9 @@ CSS = """  a.back{display:inline-block;margin:2px 0 12px;font-size:14.5px;text-d
   article.tip ul{margin:0;padding-left:20px;font-size:15px;color:var(--soft)}
   article.tip ul li{margin:4px 0}
   ul.how{font-size:15.5px} ul.how li{margin:6px 0}
+  /* 練習資源連結：手機命中框 ≥44px（視覺與版位不變） */
+  @media (max-width:640px){ul.how li>a{position:relative}
+    ul.how li>a::after{content:"";position:absolute;left:-4px;right:-4px;top:-13px;bottom:-13px}}
   .embed{position:relative;width:100%;max-width:820px;aspect-ratio:16/9;margin:10px 0 6px}
   .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px;background:#000}
   @supports not (aspect-ratio:16/9){.embed{height:0;padding-bottom:56.25%}}

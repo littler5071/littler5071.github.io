@@ -24,6 +24,9 @@
   th{background:rgba(255,253,246,.9);font-weight:400;color:var(--soft);white-space:nowrap}
   .scroll{overflow-x:auto}
   ul.how{font-size:15.5px} ul.how li{margin:7px 0}
+  /* 延伸閱讀連結：手機命中框 ≥44px（視覺與版位不變） */
+  @media (max-width:640px){ul.how li>a{position:relative}
+    ul.how li>a::after{content:"";position:absolute;left:-4px;right:-4px;top:-13px;bottom:-13px}}
   .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
   .two .box{background:#fffdf6;border:2px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;padding:12px 14px;font-size:14.5px}
   .dim{color:var(--soft);font-size:14px}
