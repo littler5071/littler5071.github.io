@@ -20,6 +20,7 @@
   .wrap{max-width:900px;margin:0 auto;padding:28px clamp(18px,5vw,40px) 72px}
   .backlink{display:inline-block;color:var(--sub);text-decoration:none;font-size:14px;margin-bottom:14px}
   .backlink:hover{color:var(--accent)}
+  @media (max-width:640px){.backlink{position:relative}.backlink::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px}}
   h1{font-size:clamp(25px,4.6vw,36px);line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
   .lead{color:var(--sub);font-size:15.5px;margin:0 0 8px}
   .stamp{font-size:13px;color:var(--sub);margin:0 0 24px}

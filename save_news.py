@@ -421,6 +421,7 @@ def build_hub():
  .card h2{{font-size:20px;margin:0 0 4px}}
  .dim{{color:var(--soft);font-size:14px;margin:4px 0}}
  .btn{{display:inline-block;margin-top:8px;font-size:15px;color:var(--blue);text-decoration:none;border-bottom:1.5px solid currentColor}}
+ @media (max-width:640px){{.btn{{position:relative}}.btn::after{{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px}}}}
 </style></head><body><div class="wrap">
 <h1>新聞與晨報</h1>
 <p class="dim">固定網址，每天更新；舊的留在底下「歷期」。</p>
