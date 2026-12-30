@@ -137,9 +137,17 @@ def main():
   th{background:rgba(255,253,246,.9);font-weight:400;color:var(--soft);white-space:nowrap}
   td.num{font-family:"Microsoft JhengHei",system-ui,sans-serif;white-space:nowrap}
   td a{color:var(--blue);text-decoration:none;border-bottom:1.5px solid rgba(54,78,112,.35)}
+  /* hermes tapit 20261231：手機放大專案連結命中框（含跨行每行 ≥44px），底線位置與版位不變 */
+  @media (max-width:640px){
+    td a{padding:14px 0;margin:-14px 0;border-bottom:0;
+         background-image:linear-gradient(rgba(54,78,112,.35),rgba(54,78,112,.35));
+         background-size:100% 1.5px;background-position:0 calc(100% - 14px);background-repeat:no-repeat}
+  }
+
 </style>
 </head>
 <body>
+
 <div class="wrap">
   <a class="back" href="../">← 回程式設計</a>
   <a class="back" style="margin-left:14px" href="../../">← 回影片索引</a>
