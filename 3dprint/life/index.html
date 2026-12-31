@@ -39,6 +39,7 @@
   .kbody{flex:1;min-width:0}
   ul.models a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid #f0c9c0}
   ul.models a:hover{color:var(--accent);border-color:var(--accent)}
+  @media (max-width:640px){ul.models a{position:relative}ul.models a::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}}
   .dl{display:inline-block;margin-left:8px;font-size:13px;color:var(--accent);font-weight:700}
   .tip3{display:block;margin-top:6px;padding:7px 10px;background:#f3eee4;border-left:3px solid #b03a2e;
     border-radius:6px;font-size:13px;line-height:1.65;color:#4a443c}
