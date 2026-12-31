@@ -116,7 +116,7 @@
           else q.appendChild(info);
         }
         info.setAttribute('style', 'margin:6px 0 0;font-size:14px;color:#8a3b2e;' +
-          'background:#fdf0ec;border-left:4px solid #bf4a3a;border-radius:0 8px 8px 0;padding:6px 10px');
+          'background:#fdf0ec;border-left:4px solid #b03a2e;border-radius:0 8px 8px 0;padding:6px 10px');
         info.innerHTML = '你選 <b>' + 'ABCD'[picked] + '</b>（' + txtOf(lis[picked]) + '）' +
           '　→　正解 <b>' + 'ABCD'[a] + '</b>（' + txtOf(lis[a]) + '）';
         var body = q.querySelector('.solbody');
