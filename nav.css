@@ -57,3 +57,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus
   box-shadow:0 0 0 2px #fffdf7;border-radius:4px}
 .hnav a:focus-visible{outline-color:#364e70;outline-offset:1px;border-radius:999px}
 .hdrop a:focus-visible{outline-color:#364e70;border-radius:9px}
+
+/* ── 跳至主要內容（WCAG 2.4.1 Bypass Blocks）：平時收在畫面外，第一個 Tab 才出現 ── */
+.hskip{position:fixed;left:10px;top:-80px;z-index:10000;display:inline-flex;align-items:center;
+  min-height:44px;padding:8px 16px;background:#fffdf7;color:#364e70;
+  border:2px solid #364e70;border-radius:10px;font-size:15px;font-weight:700;
+  text-decoration:none;box-shadow:0 6px 18px rgba(38,34,30,.18)}
+.hskip:focus{top:10px}
+.hskip:focus-visible{outline-color:#b03a2e}
+#main{scroll-margin-top:64px}
+#main:focus{outline:none;box-shadow:none}   /* 容器只是錨點，不畫整頁紅框 */
+@media(max-width:640px){#main{scroll-margin-top:112px}}

@@ -224,7 +224,25 @@
     if (!body) return;
     var old = document.querySelector('nav.' + CLASS);
     if (old) old.remove();          // 保險：萬一頁面還留著舊的靜態選單
+
+    /* WCAG 2.4.1 跳過重複導覽：第一個 Tab 顯示「跳至主要內容」，Enter 直接把
+       焦點移到內文起點，Tab 不會再從選單第一項走起。平時收在畫面外、不影響版面。
+       目標由 JS 標記，432 頁不必逐一改 HTML。 */
+    var main = document.getElementById('main') ||
+               document.querySelector('main,.wrap,article,header,h1');
+    if (main) {
+      if (!main.id) main.id = 'main';
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+    }
+    var skip = document.querySelector('a.hskip');
+    if (main && !skip) {
+      skip = document.createElement('a');
+      skip.className = 'hskip';
+      skip.href = '#main';
+      skip.textContent = '跳至主要內容';
+    }
     body.insertBefore(nav, body.firstChild);
+    if (skip) body.insertBefore(skip, nav);
   }
 
   if (document.readyState === 'loading') {
