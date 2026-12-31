@@ -143,15 +143,34 @@ def inject(path):
     return "ok（移除舊樣式 %d 行）" % n_css
 
 
+def sync_news_ver(path):
+    """新聞日頁（news/<kind>/<YYYYMMDD>.html，非 index.html）只同步 nav 版本碼。
+
+    這些日頁不是 index.html，全站 inject 不會掃到；版本碼留在舊雜湊時，
+    瀏覽器會繼續吃快取的舊 nav.css（少了 focus-visible／對比修正）。
+    只換 ?v=，不碰頁面其它內容（行情數字與內文維持原樣）。
+    """
+    html = open(path, encoding="utf-8").read()
+    orig = html
+    html = re.sub(r'(nav\.css\?v=)[0-9a-f]+', lambda m: m.group(1) + asset_ver("nav.css"), html)
+    html = re.sub(r'(nav\.js\?v=)[0-9a-f]+', lambda m: m.group(1) + asset_ver("nav.js"), html)
+    if html == orig:
+        return "unchanged"
+    open(path, "w", encoding="utf-8", newline="\n").write(html)
+    return "ok（同步 nav 版本碼）"
+
+
 def main():
     pages = sorted(p for p in glob.glob(os.path.join(SITE, "**", "index.html"), recursive=True)
                    if ".git" not in p)
-    for p in pages:
+    news_days = sorted(p for p in glob.glob(os.path.join(SITE, "news", "*", "*.html"))
+                       if not p.endswith("/index.html"))
+    for p, fn in [(p, inject) for p in pages] + [(p, sync_news_ver) for p in news_days]:
         rel = os.path.relpath(p, SITE).replace("\\", "/")
         if ONLY and not rel.startswith(ONLY):
             continue
-        print(rel, "→", inject(p))
-    print(f"共 {len(pages)} 頁")
+        print(rel, "→", fn(p))
+    print(f"共 {len(pages)} 頁＋{len(news_days)} 新聞日頁")
     return 0
 
 
