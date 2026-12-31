@@ -115,6 +115,43 @@
         btn.classList.remove('open');
         btn.setAttribute('aria-expanded', 'false');
       }
+      function links() { return panel.querySelectorAll('a'); }
+      function focusFirst() { var l = links(); if (l.length) l[0].focus(); }
+      /* 鍵盤可操作：焦點在觸發鈕時 Enter／空白／↓（或 Tab 且面板已開）進面板第一項；
+         面板內 ↑／↓／Home／End 移動；Esc 收合並把焦點還給觸發鈕；
+         Tab 從第一項 Shift+Tab 回觸發鈕、從最後一項 Tab 離開時收合。
+         面板掛在 body 尾端，原本只用 Tab 不會進得去，所以要自己接。 */
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+          focusFirst();
+        } else if (e.key === 'Tab' && !e.shiftKey && panel.classList.contains('open')) {
+          e.preventDefault();
+          focusFirst();
+        }
+      });
+      panel.addEventListener('keydown', function (e) {
+        var l = Array.prototype.slice.call(links());
+        var i = l.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (l.length) l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus();
+        } else if (e.key === 'Home' && i >= 0) {
+          e.preventDefault(); l[0].focus();
+        } else if (e.key === 'End' && i >= 0) {
+          e.preventDefault(); l[l.length - 1].focus();
+        } else if (e.key === 'Escape') {
+          e.preventDefault(); close(); btn.focus();
+        } else if (e.key === 'Tab' && e.shiftKey && i <= 0) {
+          e.preventDefault(); close(); btn.focus();
+        } else if (e.key === 'Tab' && !e.shiftKey && i === l.length - 1) {
+          close();
+        }
+      });
+      panel.addEventListener('focusout', function (e) {
+        if (!panel.contains(e.relatedTarget) && e.relatedTarget !== btn) close();
+      });
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         // 桌面滑過就開，再點一次不關，避免游標要移去面板時消失；
