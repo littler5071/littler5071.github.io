@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美股晨報 2027/01/01｜小R頻道</title>
+<link rel="stylesheet" href="/css/index.css">
+<link rel="stylesheet" href="/./nav.css?v=1b793e29">
+<script defer src="/./nav.js?v=1f7babab"></script>
+<style>
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px 40px}
+  h1{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:18px 0 6px}
+  .meta{color:var(--soft);font-size:14px;margin-bottom:16px}
+  .body{font-size:17px;line-height:1.9;color:var(--ink)}
+  .body .blk{border-top:1px solid #e7e0d2;padding:14px 0 4px}
+  .body .blk:first-child{border-top:0;padding-top:4px}
+  .body h3{font-size:17.5px;margin:0 0 8px;display:flex;align-items:baseline;gap:8px;font-weight:700}
+  .body h3 .dt{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;transform:translateY(-1px)}
+  .body ul{margin:0;padding-left:18px}
+  .body ul.brk{padding-left:0;list-style:none}
+  .body ul.brk li{margin:9px 0;line-height:1.7}
+  .body ul.brk a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(54,78,112,.28)}
+  .body ul.brk a:active{opacity:.7}
+  .body ul.brk .src{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+  .body .brknote{font-size:12.5px;color:var(--soft);line-height:1.7;margin:8px 0 0}
+  .body ul li.imgli{list-style:none;padding-left:0;margin:2px 0 6px}
+  .body img.mdimg{display:block;width:100%;max-width:640px;height:auto;margin:10px 0;
+    border:1px solid #ece6da;border-radius:12px;background:#fff}
+  .body ul.brkcard{list-style:none;padding:0;margin:6px 0 0}
+  .body ul.brkcard li.brkrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start;
+    padding:9px 0;border-bottom:1px dashed #e7e0d2}
+  .body ul.brkcard li.brkrow:last-child{border-bottom:0}
+  .body ul.brkcard .l b{font-size:15px;letter-spacing:.01em}
+  .body ul.brkcard .bk{display:inline-block;margin-left:6px;font-size:11.5px;color:var(--soft)}
+  .body ul.brkcard .ac{display:block;font-size:13px;color:#8a5a2b;margin-top:2px}
+  .body ul.brkcard .r{text-align:right;white-space:nowrap}
+  .body ul.brkcard .tg{display:block;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .body ul.brkcard .r a{display:inline-block;position:relative;margin-top:3px;font-size:12px;color:var(--blue);text-decoration:none;
+    border-bottom:1px solid rgba(54,78,112,.3)}
+  .body ul.brkcard .r a::after{content:"";position:absolute;left:-10px;right:-2px;top:-12px;bottom:-12px}
+  .body li{margin:5px 0;line-height:1.85}
+  .body p{font-size:17px;line-height:1.9;margin:8px 0}
+  .body .night{background:#fffdf6;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+  .body .night .big{font-size:19px;margin:2px 0 4px}
+  .body .night .up{color:var(--red)} .body .night .dn{color:var(--green)}
+  .body .night .dim{font-size:13.5px;color:var(--soft);margin:0}
+  .idxgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .idxcard{background:#fffdf6;border:2px solid var(--line);border-radius:14px;padding:10px 12px 6px}
+  .idxcard .nm{font-size:13px;color:var(--soft)}
+  .idxcard .px{font-size:17px;font-weight:700;margin:1px 0}
+  .idxcard .chg{font-size:13.5px;margin-bottom:2px}
+  .idxcard .asof{font-size:11.5px;color:var(--soft);margin-top:2px}
+  .idxcard .up{color:var(--red)} .idxcard .dn{color:var(--green)}
+  .spark{display:block;width:100%;height:auto}
+  .spark text{font-family:inherit}
+  @media (min-width:640px){ .idxgrid{grid-template-columns:repeat(4,1fr)} }
+  .body p.li{padding-left:6px}
+  .body h3{font-size:18px;margin:22px 0 6px}
+  .body b{color:var(--ink)}
+  .body code{background:#f3efe4;padding:1px 5px;border-radius:5px;font-size:15px}
+  .arch{margin-top:34px;border-top:2px dashed #d9d1c2;padding-top:14px}
+  .arch h3{font-size:16px;color:var(--soft);font-weight:400;margin:0 0 8px}
+  .arch a{display:inline-block;position:relative;margin:0 10px 18px 0;font-size:14.5px;color:var(--blue);text-decoration:none;border-bottom:1.5px solid currentColor}
+  .arch a::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}
+  a.back{display:inline-block;position:relative;margin:14px 0 0;font-size:14.5px;text-decoration:none;color:var(--blue);border-bottom:1.5px solid currentColor}
+  a.back::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}
+  /* hermes tapit 20261231 */
+  @media (max-width:640px){
+    .body ul.brk a{position:relative}
+    .body ul.brk a::after{content:"";position:absolute;left:-4px;right:-4px;top:-11px;bottom:-11px}
+    .arch a{margin:0 10px 24px 0}
+    .arch a::after{top:-12px;bottom:-12px}
+    a.back::after{top:-12px;bottom:-12px}
+  }
+</style>
+<link rel="canonical" href="https://littler5071.github.io/news/us/20270101.html">
+</head>
+<body>
+<div class="wrap">
+<h1>美股晨報 2027/01/01</h1>
+<div class="meta">上一個美股交易日的四大指數、強弱族群、三件後續消息與對台股的影響</div>
+<div class="body">
+<section class="blk idxsec"><h3><span class="dt"></span>美股指數、商品與匯率（近 30 個交易日）</h3><div class="idxgrid"><a class="idxcard" href="https://finance.yahoo.com/quote/%5EDJI/" target="_blank" rel="noopener" title="Yahoo Finance：道瓊"><div class="nm">道瓊</div><div class="px">49,520.78</div><div class="chg dn">▼0.88%</div><svg class="spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">47,288</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">48,753</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">50,218</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">51,683</text><polygon points="6.0,30.3 10.9,46.8 15.8,61.1 20.7,39.3 25.6,33.0 30.5,30.5 35.4,21.6 40.3,20.9 45.2,19.2 50.1,14.4 55.0,15.9 59.9,21.8 64.8,27.0 69.7,22.2 74.6,22.2 79.4,46.1 84.3,48.4 89.2,55.8 94.1,67.6 99.0,64.6 103.9,48.7 108.8,39.7 113.7,36.3 118.6,36.6 123.5,31.7 128.4,25.2 133.3,26.0 138.2,26.4 143.1,33.8 148.0,40.5 148,74 6,74" fill="#1f7a4d" fill-opacity="0.08"/><polyline points="6.0,30.3 10.9,46.8 15.8,61.1 20.7,39.3 25.6,33.0 30.5,30.5 35.4,21.6 40.3,20.9 45.2,19.2 50.1,14.4 55.0,15.9 59.9,21.8 64.8,27.0 69.7,22.2 74.6,22.2 79.4,46.1 84.3,48.4 89.2,55.8 94.1,67.6 99.0,64.6 103.9,48.7 108.8,39.7 113.7,36.3 118.6,36.6 123.5,31.7 128.4,25.2 133.3,26.0 138.2,26.4 143.1,33.8 148.0,40.5" fill="none" stroke="#1f7a4d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="40.5" r="3.2" fill="#1f7a4d"/><circle cx="148.0" cy="40.5" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11/18</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">12/10</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12/31</text></svg></a><a class="idxcard" href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener" title="Yahoo Finance：S&amp;P 500"><div class="nm">S&amp;P 500</div><div class="px">7,265.61</div><div class="chg dn">▼0.90%</div><svg class="spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">6,829</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">7,051</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">7,273</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">7,495</text><polygon points="6.0,25.0 10.9,39.6 15.8,65.9 20.7,33.6 25.6,37.1 30.5,39.0 35.4,27.6 40.3,22.9 45.2,17.0 50.1,17.3 55.0,16.9 59.9,27.6 64.8,35.0 69.7,31.6 74.6,31.5 79.4,52.5 84.3,50.5 89.2,58.6 94.1,67.6 99.0,59.6 103.9,37.6 108.8,27.2 113.7,22.5 118.6,25.6 123.5,19.6 128.4,14.4 133.3,15.6 138.2,18.1 143.1,24.2 148.0,30.8 148,74 6,74" fill="#1f7a4d" fill-opacity="0.08"/><polyline points="6.0,25.0 10.9,39.6 15.8,65.9 20.7,33.6 25.6,37.1 30.5,39.0 35.4,27.6 40.3,22.9 45.2,17.0 50.1,17.3 55.0,16.9 59.9,27.6 64.8,35.0 69.7,31.6 74.6,31.5 79.4,52.5 84.3,50.5 89.2,58.6 94.1,67.6 99.0,59.6 103.9,37.6 108.8,27.2 113.7,22.5 118.6,25.6 123.5,19.6 128.4,14.4 133.3,15.6 138.2,18.1 143.1,24.2 148.0,30.8" fill="none" stroke="#1f7a4d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="30.8" r="3.2" fill="#1f7a4d"/><circle cx="148.0" cy="30.8" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11/18</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">12/10</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12/31</text></svg></a><a class="idxcard" href="https://finance.yahoo.com/quote/%5EIXIC/" target="_blank" rel="noopener" title="Yahoo Finance：那斯達克"><div class="nm">那斯達克</div><div class="px">24,493.17</div><div class="chg dn">▼0.96%</div><svg class="spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">22,309</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">23,371</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">24,433</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">25,495</text><polygon points="6.0,30.1 10.9,41.5 15.8,67.6 20.7,37.1 25.6,44.5 30.5,47.6 35.4,36.3 40.3,29.1 45.2,22.4 50.1,24.7 55.0,23.0 59.9,35.1 64.8,42.6 69.7,38.4 74.6,37.7 79.4,52.8 84.3,47.5 89.2,53.3 94.1,57.5 99.0,50.4 103.9,30.3 108.8,20.6 113.7,17.9 118.6,23.5 123.5,17.7 128.4,14.4 133.3,16.4 138.2,19.6 143.1,23.9 148.0,28.8 148,74 6,74" fill="#1f7a4d" fill-opacity="0.08"/><polyline points="6.0,30.1 10.9,41.5 15.8,67.6 20.7,37.1 25.6,44.5 30.5,47.6 35.4,36.3 40.3,29.1 45.2,22.4 50.1,24.7 55.0,23.0 59.9,35.1 64.8,42.6 69.7,38.4 74.6,37.7 79.4,52.8 84.3,47.5 89.2,53.3 94.1,57.5 99.0,50.4 103.9,30.3 108.8,20.6 113.7,17.9 118.6,23.5 123.5,17.7 128.4,14.4 133.3,16.4 138.2,19.6 143.1,23.9 148.0,28.8" fill="none" stroke="#1f7a4d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="28.8" r="3.2" fill="#1f7a4d"/><circle cx="148.0" cy="28.8" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11/18</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">12/10</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12/31</text></svg></a><a class="idxcard" href="https://finance.yahoo.com/quote/%5ESOX/" target="_blank" rel="noopener" title="Yahoo Finance：費半"><div class="nm">費半</div><div class="px">9,339.92</div><div class="chg dn">▼1.60%</div><svg class="spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">8,194</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">8,932</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">9,671</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">10,409</text><polygon points="6.0,30.5 10.9,37.5 15.8,67.6 20.7,32.5 25.6,55.0 30.5,56.7 35.4,44.4 40.3,36.9 45.2,23.7 50.1,31.3 55.0,20.1 59.9,39.2 64.8,50.2 69.7,52.0 74.6,43.2 79.4,56.1 84.3,45.0 89.2,53.4 94.1,54.7 99.0,39.0 103.9,14.8 108.8,14.4 113.7,16.4 118.6,30.2 123.5,25.2 128.4,27.8 133.3,25.4 138.2,31.1 143.1,35.3 148.0,39.9 148,74 6,74" fill="#1f7a4d" fill-opacity="0.08"/><polyline points="6.0,30.5 10.9,37.5 15.8,67.6 20.7,32.5 25.6,55.0 30.5,56.7 35.4,44.4 40.3,36.9 45.2,23.7 50.1,31.3 55.0,20.1 59.9,39.2 64.8,50.2 69.7,52.0 74.6,43.2 79.4,56.1 84.3,45.0 89.2,53.4 94.1,54.7 99.0,39.0 103.9,14.8 108.8,14.4 113.7,16.4 118.6,30.2 123.5,25.2 128.4,27.8 133.3,25.4 138.2,31.1 143.1,35.3 148.0,39.9" fill="none" stroke="#1f7a4d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="39.9" r="3.2" fill="#1f7a4d"/><circle cx="148.0" cy="39.9" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11/18</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">12/10</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12/31</text></svg></a><a class="idxcard" href="https://finance.yahoo.com/quote/GC=F/" target="_blank" rel="noopener" title="Yahoo Finance：黃金"><div class="nm">黃金</div><div class="px">3,588.90</div><div class="chg up">▲1.56%</div><svg class="spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">3,481</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">3,599</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">3,718</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">3,836</text><polygon points="6.0,25.5 10.9,36.0 15.8,67.6 20.7,42.3 25.6,59.0 30.5,63.8 35.4,44.5 40.3,39.7 45.2,46.7 50.1,37.1 55.0,20.1 59.9,17.8 64.8,17.5 69.7,15.3 74.6,14.4 79.4,24.8 84.3,25.2 89.2,35.2 94.1,26.2 99.0,44.7 103.9,26.9 108.8,37.4 113.7,45.2 118.6,50.5 123.5,48.4 128.4,43.2 133.3,51.3 138.2,58.5 143.1,64.2 148.0,54.0 148,74 6,74" fill="#c2452d" fill-opacity="0.08"/><polyline points="6.0,25.5 10.9,36.0 15.8,67.6 20.7,42.3 25.6,59.0 30.5,63.8 35.4,44.5 40.3,39.7 45.2,46.7 50.1,37.1 55.0,20.1 59.9,17.8 64.8,17.5 69.7,15.3 74.6,14.4 79.4,24.8 84.3,25.2 89.2,35.2 94.1,26.2 99.0,44.7 103.9,26.9 108.8,37.4 113.7,45.2 118.6,50.5 123.5,48.4 128.4,43.2 133.3,51.3 138.2,58.5 143.1,64.2 148.0,54.0" fill="none" stroke="#c2452d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="54.0" r="3.2" fill="#c2452d"/><circle cx="148.0" cy="54.0" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11/18</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">12/10</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12/31</text></svg></a><a class="idxcard" href="https://finance.yahoo.com/quote/CL=F/" target="_blank" rel="noopener" title="Yahoo Finance：石油"><div class="nm">石油</div><div class="px">80.64</div><div class="chg up">▲5.61%</div><svg class="spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">74.77</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">79.28</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">83.79</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">88.30</text><polygon points="6.0,32.6 10.9,32.8 15.8,29.1 20.7,47.7 25.6,38.5 30.5,30.5 35.4,33.5 40.3,36.8 45.2,17.2 50.1,14.4 55.0,27.2 59.9,33.1 64.8,40.7 69.7,37.3 74.6,38.7 79.4,39.2 84.3,62.1 89.2,60.6 94.1,67.6 99.0,56.6 103.9,41.1 108.8,42.4 113.7,39.0 118.6,27.3 123.5,42.2 128.4,44.0 133.3,49.0 138.2,53.7 143.1,66.2 148.0,45.4 148,74 6,74" fill="#c2452d" fill-opacity="0.08"/><polyline points="6.0,32.6 10.9,32.8 15.8,29.1 20.7,47.7 25.6,38.5 30.5,30.5 35.4,33.5 40.3,36.8 45.2,17.2 50.1,14.4 55.0,27.2 59.9,33.1 64.8,40.7 69.7,37.3 74.6,38.7 79.4,39.2 84.3,62.1 89.2,60.6 94.1,67.6 99.0,56.6 103.9,41.1 108.8,42.4 113.7,39.0 118.6,27.3 123.5,42.2 128.4,44.0 133.3,49.0 138.2,53.7 143.1,66.2 148.0,45.4" fill="none" stroke="#c2452d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="45.4" r="3.2" fill="#c2452d"/><circle cx="148.0" cy="45.4" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11/18</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">12/10</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12/31</text></svg></a><a class="idxcard" href="https://finance.yahoo.com/quote/TWD=X/" target="_blank" rel="noopener" title="Yahoo Finance：美元兌台幣"><div class="nm">美元兌台幣</div><div class="px">33.11</div><div class="chg up">▲0.33%</div><svg class="spark" viewBox="0 0 200 96" aria-hidden="true"><line x1="6" y1="74.0" x2="148" y2="74.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="77.0" font-size="13" fill="#524c45">32.81</text><line x1="6" y1="52.0" x2="148" y2="52.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="55.0" font-size="13" fill="#524c45">32.95</text><line x1="6" y1="30.0" x2="148" y2="30.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="33.0" font-size="13" fill="#524c45">33.09</text><line x1="6" y1="8.0" x2="148" y2="8.0" stroke="#ebe7df" stroke-width="1"/><text x="152" y="11.0" font-size="13" fill="#524c45">33.23</text><polygon points="6.0,54.9 10.9,39.8 15.8,51.0 20.7,67.6 25.6,56.3 30.5,14.4 35.4,56.8 40.3,45.9 45.2,63.8 50.1,59.4 55.0,49.8 59.9,56.7 64.8,37.7 69.7,49.4 74.6,50.1 79.4,44.1 84.3,38.2 89.2,37.0 94.1,35.4 99.0,27.7 103.9,33.5 108.8,28.5 113.7,27.7 118.6,41.5 123.5,31.8 128.4,35.5 133.3,46.3 138.2,34.4 143.1,43.0 148.0,26.1 148,74 6,74" fill="#c2452d" fill-opacity="0.08"/><polyline points="6.0,54.9 10.9,39.8 15.8,51.0 20.7,67.6 25.6,56.3 30.5,14.4 35.4,56.8 40.3,45.9 45.2,63.8 50.1,59.4 55.0,49.8 59.9,56.7 64.8,37.7 69.7,49.4 74.6,50.1 79.4,44.1 84.3,38.2 89.2,37.0 94.1,35.4 99.0,27.7 103.9,33.5 108.8,28.5 113.7,27.7 118.6,41.5 123.5,31.8 128.4,35.5 133.3,46.3 138.2,34.4 143.1,43.0 148.0,26.1" fill="none" stroke="#c2452d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="148.0" cy="26.1" r="3.2" fill="#c2452d"/><circle cx="148.0" cy="26.1" r="1.4" fill="#fffdf6"/><text x="6.0" y="90" font-size="11" fill="#524c45" text-anchor="start">11/19</text><text x="79.4" y="90" font-size="11" fill="#524c45" text-anchor="middle">12/10</text><text x="148.0" y="90" font-size="11" fill="#524c45" text-anchor="end">12/31</text></svg></a></div></section><section class="blk">
+<ul>
+<li>美股晨報（2027/01/01｜上一個美股交易日 12/31 週四）</li>
+</ul>
+</section>
+<section class="blk">
+<h3><span class="dt"></span>① 四大指數收盤（12/31）</h3>
+<ul>
+<li>費城半導體 9,339.92　▼1.60%（−151.43 點）</li>
+<li>一句話原因：《紐約時報》報導川普政府研議新一輪對伊朗軍事行動，帶動油價飆升約 6%、10 年期美債殖利率升至 5.20%，壓抑科技與 AI 權值，四大指數連四黑；全年 S&amp;P 500 仍收漲 6.14%。<a href="https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-notch-single-digit-gains-in-2026-despite-late-year-slump-210149147.html" target="_blank" rel="noopener">來源</a>｜<a href="https://ceoeconomy.com/article/nyse-market-close-2026-12-31" target="_blank" rel="noopener">來源</a></li>
+</ul>
+</section>
+<section class="blk">
+<h3><span class="dt"></span>② 最強／最弱族群</h3>
+<ul>
+<li>最強：能源 +0.11% 為 11 大類股唯一收紅，WTI 原油大漲 5.9% 收 80.87 美元；原物料個別股受美國精煉銅關稅帶動，Freeport-McMoRan 大漲 12.53%。<a href="https://swingfolio.com/daily/us/2026-12-31/afternoon" target="_blank" rel="noopener">來源</a></li>
+<li>最弱：工業 −1.49% 墊底，航空股受燃油成本擠壓（阿拉斯加航空 −6.65%）；科技 −1.37% 居次，11 大類股中 10 類收黑。<a href="https://swingfolio.com/daily/us/2026-12-31/afternoon" target="_blank" rel="noopener">來源</a></li>
+</ul>
+</section>
+<section class="blk">
+<h3><span class="dt"></span>③ 三件會影響後續的消息</h3>
+<ul>
+<li>Fed：12 月會議紀錄顯示幾乎所有與會者認同需進一步升息，CME FedWatch 定價 1 月升息 25bp 機率逾 85%，1/26–27 開會前偏鷹基調未變。<a href="https://aninews.in/news/business/us-initial-jobless-claims-rise-by-6000-to-188000-in-week-ended-december-2620261231192445" target="_blank" rel="noopener">來源</a>｜<a href="https://tickerspark.ai/market/jobless-claims-rise-but-layoffs-stay-near-historic-lows-1798756555042" target="_blank" rel="noopener">來源</a></li>
+<li>經濟數據：12/26 當週初領失業金 18.8 萬人，較前週修正值增 6,000、略高於預期 18.5 萬；續領 163.7 萬人降至 2023 年 2 月以來低點，就業市場呈現「低僱、低裁」。<a href="https://aninews.in/news/business/us-initial-jobless-claims-rise-by-6000-to-188000-in-week-ended-december-2620261231192445" target="_blank" rel="noopener">來源</a></li>
+<li>事件：美國 1/1 起對進口精煉銅課 15% 關稅（一年後升至 30%）；1/4 為 2027 年首個美股交易日，1/5 將公布 12 月 ISM 製造業 PMI 與 JOLTS 職缺，為開年首組重點數據。<a href="https://swingfolio.com/daily/us/2026-12-31/afternoon" target="_blank" rel="noopener">來源</a></li>
+</ul>
+</section>
+<section class="blk">
+<h3><span class="dt"></span>④【台指期夜盤】</h3>
+<ul>
+<li>台指期夜盤資料未取得。</li>
+</ul>
+</section>
+<section class="blk">
+<h3><span class="dt"></span>⑤【對台股的影響】</h3>
+<ul>
+<li>費半跌 1.60%，輝達 −1.33%、美光 −2.61%；台積電 ADR 跌 2.29 美元、0.67% 收 339.09 美元，跌幅明顯小於費半。電子權值與 AI 供應鏈開盤情緒可能偏空，但 ADR 相對抗跌，衝擊是否收斂仍看現貨承接。<a href="https://ec.ltn.com.tw/article/breakingnews/5689467" target="_blank" rel="noopener">來源</a></li>
+<li>籌碼與匯率：台股 12/31 封關跌 240.64 點收 38,835.27 點，三大法人賣超 214.15 億元（外資賣超 214.71 億元）；新台幣貶 3.8 分收 33.088 元，創 23 年最低封關價，外資賣股匯出搭配強勢美元是主要觀察點。<a href="https://money.udn.com/money/story/5607/9973293" target="_blank" rel="noopener">來源</a>｜<a href="https://finance.ettoday.net/news/3297907" target="_blank" rel="noopener">來源</a>｜<a href="https://money.udn.com/money/story/5616/9973667" target="_blank" rel="noopener">來源</a></li>
+<li>今天台股元旦休市，1/4 開盤要盯兩個變數：一是美股四連黑、油價與美債殖利率同步走高後，AI 供應鏈與電子權值情緒是否延續偏空；二是外資現貨是否延續減碼與匯出，以及新台幣在 33 元關卡後能否止貶。以上為公開資料推論，不給點位預測。</li>
+</ul>
+</section>
+<section class="blk">
+<h3><span class="dt"></span>⑥ 今天要盯的一件事</h3>
+<ul>
+<li>1/1 精煉銅關稅與中東局勢升溫後的原油、美債殖利率變化，以及 1/4 美股復市、1/5 ISM 製造業 PMI 與 JOLTS 對 2027 年開年方向的定調。</li>
+<li>公開資訊整理，非投資建議。</li>
+</ul>
+</section>
+</div>
+<div class="arch">
+<h3>歷期</h3>
+<a href="20270101.html">2027/01/01</a><a href="20261231.html">2026/12/31</a><a href="20261230.html">2026/12/30</a><a href="20261229.html">2026/12/29</a><a href="20261226.html">2026/12/26</a><a href="20261225.html">2026/12/25</a><a href="20261224.html">2026/12/24</a><a href="20261223.html">2026/12/23</a><a href="20261222.html">2026/12/22</a><a href="20261219.html">2026/12/19</a><a href="20261218.html">2026/12/18</a><a href="20261217.html">2026/12/17</a><a href="20261216.html">2026/12/16</a><a href="20261215.html">2026/12/15</a><a href="20261212.html">2026/12/12</a><a href="20261211.html">2026/12/11</a><a href="20261210.html">2026/12/10</a><a href="20261209.html">2026/12/09</a><a href="20261208.html">2026/12/08</a><a href="20261205.html">2026/12/05</a><a href="20261204.html">2026/12/04</a><a href="20261203.html">2026/12/03</a><a href="20261202.html">2026/12/02</a><a href="20261201.html">2026/12/01</a><a href="20261128.html">2026/11/28</a><a href="20261127.html">2026/11/27</a><a href="20261126.html">2026/11/26</a><a href="20261125.html">2026/11/25</a><a href="20261124.html">2026/11/24</a><a href="20261121.html">2026/11/21</a>
+</div>
+<a class="back" href="/news/">← 回新聞首頁</a>
+</div>
+</body>
+</html>

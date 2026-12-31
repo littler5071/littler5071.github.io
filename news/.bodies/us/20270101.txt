@@ -1,0 +1,30 @@
+美股晨報（2027/01/01｜上一個美股交易日 12/31 週四）
+
+① 四大指數收盤（12/31）
+道瓊 49,520.78　▼0.88%（−441.73 點）
+S&P 500 7,265.61　▼0.90%（−65.83 點）
+那斯達克 24,493.17　▼0.96%（−236.65 點）
+費城半導體 9,339.92　▼1.60%（−151.43 點）
+一句話原因：《紐約時報》報導川普政府研議新一輪對伊朗軍事行動，帶動油價飆升約 6%、10 年期美債殖利率升至 5.20%，壓抑科技與 AI 權值，四大指數連四黑；全年 S&P 500 仍收漲 6.14%。[來源](https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-notch-single-digit-gains-in-2026-despite-late-year-slump-210149147.html)｜[來源](https://ceoeconomy.com/article/nyse-market-close-2026-12-31)
+
+② 最強／最弱族群
+最強：能源 +0.11% 為 11 大類股唯一收紅，WTI 原油大漲 5.9% 收 80.87 美元；原物料個別股受美國精煉銅關稅帶動，Freeport-McMoRan 大漲 12.53%。[來源](https://swingfolio.com/daily/us/2026-12-31/afternoon)
+最弱：工業 −1.49% 墊底，航空股受燃油成本擠壓（阿拉斯加航空 −6.65%）；科技 −1.37% 居次，11 大類股中 10 類收黑。[來源](https://swingfolio.com/daily/us/2026-12-31/afternoon)
+
+③ 三件會影響後續的消息
+Fed：12 月會議紀錄顯示幾乎所有與會者認同需進一步升息，CME FedWatch 定價 1 月升息 25bp 機率逾 85%，1/26–27 開會前偏鷹基調未變。[來源](https://aninews.in/news/business/us-initial-jobless-claims-rise-by-6000-to-188000-in-week-ended-december-2620261231192445)｜[來源](https://tickerspark.ai/market/jobless-claims-rise-but-layoffs-stay-near-historic-lows-1798756555042)
+經濟數據：12/26 當週初領失業金 18.8 萬人，較前週修正值增 6,000、略高於預期 18.5 萬；續領 163.7 萬人降至 2023 年 2 月以來低點，就業市場呈現「低僱、低裁」。[來源](https://aninews.in/news/business/us-initial-jobless-claims-rise-by-6000-to-188000-in-week-ended-december-2620261231192445)
+事件：美國 1/1 起對進口精煉銅課 15% 關稅（一年後升至 30%）；1/4 為 2027 年首個美股交易日，1/5 將公布 12 月 ISM 製造業 PMI 與 JOLTS 職缺，為開年首組重點數據。[來源](https://swingfolio.com/daily/us/2026-12-31/afternoon)
+
+④【台指期夜盤】
+台指期夜盤資料未取得。
+
+⑤【對台股的影響】
+費半跌 1.60%，輝達 −1.33%、美光 −2.61%；台積電 ADR 跌 2.29 美元、0.67% 收 339.09 美元，跌幅明顯小於費半。電子權值與 AI 供應鏈開盤情緒可能偏空，但 ADR 相對抗跌，衝擊是否收斂仍看現貨承接。[來源](https://ec.ltn.com.tw/article/breakingnews/5689467)
+籌碼與匯率：台股 12/31 封關跌 240.64 點收 38,835.27 點，三大法人賣超 214.15 億元（外資賣超 214.71 億元）；新台幣貶 3.8 分收 33.088 元，創 23 年最低封關價，外資賣股匯出搭配強勢美元是主要觀察點。[來源](https://money.udn.com/money/story/5607/9973293)｜[來源](https://finance.ettoday.net/news/3297907)｜[來源](https://money.udn.com/money/story/5616/9973667)
+今天台股元旦休市，1/4 開盤要盯兩個變數：一是美股四連黑、油價與美債殖利率同步走高後，AI 供應鏈與電子權值情緒是否延續偏空；二是外資現貨是否延續減碼與匯出，以及新台幣在 33 元關卡後能否止貶。以上為公開資料推論，不給點位預測。
+
+⑥ 今天要盯的一件事
+1/1 精煉銅關稅與中東局勢升溫後的原油、美債殖利率變化，以及 1/4 美股復市、1/5 ISM 製造業 PMI 與 JOLTS 對 2027 年開年方向的定調。
+
+公開資訊整理，非投資建議。
