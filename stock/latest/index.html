@@ -36,10 +36,14 @@
  #zoomBox{position:fixed;inset:0;background:rgba(20,18,15,.92);z-index:99;display:none;
    padding:12px;overflow:auto;-webkit-overflow-scrolling:touch}
  #zoomBox.on{display:block}
- #zoomBox .inner{background:#fffdf7;border-radius:12px;padding:6px}
+ #zoomBox .inner{clear:both;background:#fffdf7;border-radius:12px;padding:6px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
  #zoomBox .inner svg{width:190%;max-width:none;height:auto;display:block}
- #zoomBox .close{position:sticky;top:0;float:right;background:#c2452d;color:#fff;border:0;
-   border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;margin-bottom:6px}
+ #zoomBox .close{position:sticky;top:0;float:right;background:#b03a2e;color:#fff;border:0;
+   border-radius:999px;padding:10px 16px;min-height:44px;font-size:14px;font-weight:700;margin-bottom:10px;cursor:pointer}
+ #zoomBox .close:focus-visible{outline:3px solid #fffdf7;outline-offset:3px;box-shadow:0 0 0 6px #b03a2e}
+ @media(max-width:640px){#zoomBox .inner svg{width:140%}}
+ #zoomBox .zhint{display:none}
+ @media(max-width:640px){#zoomBox .zhint{display:block;margin:8px 0 0;text-align:center;font-size:12.5px;color:#fffdf7}}
  .tag{display:inline-block;background:#f0ebe1;color:#6b6357;border-radius:6px;padding:1px 7px;font-size:12px}
  .chart{overflow:hidden}
  .chart svg{width:100%;height:auto;display:block}
@@ -728,27 +732,36 @@
  清單連結會開 Rich 趨勢觀察家同一頁，可切「簡易／詳細」。收盤定稿，數字以正式收盤資料為準。</p>
 </div>
 <button id="toTop" type="button" aria-label="回到最上面">↑</button>
-<div id="zoomBox" onclick="zoomClose(event)">
-  <button class="close" onclick="zoomClose(event, true)">關閉 ✕</button>
+<div id="zoomBox" role="dialog" aria-modal="true" aria-label="放大技術圖" onclick="zoomClose(event)">
+  <button type="button" class="close" onclick="zoomClose(event, true)">關閉 ✕</button>
   <div class="inner" id="zoomInner"></div>
+  <p class="zhint">← 左右滑動看完整放大圖 →</p>
 </div>
 <script>
+var zoomTrigger=null;
 function zoomChart(el){
+  zoomTrigger=el;
   var box=document.getElementById('zoomBox');
   var inner=document.getElementById('zoomInner');
   inner.innerHTML = el.innerHTML;
   box.classList.add('on');
   document.body.style.overflow='hidden';
+  box.querySelector('.close').focus();
 }
 function zoomClose(e, force){
   if(!force && e && e.target.id!=='zoomBox') return;
   var box=document.getElementById('zoomBox');
+  if(!box.classList.contains('on')) return;
   box.classList.remove('on');
   document.getElementById('zoomInner').innerHTML='';
   document.body.style.overflow='';
+  if(zoomTrigger){ zoomTrigger.focus(); zoomTrigger=null; }
 }
 document.addEventListener('keydown', function(e){
-  if(e.key==='Escape') zoomClose(null, true);
+  var box=document.getElementById('zoomBox');
+  if(!box || !box.classList.contains('on')) return;
+  if(e.key==='Escape'){ e.preventDefault(); zoomClose(null, true); }
+  else if(e.key==='Tab'){ e.preventDefault(); box.querySelector('.close').focus(); }
 });
 document.querySelectorAll('.abc-summary a[href^="#"], .other-links a[href^="#"]').forEach(function(a){
   a.addEventListener('click', function(){
