@@ -130,6 +130,10 @@ def main():
   .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   @supports not (aspect-ratio:16/9){.embed{height:0;padding-bottom:56.25%}}
   .vidlink{margin-top:10px;font-size:14px;color:var(--soft)}
+  @media (max-width:640px){
+    .vidlink a{position:relative}
+    .vidlink a::after{content:"";position:absolute;left:-4px;right:-4px;top:-18px;bottom:-12px}
+  }
   ul.plain,ol.plain{margin:8px 0;padding-left:22px}
   ul.plain li,ol.plain li{margin:6px 0}
   .scroll{overflow-x:auto;margin:12px 0}
