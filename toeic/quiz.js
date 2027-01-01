@@ -6,7 +6,9 @@
      （可選）外層 <section class="set" data-set="1"> 作為分組
      <span id="done"></span> <button id="scoreBtn"></button> <button id="resetBtn"></button>
      <div id="result"></div> <span id="hint"></span>
-   可用 <body data-quiz-key="xxx"> 指定 localStorage key。 */
+   可用 <body data-quiz-key="xxx"> 指定 localStorage key。
+   鍵盤：選項為 role=radiogroup／radio，每題一個 Tab 停靠點；
+   ↑↓←→／Home／End 移動並選答案，Enter／空白鍵選目前選項。 */
 (function () {
   var qs = Array.prototype.slice.call(document.querySelectorAll('.q[data-q][data-a]'));
   if (!qs.length) return;
@@ -26,6 +28,31 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(sel)); } catch (e) {} }
   function groupOf(q) { var s = q.closest ? q.closest('.set') : null; return s ? s.getAttribute('data-set') : null; }
   function doneCount() { return qs.filter(function (q) { return sel[q.getAttribute('data-q')] !== undefined; }).length; }
+  function optionList(q) { return Array.prototype.slice.call(q.querySelectorAll('.opts li')); }
+
+  /* 鍵盤與螢幕閱讀器語意：radiogroup + roving tabindex（每題僅一個 Tab 停靠點） */
+  function syncA11y() {
+    qs.forEach(function (q) {
+      var ul = q.querySelector('.opts');
+      if (!ul) return;
+      var lis = optionList(q);
+      ul.setAttribute('role', 'radiogroup');
+      ul.setAttribute('aria-label', '第 ' + q.getAttribute('data-q') + ' 題選項');
+      var picked = sel[q.getAttribute('data-q')];
+      lis.forEach(function (li, i) {
+        var on = String(picked) === li.getAttribute('data-i');
+        li.setAttribute('role', 'radio');
+        li.setAttribute('aria-checked', on ? 'true' : 'false');
+        if (scored) {
+          li.setAttribute('aria-disabled', 'true');
+          li.setAttribute('tabindex', '-1');
+        } else {
+          li.removeAttribute('aria-disabled');
+          li.setAttribute('tabindex', (on || (picked === undefined && i === 0)) ? '0' : '-1');
+        }
+      });
+    });
+  }
 
   function paint() {
     qs.forEach(function (q) {
@@ -35,6 +62,15 @@
       });
     });
     if (doneEl) doneEl.textContent = doneCount();
+    syncA11y();
+  }
+
+  function choose(li) {
+    if (scored || !li || li.classList.contains('locked')) return;
+    var q = li.closest('.q');
+    if (!q) return;
+    sel[q.getAttribute('data-q')] = Number(li.getAttribute('data-i'));
+    save(); paint();
   }
 
   function clearMarks() {
@@ -58,9 +94,7 @@
     var li = ev.target.closest && ev.target.closest('.opts li');
     if (li && !scored && !li.classList.contains('locked')) {
       if (Date.now() - lastMove < 180) return;   /* 剛捲動完的手指抬起不選答案 */
-      var q = li.closest('.q');
-      sel[q.getAttribute('data-q')] = Number(li.getAttribute('data-i'));
-      save(); paint();
+      choose(li);
       return;
     }
     var t = ev.target.closest && ev.target.closest('.toggle');
@@ -70,6 +104,27 @@
       body2.hidden = !body2.hidden;
       t.textContent = body2.hidden ? '看詳解' : '收起詳解';
     }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (scored) return;
+    var li = ev.target.closest && ev.target.closest('.opts li[role="radio"]');
+    if (!li || li.classList.contains('locked')) return;
+    var key = ev.key;
+    if (key !== 'Enter' && key !== ' ' && key !== 'ArrowDown' && key !== 'ArrowRight' &&
+        key !== 'ArrowUp' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') return;
+    ev.preventDefault();
+    var q = li.closest('.q');
+    var lis = q ? optionList(q) : [];
+    if (!lis.length) return;
+    if (key === 'Enter' || key === ' ') { choose(li); return; }
+    var idx = lis.indexOf(li);
+    var next = lis[0];
+    if (key === 'ArrowDown' || key === 'ArrowRight') next = lis[(idx + 1) % lis.length];
+    else if (key === 'ArrowUp' || key === 'ArrowLeft') next = lis[(idx - 1 + lis.length) % lis.length];
+    else if (key === 'End') next = lis[lis.length - 1];
+    choose(next);
+    next.focus();
   });
 
   var scoreBtn = document.getElementById('scoreBtn');
@@ -125,6 +180,7 @@
       }
     });
     scored = true;
+    syncA11y();
     var keys = Object.keys(groups).sort(function (a, b) {
       if (a === '_all') return -1; if (b === '_all') return 1; return a - b;
     });

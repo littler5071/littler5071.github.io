@@ -201,6 +201,7 @@ ul.opts li.locked{cursor:default}
 ul.opts li.ok{background:#e8f3ea;border-color:var(--leaf)}
 ul.opts li.sel{background:var(--sel);border-color:#c9a94e}
 ul.opts li:hover{border-color:#c8bda8}
+ul.opts li[role="radio"]:focus-visible{border-radius:10px;outline-offset:2px}
 ul.why li.no{color:var(--ink)}
 ul.why li.yes{color:var(--leaf)}
 /* 手機：詳解切換鈕、<details> 標題、題庫返回連結、對答案鈕、回到文章第 N 格鈕的命中框（視覺與版位不變；命中高度 19～38px → 44px+） */
