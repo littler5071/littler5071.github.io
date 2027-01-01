@@ -243,6 +243,29 @@
     }
     body.insertBefore(nav, body.firstChild);
     if (skip) body.insertBefore(skip, nav);
+
+    /* 長頁「回到最上面」：只在頁高 > 3 倍視窗、且頁面沒有自己的 #toTop 時加入。
+       捲過 300px 顯示，離頁底 120px 內隱藏，不壓住頁尾連結；44×44、native button 鍵盤可達。 */
+    if (!document.getElementById('toTop') && !document.querySelector('button.htop')) {
+      var htop = document.createElement('button');
+      htop.type = 'button';
+      htop.className = 'htop';
+      htop.setAttribute('aria-label', '回到最上面');
+      htop.textContent = '↑';
+      body.appendChild(htop);
+      function updTop() {
+        var docH = document.documentElement.scrollHeight;
+        var nearBottom = (docH - window.scrollY - window.innerHeight) < 120;
+        htop.classList.toggle('show', docH > window.innerHeight * 3 &&
+                                     window.scrollY > 300 && !nearBottom);
+      }
+      window.addEventListener('scroll', updTop, { passive: true });
+      window.addEventListener('resize', updTop, { passive: true });
+      htop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      updTop();
+    }
   }
 
   if (document.readyState === 'loading') {

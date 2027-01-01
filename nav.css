@@ -68,3 +68,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus
 #main{scroll-margin-top:64px}
 #main:focus{outline:none;box-shadow:none}   /* 容器只是錨點，不畫整頁紅框 */
 @media(max-width:640px){#main{scroll-margin-top:112px}}
+
+/* ── 長頁回到頂部（44×44、鍵盤可達）：捲過 300px 才出現，
+   離頁底 120px 內自動隱藏，避免壓住頁尾連結；候選頁自帶 #toTop 時不重複加。 */
+.htop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;
+  width:44px;height:44px;border-radius:50%;border:1px solid #d9d1c2;background:#fffdf7;color:#b03a2e;
+  font-size:20px;line-height:1;font-weight:700;cursor:pointer;display:none;
+  box-shadow:0 3px 12px rgba(60,50,35,.18)}
+.htop.show{display:inline-flex;align-items:center;justify-content:center}
+.htop:focus-visible{border-radius:50%}
