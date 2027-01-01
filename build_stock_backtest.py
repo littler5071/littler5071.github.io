@@ -212,6 +212,13 @@ CSS = """  a.back{display:inline-block;margin:2px 0 12px;font-size:14.5px;text-d
   .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   @supports not (aspect-ratio:16/9){.embed{height:0;padding-bottom:56.25%}}
   .vidlink{font-size:14.5px;margin-top:4px}
+  /* 獨立小連結：手機命中框 ≥44px（視覺與版位不變） */
+  @media (max-width:640px){
+    .vidlink a{position:relative}
+    .vidlink a::after{content:"";position:absolute;left:-2px;right:-2px;top:-14px;bottom:-14px}
+    ul.how li>a{position:relative}
+    ul.how li>a::after{content:"";position:absolute;left:-4px;right:-4px;top:-13px;bottom:-13px}
+  }
 """
 
 

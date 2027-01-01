@@ -59,6 +59,9 @@
   .arch h3{font-size:16px;color:var(--soft);font-weight:400;margin:0 0 8px}
   .arch a{display:inline-block;margin:0 10px 8px 0;font-size:14.5px;color:var(--blue);text-decoration:none;border-bottom:1.5px solid currentColor}
   a.back{display:inline-block;margin:14px 0 0;font-size:14.5px;text-decoration:none;color:var(--blue);border-bottom:1.5px solid currentColor}
+  /* 返回連結：手機命中框 ≥44px（視覺與版位不變） */
+  @media(max-width:640px){a.back{position:relative}
+    a.back::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px}}
 
 .wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
