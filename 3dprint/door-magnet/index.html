@@ -18,6 +18,12 @@
   .card{background:#fffdf8;border:1px solid #ded6c8;border-left:4px solid #c2452d;border-radius:10px;padding:12px 14px}
   .card b{font-size:15px} .card p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#5b534a}
   code{background:#efe9de;padding:2px 5px;border-radius:4px}
+  @media (max-width:640px){
+    header button,header label.file,header a.chaplink,
+    .bar button,.bar a.dl,.dl a,.backlink{
+      min-height:44px;display:inline-flex;align-items:center;justify-content:center
+    }
+  }
   /* hermesviews（瀏覽次數） */
   .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
         border-top:2px dashed #d9d1c2;font-size:13px;color:#6d665f}
