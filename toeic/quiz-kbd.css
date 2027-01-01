@@ -1,0 +1,2 @@
+/* p7-s 系列題組鍵盤作答焦點框（與 css/toeic-quiz.css 同一套） */
+ul.opts li[role="radio"]:focus-visible{border-radius:10px;outline-offset:2px}
