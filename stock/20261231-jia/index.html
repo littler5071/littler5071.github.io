@@ -76,7 +76,13 @@
   .rs-tbl td.num2{text-align:left}
   .rs-tbl td.rs-h{font-weight:700;padding-bottom:4px}
   .rs-tbl td[data-label]::before{content:attr(data-label) "　";color:var(--sub);font-size:12px;font-weight:400}
- }
+ 
+  /* 手機點擊區：獨立連結命中框 ≥44px、summary 高度補至 44px；p.sub 句內連結屬 inline 例外 */
+  .meta-links a,.stk-head a,a.more{position:relative}
+  .meta-links a::after,.stk-head a::after,a.more::after{content:"";position:absolute;left:-4px;right:-4px;top:-13px;bottom:-13px}
+  p.sub a.more::after{top:-3px;bottom:-17px}
+  .tape-detail>summary,.more-stats>summary{min-height:44px;display:flex;align-items:center}
+}
  .report-date{font-size:13px;color:var(--sub);margin:-2px 0 10px;font-variant-numeric:tabular-nums}
  .abc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
  .bbcmp{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
@@ -143,7 +149,16 @@
   .stk-meta{font-size:12px;line-height:1.55}
   .stk-meta .tag{white-space:normal}
  }
-</style></head><body><div class="wrap">
+  /* hermesviews（瀏覽次數） */
+  .viewsline{max-width:1000px;margin:30px auto 0;padding:16px 18px 30px;text-align:center;
+        border-top:2px dashed #d9d1c2;font-size:13px;color:#6d665f}
+  .viewsline .vnum{color:#364e70}
+  .viewsline .vnum.vnum-on{color:#b03a2e}
+  .viewsline .vnum.vnum-off{color:#6d665f}
+</style><link rel="stylesheet" href="../../nav.css?v=d0433ec8">
+<script defer src="../../nav.js?v=e9246a64"></script>
+<script defer src="../../counter.js?v=e837f732"></script>
+</head><body><div class="wrap">
  <h1>2026/12/31 A/B/C 候選</h1>
  <p class="report-date">資料日 2026/12/31｜收盤資料</p>
  <p class="sub"><span class="keep">排序：</span>成交值由大到小</p>
@@ -962,4 +977,5 @@ document.querySelectorAll('.abc-summary a[href^="#"], .other-links a[href^="#"]'
   t.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
 })();
 </script>
+<div class="viewsline">瀏覽次數 <span class="vnum" data-views-fallback="392" data-views>—</span></div>
 </body></html>

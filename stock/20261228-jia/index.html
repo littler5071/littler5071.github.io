@@ -76,7 +76,13 @@
   .rs-tbl td.num2{text-align:left}
   .rs-tbl td.rs-h{font-weight:700;padding-bottom:4px}
   .rs-tbl td[data-label]::before{content:attr(data-label) "　";color:var(--sub);font-size:12px;font-weight:400}
- }
+ 
+  /* 手機點擊區：獨立連結命中框 ≥44px、summary 高度補至 44px；p.sub 句內連結屬 inline 例外 */
+  .meta-links a,.stk-head a,a.more{position:relative}
+  .meta-links a::after,.stk-head a::after,a.more::after{content:"";position:absolute;left:-4px;right:-4px;top:-13px;bottom:-13px}
+  p.sub a.more::after{top:-3px;bottom:-17px}
+  .tape-detail>summary,.more-stats>summary{min-height:44px;display:flex;align-items:center}
+}
  .report-date{font-size:13px;color:var(--sub);margin:-2px 0 10px;font-variant-numeric:tabular-nums}
  .abc-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
  .lead-conclusion{font-size:15px;line-height:1.7;margin:0 0 10px}
